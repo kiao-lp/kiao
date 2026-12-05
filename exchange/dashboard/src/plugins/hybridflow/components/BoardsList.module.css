@@ -1,0 +1,152 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+    height: 100%;
+    overflow: auto;
+}
+
+/* In whichever tool bar the document keeps it. No padding and no scroller of its own: the pane
+   brings both, as it does for every other panel. */
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.title {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.spacer { flex: 1; }
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 860px;
+}
+
+.panel .list {
+    gap: 0;
+}
+
+.row {
+    border: 1px solid var(--kiao-border, rgba(128, 128, 128, 0.28));
+    border-radius: 6px;
+}
+
+.panel .row {
+    border: 0;
+    border-radius: 3px;
+}
+
+.row:hover {
+    background: var(--state-pointed-bg);
+}
+
+.row.selected,
+.row.selected:hover {
+    background-color: var(--state-selected-bg);
+}
+
+.rowTarget {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    -webkit-touch-callout: none;
+}
+
+.panel .rowTarget {
+    min-height: 28px;
+    padding: 2px 4px;
+}
+
+.boardLink {
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.panel .boardLink {
+    padding-inline-start: 20px;
+    gap: 5px;
+}
+
+.folderToggle {
+    gap: 5px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.switcher {
+    display: inline-flex;
+    justify-content: center;
+    width: 16px;
+    flex: none;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.folderContents:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-block-start: 6px;
+    margin-inline-start: 16px;
+}
+
+.panel .folderContents {
+    margin-block-start: 0;
+    gap: 0;
+}
+
+.destinations > :global(.ant-dropdown-menu) {
+    max-height: min(60vh, 24rem);
+    overflow-y: auto;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.name {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The handle, shown because it is what a link to this board says — and the one thing on the row a
+   reader may want to copy. */
+.slug {
+    opacity: 0.55;
+    font-size: 0.85em;
+}
+
+.when {
+    opacity: 0.6;
+    font-size: 0.85em;
+}
+
+.archived .name { opacity: 0.5; }

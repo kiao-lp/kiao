@@ -1,0 +1,51 @@
+{
+    "name": "kiao-worker",
+    "version": "0.0.1",
+    "license": "Apache-2.0",
+    "private": true,
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        },
+        "./utils": {
+            "types": "./dist/utils.d.ts",
+            "import": "./dist/utils.js",
+            "require": "./dist/utils.cjs"
+        },
+        "./template-lang": {
+            "types": "./dist/template-lang.d.ts",
+            "import": "./dist/template-lang.js",
+            "require": "./dist/template-lang.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "src"
+    ],
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "lint": "eslint ."
+    },
+    "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+    },
+    "dependencies": {
+        "nanoid": "^5.1.5"
+    },
+    "devDependencies": {
+        "react": "~19.3.1",
+        "react-dom": "~19.3.1",
+        "@types/react": "~19.3.3",
+        "@types/react-dom": "~19.3.0",
+        "tsup": "^9.0.0",
+        "typescript": "^6.0.3"
+    }
+}

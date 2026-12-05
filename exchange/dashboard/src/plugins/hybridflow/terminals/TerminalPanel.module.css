@@ -1,0 +1,33 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 4px 6px 4px 10px;
+}
+.taskLink {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    color: inherit;
+}
+.taskLink:hover {
+    background: var(--state-pointed-bg);
+}
+.screen {
+    flex: 1 1 auto;
+    min-height: 10rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: 4px;
+    background: #181818;
+}

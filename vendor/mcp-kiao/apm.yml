@@ -1,0 +1,1 @@
+{"name": "mcp-kiao", "version": "2.6.0", "description": "KIAO MCP implementation", "targets": ["codex", "claude"]}

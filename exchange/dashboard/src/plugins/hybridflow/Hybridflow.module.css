@@ -1,0 +1,1306 @@
+/* Supply the same status colours in the canvas, editors, lists and portalled menus. */
+.boardArea,
+.board,
+.meta,
+.metaPopup,
+.statusTone {
+    --flow-node-draft: #718096;
+    --flow-node-ready: #b7791f;
+    --flow-node-todo: #2c7a7b;
+    --flow-node-blocked: #b83280;
+    --flow-node-running: #2b6cb0;
+    --flow-node-waiting-refresh: #c05621;
+    --flow-node-interrupted: #805ad5;
+    --flow-node-done: #2f855a;
+    --flow-node-error: #c53030;
+}
+
+.boardArea {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--bg);
+}
+
+/* Reserve the settings controls before Tabs measures which icons fit. A shrinking
+   extra area makes the overflow button appear and disappear on successive frames. */
+:global(.cms-tool-bar > .ant-tabs > .ant-tabs-nav > .ant-tabs-extra-content):has(.boardSettingsControls) {
+    flex-shrink: 0;
+}
+
+.filterRow {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.filterTag {
+    display: inline-flex;
+    align-items: center;
+    border: none;
+    border-radius: 9px;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    outline-offset: 2px;
+}
+
+.filterTagOff {
+    opacity: 0.45;
+}
+
+.filterTagOff:hover {
+    opacity: 0.8;
+}
+
+.filterTagOn {
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.filterCount {
+    margin-left: 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.filterClear {
+    color: var(--muted);
+}
+
+/* Task cards: diagram box fill, 8px radius, whole border in the status colour. */
+.card {
+    /* Keep title-only cards tall enough for the chain knob. */
+    min-height: 48px;
+    padding: 6px;
+    border: 1.5px solid var(--muted);
+    border-radius: 8px;
+    background: var(--card-surface-fill);
+    text-align: left;
+}
+
+.noteCard {
+    min-height: 0;
+}
+
+.noteScroll {
+    max-height: 100%;
+    overflow: auto;
+}
+
+/* Keep the scrollbar visible on systems with overlay scrollbars. */
+.noteScroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.noteScroll::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: 5px;
+}
+
+.noteBody > div > :first-child {
+    margin-top: 0;
+}
+
+.noteBody > div > :last-child {
+    margin-bottom: 0;
+}
+
+.cardDraft {
+    border-color: var(--flow-node-draft);
+}
+
+.cardReady {
+    border-color: var(--flow-node-ready);
+}
+
+.cardBlocked {
+    border-color: var(--flow-node-blocked);
+}
+
+.cardRunning {
+    border-color: var(--flow-node-running);
+}
+
+.cardWaitingRefresh {
+    border-color: var(--flow-node-waiting-refresh);
+}
+
+.cardInterrupted {
+    border-color: var(--flow-node-interrupted);
+}
+
+.cardDone {
+    border-color: var(--flow-node-done);
+}
+
+.cardFailed {
+    border-color: var(--flow-node-error);
+}
+
+/* Override status borders while playing; the status remains in the text below the title. */
+.cardPlaying {
+    border-color: var(--accent);
+}
+
+/* Use an inset highlight so the chain target does not move. */
+.cardChainTarget {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cardTitle {
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
+.valueTitle {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.valueTitle > :first-child {
+    flex-shrink: 0;
+}
+
+.cardPlay {
+    float: left;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 1px 6px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cardPlay:hover:not(:disabled) {
+    background: var(--state-pointed-bg);
+    color: var(--text);
+}
+
+.cardPlay:disabled {
+    cursor: default;
+}
+
+/* Keep the running card's Stop control undimmed even when disabled. */
+.cardPlay:disabled svg {
+    opacity: 0.45;
+}
+
+.cardPlaying .cardPlay {
+    color: var(--accent);
+}
+
+.cardPlaying .cardPlay:disabled svg {
+    opacity: 1;
+}
+
+.cardKind {
+    float: left;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 1px 6px 0 0;
+    color: var(--muted);
+    line-height: 1;
+    cursor: inherit;
+}
+
+.cardState {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.cardStateDraft {
+    color: var(--flow-node-draft);
+}
+
+.cardStateReady {
+    color: var(--flow-node-ready);
+}
+
+.cardStateTodo {
+    color: var(--flow-node-todo);
+}
+
+.cardTodo {
+    border-color: var(--flow-node-todo);
+}
+
+.symbolTodo {
+    --symbol-ring: var(--flow-node-todo);
+}
+
+.cardStateAndInteractions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.cardStateAndInteractions .cardState {
+    margin-top: 0;
+}
+
+.cardInteractions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.cardInteractions .cardInvalid {
+    margin-top: 0;
+}
+
+.cardInteractions .cardPlay {
+    float: none;
+    margin: 0;
+}
+
+.cardInteractions .cardChat {
+    position: static;
+}
+
+.cardInteractions .chainKnob {
+    position: static;
+}
+
+.cardStateBlocked {
+    color: var(--flow-node-blocked);
+}
+
+.cardStateRunning {
+    color: var(--flow-node-running);
+}
+
+.cardStateWaitingRefresh {
+    color: var(--flow-node-waiting-refresh);
+}
+
+.cardStateInterrupted {
+    color: var(--flow-node-interrupted);
+}
+
+.cardStateDone {
+    color: var(--flow-node-done);
+}
+
+.cardStateBad {
+    color: var(--flow-node-error);
+}
+
+.cardChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 4px;
+}
+
+.cardChip {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--inner-area-bg);
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cardChipSpin {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cardChipSpin,
+    .cardChipSpin svg {
+        animation: none;
+    }
+}
+
+.cardInvalid {
+    display: inline-flex;
+    margin-top: 4px;
+    color: var(--flow-node-error);
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.cardTags {
+    margin-top: 4px;
+}
+
+.cardChat {
+    position: absolute;
+    right: 25px;
+    bottom: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cardChat:disabled {
+    opacity: 0.45;
+}
+
+.cardChat:enabled:hover {
+    background: var(--state-pointed-bg);
+    color: var(--accent);
+}
+
+/* Reserve space for both the chat mark and chain knob to prevent text overlap. */
+.cardChatted {
+    padding-right: 48px;
+}
+
+.chainKnob {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1;
+    cursor: crosshair;
+    /* Prevent touch scrolling while drawing a chain. */
+    touch-action: none;
+}
+
+.chainKnobTied {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.chainKnob:hover {
+    border-color: var(--accent);
+    background: var(--state-pointed-bg);
+    color: var(--accent);
+}
+
+.chainKnobBroken,
+.chainKnobBroken:hover {
+    border-color: var(--warning-border, #ffe58f);
+    background: var(--warning-bg, #fffbe6);
+}
+
+.chainKnobDrawing {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.board {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--bg);
+}
+
+.menuIcon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The board's one relation layer: above the workflow backgrounds and below the cards —
+   see .workflowRect and .boardCard. The sheet takes no pointer itself, so the empty surface
+   lets the browser target the rectangle or the board underneath; each stroke answers its own,
+   which is what a hovered arrow's title — and any future relation gesture — reads. */
+.boardLinks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.boardLinks marker path {
+    fill: var(--accent);
+}
+
+/* Solid links pass the conversation on (continue or compact). */
+.boardLink {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    pointer-events: stroke;
+}
+
+/* Dashed links start a new conversation. */
+.boardLinkEnds {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 6 5;
+    opacity: 0.75;
+    pointer-events: stroke;
+}
+
+/* Cards — and the controls they carry — above the relations, so a press on a card stays the
+   card's even where an arrow runs into it. */
+.boardCard {
+    position: absolute;
+    z-index: 2;
+}
+
+.cardSized {
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* The four edges of a selected card; each one changes the dimension it faces. */
+.resizeEdge {
+    position: absolute;
+    z-index: 3;
+    background: transparent;
+    touch-action: none;
+}
+
+.resizeEdge:hover,
+.resizeEdgeActive {
+    background: var(--accent);
+}
+
+.resizeEdgeTop {
+    top: -4px;
+    left: 10px;
+    right: 10px;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.resizeEdgeRight {
+    top: 10px;
+    right: -4px;
+    bottom: 10px;
+    width: 8px;
+    cursor: ew-resize;
+}
+
+.resizeEdgeBottom {
+    left: 10px;
+    right: 10px;
+    bottom: -4px;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.resizeEdgeLeft {
+    top: 10px;
+    left: -4px;
+    bottom: 10px;
+    width: 8px;
+    cursor: ew-resize;
+}
+
+/* Workflow rectangles sit below the connections and cards. */
+.workflowRect {
+    position: absolute;
+    z-index: 0;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    background: var(--diagram-group-bg);
+    cursor: grab;
+}
+
+.workflowRectSelected {
+    border-width: 2px;
+}
+
+.workflowLabel {
+    position: absolute;
+    top: 6px;
+    left: 12px;
+    right: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.boardCardMoving {
+    z-index: 20;
+    opacity: 0.85;
+    /* Offsets update every frame; transitions would make the card lag behind the pointer. */
+    cursor: grabbing;
+}
+
+/* Do not intercept pointer events while selecting cards beneath the overlay. */
+.boxSelect {
+    position: absolute;
+    z-index: 30;
+    border: 1px solid var(--accent);
+    background: var(--state-selected-bg);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.selectionBounds {
+    position: absolute;
+    z-index: 21;
+    outline: 1px solid var(--accent);
+    pointer-events: none;
+}
+
+.stretchHandle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.stretchHandle[data-stretch*="n"] { top: 0; }
+.stretchHandle[data-stretch*="s"] { top: 100%; }
+.stretchHandle[data-stretch*="w"] { left: 0; }
+.stretchHandle[data-stretch*="e"] { left: 100%; }
+.stretchHandle:is([data-stretch="n"], [data-stretch="s"]) { cursor: ns-resize; }
+.stretchHandle:is([data-stretch="e"], [data-stretch="w"]) { cursor: ew-resize; }
+.stretchHandle:is([data-stretch="nw"], [data-stretch="se"]) { cursor: nwse-resize; }
+.stretchHandle:is([data-stretch="ne"], [data-stretch="sw"]) { cursor: nesw-resize; }
+
+.stretchOverlap {
+    position: absolute;
+    z-index: 20;
+    pointer-events: none;
+    outline: 1px dashed var(--flow-node-error);
+    background: repeating-linear-gradient(45deg, transparent 0 5px, var(--flow-node-error) 5px 7px);
+    opacity: .55;
+}
+
+.boardEmpty {
+    padding: 24px;
+    color: var(--muted);
+}
+
+/* Keep the preview out of hit-testing so the pointer resolves to the actual chain target. */
+.chainLine {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.chainLine line {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 5 4;
+}
+
+.empty {
+    padding: 24px;
+    color: var(--muted);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+}
+
+.panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.workContent {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: 8px;
+    overflow: auto;
+}
+
+.nodeViews {
+    flex: 1;
+    min-height: 0;
+}
+
+.nodeViews:global(.ant-tabs-small) > :global(.ant-tabs-nav) :global(.ant-tabs-tab) {
+    font-size: 80%;
+}
+
+.resultView {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.nodeCosts {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.panelKind {
+    margin-right: auto;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metaRow {
+    display: flex;
+    gap: 6px;
+}
+
+.scriptVariableName {
+    overflow-wrap: anywhere;
+}
+
+.specLocation {
+    display: grid;
+    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+    gap: 6px;
+}
+
+.specLocation > .metaFolder:only-child {
+    grid-column: 1 / -1;
+}
+
+.exclusiveGatewayRoutes,
+.exclusiveGatewayRouteList,
+.exclusiveGatewayRouteFields {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.exclusiveGatewayRoutes > button {
+    align-self: flex-start;
+}
+
+.exclusiveGatewayRouteHelp,
+.scriptVariableHelp {
+    font-size: 12px;
+}
+
+.exclusiveGatewayRoute {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.exitCodeRoute {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.metaSelect {
+    flex: 1;
+    min-width: 0;
+}
+
+.agentChoice {
+    flex: 1;
+    min-width: 0;
+}
+
+.agentChoice > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.metaCheck {
+    flex: 0 0 auto;
+    align-self: center;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.metaCheckBroken {
+    border: 1px solid var(--warning-border, #ffe58f);
+    border-radius: 4px;
+    background: var(--warning-bg, #fffbe6);
+    padding: 0 4px;
+}
+
+.taskConversations {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.taskConversations table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+}
+
+.taskConversations caption,
+.taskConversations th,
+.taskConversations td {
+    text-align: left;
+    padding: 4px;
+}
+
+.taskConversations caption {
+    caption-side: top;
+    font-weight: 600;
+    color: var(--fg);
+}
+
+.taskConversations td {
+    border-top: 1px solid var(--border);
+}
+
+.taskConversations td:first-child {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.taskConversations td:last-child {
+    white-space: nowrap;
+}
+
+.taskConversations small {
+    display: block;
+    color: var(--muted);
+}
+
+.conversationTitle {
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: var(--accent);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Ant Design v6 sizes selects through these custom properties. */
+.meta :global(.ant-select),
+.nodePanel :global(.ant-select) {
+    --select-font-size: 11px;
+    --select-line-height: 1.45;
+    --select-font-height: 16px;
+    --select-height: 22px;
+    --select-padding-horizontal: 6px;
+}
+
+.meta :global(.ant-select-suffix),
+.nodePanel :global(.ant-select-suffix) {
+    font-size: 9px;
+}
+
+.nodePanel :global(.ant-input):not(:where(.descriptionTemplate *)) {
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* Status labels and glyphs share the card colors. */
+.statusTone {
+    font-weight: 600;
+}
+
+.statusTone[data-status='draft'] {
+    color: var(--flow-node-draft);
+}
+
+.statusTone[data-status='ready'] {
+    color: var(--flow-node-ready);
+}
+
+.statusTone[data-status='todo'] {
+    color: var(--flow-node-todo);
+}
+
+.statusTone[data-status='blocked'] {
+    color: var(--flow-node-blocked);
+}
+
+.statusTone[data-status='running'] {
+    color: var(--flow-node-running);
+}
+
+.statusTone[data-status='waiting-refresh'] {
+    color: var(--flow-node-waiting-refresh);
+}
+
+.statusTone[data-status='interrupted'] {
+    color: var(--flow-node-interrupted);
+}
+
+.statusTone[data-status='done'] {
+    color: var(--flow-node-done);
+}
+
+.statusTone[data-status='error'] {
+    color: var(--flow-node-error);
+}
+
+.metaPopup :global(.ant-select-item) {
+    min-height: 22px;
+    padding: 2px 8px;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* Highlight bypass permissions; Ant Design v6 exposes colours on the select root. */
+.metaSelectRisky:global(.ant-select) {
+    --select-border-color: var(--warning-border, #ffe58f);
+    --select-background: var(--warning-bg, #fffbe6);
+}
+
+.metaFolder {
+    min-width: 0;
+}
+
+/* The reveal suffix makes this an affix wrapper; borders, surface and padding belong to the wrapper. */
+
+.metaFolderDrop:global(.ant-input-affix-wrapper) {
+    border-color: var(--accent);
+    background: var(--state-pointed-bg);
+}
+
+.metaFolder:global(.ant-input-affix-wrapper) {
+    font-size: 11px;
+    line-height: 1.45;
+    padding-block: 2px;
+    padding-inline: 6px;
+}
+
+.metaFolder :global(.ant-input) {
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.metaFolder :global(.cms-reveal-in-tree) {
+    margin-inline-start: 0;
+    font-size: 12px;
+}
+
+.panelTitle {
+    font-weight: 600;
+}
+
+.boardSettingsTitle {
+    margin-right: auto;
+    color: var(--fg);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.groupField,
+.groupSection {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.groupSection {
+    min-height: 0;
+}
+
+.groupSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.valuesTypeSelect {
+    width: min(75%, 240px);
+}
+
+.groupSections {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 3fr) minmax(0, 7fr);
+    gap: 8px;
+}
+
+.groupFiles {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.groupFolderDrop:global(.ant-input),
+.groupFilesDrop {
+    border-color: var(--accent);
+    background: var(--state-pointed-bg);
+}
+
+.groupFiles ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.groupFiles li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 6px;
+}
+
+.groupFiles li > span {
+    overflow-wrap: anywhere;
+}
+
+.groupFiles li > button {
+    flex-shrink: 0;
+}
+
+.groupDropHint {
+    padding: 6px;
+    color: var(--muted);
+}
+
+.panelEditor {
+    flex: 1;
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.descriptionTemplate {
+    overflow: auto;
+    padding: 8px;
+}
+
+/* The box fills the bordered frame the markdown editor used to be, the frame carrying the border.
+   Its height is inline: antd's `textarea.ant-input` rule outranks this class. */
+.panelDescription {
+    display: block;
+    padding: 8px;
+}
+
+/* Keep description typography separate from the panel controls. */
+.nodePanel .panelDescription {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.panelHint {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.descriptionPreview {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    overflow: auto;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.metaTags {
+    margin-top: 4px;
+}
+
+.metaTagPicker {
+    width: 100%;
+}
+
+.metaCriteria {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metaCriterionRow {
+    display: flex;
+    gap: 4px;
+    align-items: flex-start;
+}
+
+.metaCriterionBox {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.symbol {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    /* Keep the shape flush with the node top: shapeAnchor in boardSpots.ts targets it there. */
+    padding: 0 8px 8px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.symbol[data-selected] .symbolEvent,
+.symbol[data-selected] .symbolDiamond {
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.symbolRole {
+    display: inline-flex;
+    color: var(--muted);
+}
+
+.symbol:hover .symbolRole {
+    color: var(--text);
+}
+
+.symbol[data-selected] .symbolRole {
+    color: var(--accent);
+}
+
+/* Heights must match EVENT_WRAP_HEIGHT and DIAMOND_WRAP_HEIGHT in boardSpots.ts. */
+.symbolEventWrap,
+.symbolDiamondWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.symbolEventWrap {
+    height: 62px;
+}
+
+.symbolDiamondWrap {
+    height: 80px;
+}
+
+/* The thicker Shutdown ring denotes a BPMN end event. */
+.symbolEvent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    box-sizing: border-box;
+    border: 2px solid var(--symbol-ring, var(--border));
+    border-radius: 50%;
+    background: var(--card-surface-fill);
+    color: var(--muted);
+    font-size: 32px;
+    line-height: 1;
+}
+
+.symbolEventEnd {
+    border-width: 4px;
+}
+
+.symbolDiamond {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    box-sizing: border-box;
+    border: 2px solid var(--symbol-ring, var(--border));
+    border-radius: 0;
+    background: var(--card-surface-fill);
+    color: var(--muted);
+    transform: rotate(45deg);
+}
+
+.symbolDiamondInner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-45deg);
+}
+
+.limiterPassCount {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.symbolPlaying .symbolEvent,
+.symbolPlaying .symbolDiamond {
+    color: var(--accent);
+}
+
+.symbolDraft {
+    --symbol-ring: var(--flow-node-draft);
+}
+
+.symbolReady {
+    --symbol-ring: var(--flow-node-ready);
+}
+
+.symbolBlocked {
+    --symbol-ring: var(--flow-node-blocked);
+}
+
+.symbolRunning {
+    --symbol-ring: var(--flow-node-running);
+}
+
+.symbolWaitingRefresh {
+    --symbol-ring: var(--flow-node-waiting-refresh);
+}
+
+.symbolInterrupted {
+    --symbol-ring: var(--flow-node-interrupted);
+}
+
+.symbolDone {
+    --symbol-ring: var(--flow-node-done);
+}
+
+.symbolError {
+    --symbol-ring: var(--flow-node-error);
+}
+
+.symbolError .symbolEvent,
+.symbolError .symbolDiamond {
+    border-width: 3px;
+}
+
+.symbolError .symbolEventEnd {
+    border-width: 5px;
+}
+
+.symbolPlaying {
+    --symbol-ring: var(--accent);
+}
+
+/* Use an inset highlight so the chain target does not move. */
+.symbolChainTarget .symbolEvent,
+.symbolChainTarget .symbolDiamond {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.symbolKnob {
+    right: calc(50% - 44px);
+    bottom: auto;
+    top: 50%;
+    margin-top: -8px;
+}
+
+.symbolEventWrap .symbolKnob {
+    right: calc(50% - 36px);
+}
+
+.symbolChat {
+    position: absolute;
+    left: calc(50% - 44px);
+    top: 50%;
+    margin-top: -10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.symbolChat:hover {
+    background: var(--state-pointed-bg);
+    color: var(--accent);
+}
+
+.symbolEventWrap .symbolChat {
+    left: calc(50% - 36px);
+}
+
+.symbolLabel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.symbolTitle {
+    padding-inline: 4px;
+    border-radius: 4px;
+    background: var(--bg);
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
+.symbolTags {
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.symbolLabel .cardState,
+.symbolLabel .cardChips {
+    justify-content: center;
+}
+
+.symbolPlay {
+    position: absolute;
+    left: calc(50% - 55px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+}

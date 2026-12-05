@@ -1,0 +1,564 @@
+package config
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+
+	"kiao/credentialstore"
+	"kiao/worker/internal/core/credentials"
+	"kiao/worker/internal/core/filesystem"
+	"kiao/worker/internal/core/logging"
+)
+
+// CLIs renew their own sessions by replacing a native JSON file. Give them a private
+// memory-backed directory, keep sessions/projects in their existing directories, and
+// capture renewed credentials in the encrypted store.
+type NativeCredentials struct {
+	store *credentials.Store
+	root  string
+	link  string
+	homes map[string]nativeHome
+	mu    sync.Mutex
+	last  map[string]nativeProjection
+	stop  context.CancelFunc
+	done  chan struct{}
+}
+
+type nativeHome struct {
+	auth, source string
+	dirs         []string
+}
+
+type nativeProjection struct {
+	saved, file [32]byte
+}
+
+func HarnessCredential(name string) string { return strings.ToUpper(name) + "_TOKEN" }
+
+func nativeRuntimePrefix(directory string) string {
+	sum := sha256.Sum256([]byte(directory))
+	return fmt.Sprintf("kiao-harness-%d-%x-", os.Getuid(), sum[:12])
+}
+
+func (c *Config) StartNativeCredentials() (*NativeCredentials, error) {
+	// Each worker projects its sessions into a private runtime. The link is scoped to
+	// its instance so crash recovery and co-located renewal target the right worker.
+	instance := c.Credentials.InstanceDirectory()
+	prefix := nativeRuntimePrefix(instance)
+	base := os.Getenv("KIAO_WORKER_CREDENTIALS_RUNTIME_PATH")
+	if base == "" {
+		base = "/dev/shm"
+	}
+	base = filepath.Clean(base)
+	if !filepath.IsAbs(base) {
+		return nil, errors.New("KIAO_WORKER_CREDENTIALS_RUNTIME_PATH must be absolute")
+	}
+	if base != "/dev/shm" {
+		if err := checkPrivateRuntime(base); err != nil {
+			return nil, fmt.Errorf("KIAO_WORKER_CREDENTIALS_RUNTIME_PATH: %w", err)
+		}
+	}
+	root, err := os.MkdirTemp(base, prefix)
+	if err != nil {
+		return nil, err
+	}
+	ok := false
+	defer func() {
+		if !ok {
+			os.RemoveAll(root)
+		}
+	}()
+	if _, err := credentialstore.ExternalDirectory(c.DCMSRoot, root); err != nil {
+		return nil, err
+	}
+	if err := checkPrivateRuntime(root); err != nil {
+		return nil, err
+	}
+	if err := os.MkdirAll(instance, 0700); err != nil {
+		return nil, err
+	}
+	link := filepath.Join(instance, "native-runtime")
+	previous, err := previousNativeRuntime(link, prefix, c.DCMSRoot)
+	if err != nil {
+		return nil, err
+	}
+	var oldLink string
+	if previous == "" {
+		oldDir := c.Credentials.LegacyDirectory()
+		legacyLink := filepath.Join(oldDir, "native-runtime")
+		if _, err := os.Lstat(legacyLink); err == nil {
+			release, locked, err := filesystem.AcquireLock(filepath.Join(oldDir, "credentials.lock"))
+			if err != nil {
+				return nil, err
+			}
+			if locked {
+				defer release()
+				previous, err = previousNativeRuntime(legacyLink, nativeRuntimePrefix(oldDir), c.DCMSRoot)
+				if err != nil {
+					return nil, err
+				}
+				oldLink = legacyLink
+			}
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return nil, err
+		}
+	}
+	n := &NativeCredentials{store: c.Credentials, root: root, link: link, homes: map[string]nativeHome{}, last: map[string]nativeProjection{}, done: make(chan struct{})}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return nil, err
+	}
+	xdg, err := os.UserConfigDir()
+	if err != nil {
+		return nil, err
+	}
+	type homeSpec struct {
+		name, env, source, auth, file string
+		dirs                          []string
+		disabled                      bool
+	}
+	codex := os.Getenv("CODEX_HOME")
+	if codex == "" {
+		codex = filepath.Join(home, ".codex")
+	}
+	claude := os.Getenv("CLAUDE_CONFIG_DIR")
+	if claude == "" {
+		claude = filepath.Join(home, ".claude")
+	}
+	for _, spec := range []homeSpec{
+		{"codex", "CODEX_HOME", codex, filepath.Join(codex, "auth.json"), "auth.json", []string{"sessions", "archived_sessions", "log", "skills", "tmp", "shell_snapshots", "memories", "plugins"}, c.CodexDisabled},
+		{"claude", "CLAUDE_CONFIG_DIR", claude, c.ClaudeCredentialsPath, ".credentials.json", []string{"projects", "todos", "tasks", "skills", "plugins", "plans"}, c.ClaudeDisabled},
+		{"muse", "KIAO_WORKER_MUSE_CONFIG_HOME", filepath.Join(xdg, "muse"), filepath.Join(xdg, "muse", "auth.json"), "auth.json", []string{"skills"}, c.MuseDisabled},
+	} {
+		if spec.disabled {
+			continue
+		}
+		id := HarnessCredential(spec.name)
+		dir := filepath.Join(root, spec.name)
+		if spec.name == "muse" {
+			dir = filepath.Join(dir, "muse")
+		}
+		h := nativeHome{auth: filepath.Join(dir, spec.file), source: spec.source, dirs: spec.dirs}
+		n.homes[id] = h
+		if previous != "" {
+			relative, err := filepath.Rel(root, dir)
+			if err != nil {
+				return nil, err
+			}
+			if err := syncHarnessSettings(filepath.Join(previous, relative), spec.source); err != nil {
+				return nil, err
+			}
+		}
+		envName := ""
+		switch spec.name {
+		case "claude":
+			envName = "CLAUDE_CODE_OAUTH_TOKEN"
+		case "codex":
+			envName = "CODEX_API_KEY"
+		}
+		if envName != "" && os.Getenv(envName) != "" {
+			if err := c.Credentials.Import(id, credentials.Values{Secret: os.Getenv(envName)}, false); err != nil {
+				return nil, err
+			}
+		}
+		if data, err := os.ReadFile(spec.auth); err == nil {
+			if raw, ok := nativeJSON(data); ok {
+				if err = c.Credentials.Import(id, credentials.Values{Secret: raw}, false); err != nil {
+					return nil, err
+				}
+			}
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return nil, err
+		}
+		if rel, err := filepath.Rel(c.StatePath, spec.auth); err == nil && filepath.IsLocal(rel) {
+			if data, err := os.ReadFile(spec.auth); err == nil {
+				if raw, valid := nativeJSON(data); valid && c.Credentials.Values(id).Secret == raw {
+					if err = os.Remove(spec.auth); err != nil {
+						return nil, err
+					}
+				}
+			}
+		}
+		if previous != "" {
+			relative, err := filepath.Rel(root, h.auth)
+			if err != nil {
+				return nil, err
+			}
+			if err := n.recoverSession(id, filepath.Join(previous, relative)); err != nil {
+				return nil, err
+			}
+		}
+		if err := n.EnsureHome(id); err != nil {
+			return nil, err
+		}
+		switch spec.name {
+		case "muse":
+			dir = filepath.Dir(dir)
+		case "claude":
+			c.ClaudeCredentialsPath = h.auth
+		}
+		if err = os.Setenv(spec.env, dir); err != nil {
+			return nil, err
+		}
+	}
+	if err := os.Setenv("KIAO_WORKER_NATIVE_CREDENTIALS", "1"); err != nil {
+		return nil, err
+	}
+	pending := link + ".new"
+	if err := os.Remove(pending); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+	if err := os.Symlink(root, pending); err != nil {
+		return nil, err
+	}
+	if err := os.Rename(pending, link); err != nil {
+		return nil, err
+	}
+	if oldLink != "" {
+		os.Remove(oldLink)
+	}
+	if previous != "" {
+		os.RemoveAll(previous)
+	}
+	ctx, stop := context.WithCancel(context.Background())
+	n.stop = stop
+	go func() {
+		defer close(n.done)
+		ticker := time.NewTicker(time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+				for id := range n.homes {
+					if err := n.capture(id, false); err != nil {
+						logging.LogMain.Warn("could not persist a renewed harness credential", "entry", id)
+					}
+				}
+			}
+		}
+	}()
+	ok = true
+	c.Native = n
+	return n, nil
+}
+
+// Recovery also accepts the private tmpfs directory used before a change of service configuration.
+func previousNativeRuntime(link, prefix, dcmsRoot string) (string, error) {
+	path, err := os.Readlink(link)
+	if errors.Is(err, os.ErrNotExist) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	if !filepath.IsAbs(path) || filepath.Clean(path) != path || !strings.HasPrefix(filepath.Base(path), prefix) {
+		return "", errors.New("unrecognized native credential runtime link")
+	}
+	if err := checkPrivateRuntime(path); errors.Is(err, os.ErrNotExist) {
+		return "", nil
+	} else if err != nil {
+		return "", err
+	}
+	return credentialstore.ExternalDirectory(dcmsRoot, path)
+}
+
+func linkHarnessConfig(source, dest, auth string, persistentDirs []string) error {
+	children, err := os.ReadDir(source)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	for _, child := range children {
+		if child.Name() == auth {
+			continue
+		}
+		if err := os.Symlink(filepath.Join(source, child.Name()), filepath.Join(dest, child.Name())); err != nil {
+			return err
+		}
+	}
+	for _, name := range persistentDirs {
+		if _, err := os.Lstat(filepath.Join(dest, name)); errors.Is(err, os.ErrNotExist) {
+			if err := os.MkdirAll(filepath.Join(source, name), 0700); err != nil {
+				return err
+			}
+			if err := os.Symlink(filepath.Join(source, name), filepath.Join(dest, name)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func nativeJSON(data []byte) (string, bool) {
+	var compact bytes.Buffer
+	if len(data) > 256<<10 || json.Compact(&compact, data) != nil || !strings.HasPrefix(compact.String(), "{") || compact.String() == "{}" {
+		return "", false
+	}
+	return compact.String(), true
+}
+
+func (n *NativeCredentials) write(id, path, secret string) error {
+	_, session := nativeJSON([]byte(secret))
+	if secret == "" || (id == "CLAUDE_TOKEN" && !session) {
+		// Claude accepts an opaque setup token through its own process environment. It has
+		// no native refresh session and the worker cannot infer its expiry.
+		err := os.Remove(path)
+		if err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		n.last[id] = nativeProjection{sha256.Sum256([]byte(secret)), sha256.Sum256(nil)}
+		return n.mark(path, secret, nil)
+	}
+	raw := []byte(secret)
+	if !session {
+		var value any
+		switch id {
+		case "CODEX_TOKEN":
+			value = map[string]string{"auth_mode": "apikey", "OPENAI_API_KEY": secret}
+		case "MUSE_TOKEN":
+			value = map[string]any{"schema_version": 1, "providers": map[string]any{"meta": map[string]string{"api_key": secret}}}
+		default:
+			return fmt.Errorf("use the harness API-key login to set this credential")
+		}
+		raw, _ = json.Marshal(value)
+	}
+	if err := filesystem.WriteFileAtomic(path, raw, 0600); err != nil {
+		return err
+	}
+	n.last[id] = nativeProjection{sha256.Sum256([]byte(secret)), sha256.Sum256(raw)}
+	return n.mark(path, secret, raw)
+}
+
+// Native settings written by atomically replacing a symlink (or created for the first time)
+// belong to the original CLI home. Sessions, plugins and skills already share directories.
+func syncHarnessSettings(runtime, source string) error {
+	children, err := os.ReadDir(runtime)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	for _, child := range children {
+		name := child.Name()
+		if !child.Type().IsRegular() {
+			continue
+		}
+		switch name {
+		case "config.toml", "settings.json", "settings.local.json", ".claude.json", "CLAUDE.md",
+			"AGENTS.md", "history.jsonl", "models_cache.json", "version.json", "trust.json":
+		default:
+			if !strings.HasSuffix(name, ".sqlite") && !strings.HasSuffix(name, ".sqlite-wal") && !strings.HasSuffix(name, ".sqlite-shm") {
+				continue
+			}
+		}
+		info, err := child.Info()
+		if err != nil {
+			return err
+		}
+		dest := filepath.Join(source, name)
+		if target, err := os.Stat(dest); err == nil && target.ModTime().After(info.ModTime()) {
+			continue
+		}
+		f, err := os.Open(filepath.Join(runtime, name))
+		if err != nil {
+			return err
+		}
+		err = filesystem.WriteStreamAtomic(dest, f, 0600)
+		f.Close()
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// A crash can fall between a CLI rotating its refresh token and the next poll. Match both
+// the last projected file and the vault value before adopting that pending rotation.
+func (n *NativeCredentials) mark(path, secret string, data []byte) error {
+	marker := fmt.Sprintf("%x %x", sha256.Sum256([]byte(secret)), sha256.Sum256(data))
+	return filesystem.WriteFileAtomic(path+".kiao-revision", []byte(marker), 0600)
+}
+
+func (n *NativeCredentials) recoverSession(id, path string) error {
+	marker, err := os.ReadFile(path + ".kiao-revision")
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	data, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	v := n.store.Values(id)
+	before, projected, _ := strings.Cut(string(marker), " ")
+	if fmt.Sprintf("%x", sha256.Sum256([]byte(v.Secret))) != before || fmt.Sprintf("%x", sha256.Sum256(data)) == projected {
+		return nil
+	}
+	if raw, ok := nativeJSON(data); ok {
+		return n.store.ReplaceIfCurrent(id, v, credentials.Values{Secret: raw})
+	}
+	return nil
+}
+
+// EnsureHome restores a missing or stale CLI home from the account vault. A CLI can
+// also remove its auth file during sign-in, so an unchanged projection is left alone.
+func (n *NativeCredentials) EnsureHome(id string) error {
+	return n.store.WithValues(id, func(v credentials.Values) error {
+		return n.project(id, v.Secret, false)
+	})
+}
+
+func (n *NativeCredentials) Apply(id string, v credentials.Values) error {
+	return n.project(id, v.Secret, true)
+}
+
+func (n *NativeCredentials) project(id, secret string, replace bool) error {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	h, ok := n.homes[id]
+	if !ok {
+		return errors.New("harness credential is unavailable")
+	}
+	if err := checkPrivateRuntime(n.root); errors.Is(err, os.ErrNotExist) {
+		if err := os.Mkdir(n.root, 0700); err != nil {
+			return err
+		}
+		if err := checkPrivateRuntime(n.root); err != nil {
+			return err
+		}
+	} else if err != nil {
+		return err
+	}
+	dir := filepath.Dir(h.auth)
+	if info, err := os.Lstat(dir); err == nil {
+		if !info.IsDir() {
+			return fmt.Errorf("invalid native credential directory %s", dir)
+		}
+		if replace || n.last[id].saved != sha256.Sum256([]byte(secret)) {
+			return n.write(id, h.auth, secret)
+		}
+		return nil
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+
+	// Publish the configuration links and the auth file together. A failed restore can be retried.
+	parent := filepath.Dir(dir)
+	if err := os.MkdirAll(parent, 0700); err != nil {
+		return err
+	}
+	stage, err := os.MkdirTemp(parent, ".session-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(stage)
+	file := filepath.Base(h.auth)
+	if err := linkHarnessConfig(h.source, stage, file, h.dirs); err != nil {
+		return err
+	}
+	if err := n.write(id, filepath.Join(stage, file), secret); err != nil {
+		return err
+	}
+	return os.Rename(stage, dir)
+}
+
+func (n *NativeCredentials) Capture(name string) error {
+	return n.capture(HarnessCredential(name), true)
+}
+
+func (n *NativeCredentials) capture(id string, required bool) error {
+	// Serialize with a manual update. Never hold the native lock while acquiring the store lock.
+	before := n.store.Values(id)
+	path := n.homes[id].auth
+	n.mu.Lock()
+	err := checkPrivateRuntime(n.root)
+	var data []byte
+	if err == nil {
+		data, err = os.ReadFile(path)
+	}
+	if errors.Is(err, os.ErrNotExist) && !required {
+		n.mu.Unlock()
+		return n.EnsureHome(id)
+	}
+	if err != nil {
+		n.mu.Unlock()
+		return err
+	}
+	digest := sha256.Sum256(data)
+	last := n.last[id]
+	n.mu.Unlock()
+	if last.saved != sha256.Sum256([]byte(before.Secret)) {
+		if required {
+			return errors.New("the saved harness credential changed during sign-in")
+		}
+		return n.EnsureHome(id)
+	}
+	if digest == last.file && !required {
+		return nil
+	}
+	value, ok := nativeJSON(data)
+	if !ok {
+		return errors.New("the harness did not produce a usable credential")
+	}
+	if err := n.store.ReplaceIfCurrent(id, before, credentials.Values{Secret: value}); err != nil {
+		return err
+	}
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	// A simultaneous manual save may already have replaced this file.
+	current, err := os.ReadFile(path)
+	if err == nil && sha256.Sum256(current) == digest {
+		n.last[id] = nativeProjection{sha256.Sum256([]byte(value)), digest}
+		return n.mark(path, value, data)
+	}
+	return nil
+}
+
+func (n *NativeCredentials) Close() {
+	n.stop()
+	<-n.done
+	for id := range n.homes {
+		if err := n.capture(id, false); err != nil {
+			logging.LogMain.Error("could not save harness credential on shutdown", "entry", id)
+			return
+		}
+	}
+	for _, h := range n.homes {
+		if err := syncHarnessSettings(filepath.Dir(h.auth), h.source); err != nil {
+			logging.LogMain.Error("could not persist harness settings on shutdown", "error", err)
+			return
+		}
+	}
+	os.Remove(n.link)
+	os.RemoveAll(n.root)
+}
+
+func (n *NativeCredentials) Directory() string { return n.root }
+
+// ClaudeSetupToken is an opaque manually supplied token. The CLI manages native OAuth sessions in its own file.
+func (c *Config) ClaudeSetupToken() string {
+	if c == nil || c.Credentials == nil {
+		return ""
+	}
+	value := c.Credentials.Values(HarnessCredential("claude")).Secret
+	if strings.HasPrefix(strings.TrimSpace(value), "{") {
+		return ""
+	}
+	return value
+}

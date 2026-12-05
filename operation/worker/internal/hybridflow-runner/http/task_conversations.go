@@ -1,0 +1,138 @@
+package runnerhttp
+
+import (
+	"context"
+	"errors"
+	"net/http"
+	"strings"
+
+	"kiao/worker/internal/core/errors"
+	"kiao/worker/internal/core/http"
+	"kiao/worker/internal/core/logging"
+	"kiao/worker/internal/hybridflow-runner/boards"
+	runnerconfig "kiao/worker/internal/hybridflow-runner/config"
+	"kiao/worker/internal/hybridflow-runner/conversations"
+)
+
+func (s *Service) newConversationDefaults(req CreateConversationRequestDto) (runnerconfig.ResolvedFolder, string, error) {
+	if req.Task != nil && req.Board != "" {
+		return runnerconfig.ResolvedFolder{}, "", faults.Invalid("choose either a board for a new task or an existing task")
+	}
+	if (req.Task != nil || req.Board != "") && s.hybridflowStore == nil {
+		return runnerconfig.ResolvedFolder{}, "", &httpkit.HTTPError{Status: http.StatusServiceUnavailable, Msg: "the board store is unavailable"}
+	}
+	if req.Task == nil {
+		folder, err := s.cfg.ResolveFolder(req.Folder)
+		return folder, "", err
+	}
+	if req.Task.Board == "" || req.Task.FlowNodeID == "" {
+		return runnerconfig.ResolvedFolder{}, "", faults.Invalid("a task reference requires a board and flow node ID")
+	}
+	board, err := s.hybridflowStore.Board(req.Task.Board)
+	if err != nil {
+		return runnerconfig.ResolvedFolder{}, "", err
+	}
+	node := board.FlowNode(req.Task.FlowNodeID)
+	if node == nil || (!node.IsAI() && !node.IsHuman()) {
+		return runnerconfig.ResolvedFolder{}, "", faults.Invalid("the referenced task does not exist on this board")
+	}
+	folderPath, err := board.NodeContext(node).RenderField("task folder", node.Settings.Folder)
+	if err != nil {
+		return runnerconfig.ResolvedFolder{}, "", faults.Invalid(err.Error())
+	}
+	if folderPath == "" && boards.HasContextReference(node.Settings.Folder) {
+		return runnerconfig.ResolvedFolder{}, "", faults.Invalid("the task folder reference resolved to an empty path")
+	}
+	folder, err := s.cfg.ResolveFolder(folderPath)
+	return folder, board.DisplayTitle(node), err
+}
+
+// Keep a new task conversation private until both stores have committed. A pending
+// record on disk lets the worker roll back an interrupted creation after a restart.
+func (s *Service) createConversation(ctx context.Context, meta conversations.ConversationMeta) (conversations.ConversationMeta, error) {
+	if meta.Task == nil {
+		return s.conversations.Create(meta)
+	}
+	s.taskLinksMu.Lock()
+	defer s.taskLinksMu.Unlock()
+
+	meta.TaskLinkPending = true
+	created, err := s.conversations.Create(meta)
+	if err != nil {
+		return created, err
+	}
+	err = s.writeTaskConversation(ctx, created)
+	if err == nil {
+		var committed conversations.ConversationMeta
+		committed, err = s.conversations.Update(created.ID, func(m *conversations.ConversationMeta) {
+			m.TaskLinkPending = false
+			m.TaskCreationPending = false
+		})
+		if err == nil {
+			return committed, nil
+		}
+	} else {
+		var refused *httpkit.HTTPError
+		if errors.As(err, &refused) && refused.Status >= 400 && refused.Status < 500 {
+			return conversations.ConversationMeta{}, errors.Join(err, s.conversations.Delete(created.ID))
+		}
+	}
+	return conversations.ConversationMeta{}, errors.Join(err, s.discardTaskCreation(context.WithoutCancel(ctx), created))
+}
+
+func (s *Service) writeTaskConversation(ctx context.Context, meta conversations.ConversationMeta) error {
+	if !meta.TaskCreationPending {
+		return s.hybridflowStore.AddTaskConversation(ctx, *meta.Task, meta.ID, meta.Owner)
+	}
+	title := meta.Title
+	if !meta.TitleSetByUser {
+		title, _, _ = strings.Cut(meta.CreatedAt, "T")
+	}
+	node := boards.FlowNode{
+		ID:     meta.Task.FlowNodeID,
+		Type:   boards.FlowNodeTypeAI,
+		Title:  title,
+		Status: boards.FlowNodeStatusDraft,
+		Chat:   meta.ID,
+		Settings: boards.FlowNodeSettings{
+			Agent: meta.AgentVersion.AgentID, Harness: meta.Harness, ProfileID: meta.ProfileID, Model: meta.Model,
+			Effort: meta.Effort, Permission: meta.PermissionMode, Folder: "/" + meta.Folder,
+		},
+	}
+	return s.hybridflowStore.CreateFlowNode(ctx, meta.Task.Board, node, meta.Owner)
+}
+
+func (s *Service) discardTaskCreation(ctx context.Context, meta conversations.ConversationMeta) error {
+	var err error
+	if meta.TaskCreationPending {
+		err = s.hybridflowStore.DeleteFlowNode(ctx, *meta.Task, meta.Owner)
+	} else {
+		err = s.hybridflowStore.UnlinkConversation(ctx, meta.ID, meta.Owner)
+	}
+	if err != nil {
+		return err
+	}
+	return s.conversations.Delete(meta.ID)
+}
+
+// Retry unfinished rollbacks when the registry opens. Listing other conversations
+// stays available while a temporarily unreachable board store recovers.
+func (s *Service) recoverTaskConversationCreations() {
+	if s.hybridflowStore == nil || !s.taskLinksMu.TryLock() {
+		return
+	}
+	pending := s.conversations.PendingTaskLinks()
+	if len(pending) == 0 {
+		s.taskLinksMu.Unlock()
+		return
+	}
+	go func() {
+		defer s.taskLinksMu.Unlock()
+		for _, meta := range pending {
+			if err := s.discardTaskCreation(context.Background(), meta); err != nil {
+				logging.LogMain.Warn("could not roll back pending task conversation", "conversation", meta.ID, "error", err)
+				return
+			}
+		}
+	}()
+}

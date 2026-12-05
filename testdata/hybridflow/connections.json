@@ -1,0 +1,163 @@
+[
+    {
+        "name": "Start can lead to Shutdown",
+        "flowNodes": [
+            {"id": "start", "type": "start", "onSuccess": {"flowNode": "off"}},
+            {"id": "off", "type": "shutdown"}
+        ],
+        "checks": [{"root": "start"}]
+    },
+    {
+        "name": "Start cannot have a predecessor",
+        "flowNodes": [
+            {"id": "task", "onSuccess": {"flowNode": "start"}},
+            {"id": "start", "title": "Start", "type": "start"}
+        ],
+        "checks": [{
+            "root": "task",
+            "dashboardIssue": "“Start” cannot have a predecessor.",
+            "workerIssue": "flow node \"Start\" cannot have a predecessor"
+        }]
+    },
+    {
+        "name": "Shutdown's historical successor is cleared for the Dashboard but checked by the worker",
+        "flowNodes": [
+            {"id": "start", "type": "start", "onSuccess": {"flowNode": "off"}},
+            {"id": "off", "title": "Shutdown", "type": "shutdown", "onSuccess": {"flowNode": "old"}},
+            {"id": "old", "archived": true}
+        ],
+        "checks": [{
+            "root": "start",
+            "workerIssue": "flow node \"Shutdown\" cannot have a successor"
+        }]
+    },
+    {
+        "name": "Display nodes cannot have predecessors",
+        "flowNodes": [
+            {"id": "task", "type": "gateway", "onSuccess": {"flowNodes": ["note", "value", "role"]}},
+            {"id": "note", "type": "note"},
+            {"id": "value", "type": "value"},
+            {"id": "role", "type": "role"}
+        ],
+        "checks": [
+            {"root": "note", "dashboardIssue": "“note” cannot have a predecessor.", "workerIssue": "flow node \"note\" cannot have a predecessor"},
+            {"root": "value", "dashboardIssue": "“value” cannot have a predecessor.", "workerIssue": "flow node \"value\" cannot have a predecessor"},
+            {"root": "role", "dashboardIssue": "“role” cannot have a predecessor.", "workerIssue": "flow node \"role\" cannot have a predecessor"}
+        ]
+    },
+    {
+        "name": "Both gateways can join and split",
+        "flowNodes": [
+            {"id": "start", "type": "start", "onSuccess": {"flowNode": "parallel"}},
+            {"id": "one", "onSuccess": {"flowNode": "parallel"}},
+            {"id": "two", "onSuccess": {"flowNode": "exclusive"}},
+            {"id": "parallel", "type": "gateway", "onSuccess": {"flowNodes": ["exclusive", "left"]}},
+            {"id": "exclusive", "type": "exclusive-gateway", "onSuccess": {"flowNodes": ["right", "off"]}},
+            {"id": "left"},
+            {"id": "right"},
+            {"id": "off", "type": "shutdown"}
+        ],
+        "checks": [{"root": "start"}]
+    },
+    {
+        "name": "Limiter can have two successors",
+        "flowNodes": [
+            {"id": "limit", "type": "limiter", "onSuccess": {"flowNodes": ["one", "two"]}},
+            {"id": "one"},
+            {"id": "two"}
+        ],
+        "checks": [{"root": "limit"}]
+    },
+    {
+        "name": "Limiter counts declared branches to archived and missing nodes",
+        "flowNodes": [
+            {"id": "limit", "type": "limiter", "onSuccess": {"flowNodes": ["one", "two", "archived", "missing"]}},
+            {"id": "one"},
+            {"id": "two"},
+            {"id": "archived", "archived": true}
+        ],
+        "checks": [{
+            "root": "one",
+            "dashboardIssue": "“limit” can have only two successors.",
+            "workerIssue": "flow node \"limit\" can have only two successors"
+        }]
+    },
+    {
+        "name": "A system script can have one successor",
+        "flowNodes": [
+            {"id": "script", "type": "system-script", "onSuccess": {"flowNodes": ["next"]}},
+            {"id": "next"}
+        ],
+        "checks": [{"root": "script"}]
+    },
+    {
+        "name": "A system script counts a second successor even if it is archived",
+        "flowNodes": [
+            {"id": "script", "type": "system-script", "onSuccess": {"flowNodes": ["next", "archived"]}},
+            {"id": "next"},
+            {"id": "archived", "archived": true}
+        ],
+        "checks": [{
+            "root": "next",
+            "dashboardIssue": "“script” can have only one successor. Use a gateway to split branches.",
+            "workerIssue": "flow node \"script\" can have only one successor; use a gateway to split branches"
+        }]
+    },
+    {
+        "name": "A node cannot link to itself",
+        "flowNodes": [
+            {"id": "task", "onSuccess": {"flowNode": "task"}}
+        ],
+        "checks": [{
+            "root": "task",
+            "dashboardIssue": "“task” cannot be chained to itself.",
+            "workerIssue": "flow node \"task\" cannot be chained to itself"
+        }]
+    },
+    {
+        "name": "Archived nodes contribute no active edges and stop traversal",
+        "flowNodes": [
+            {"id": "first", "onSuccess": {"flowNode": "target"}},
+            {"id": "target", "onSuccess": {"flowNode": "bridge"}},
+            {"id": "bridge", "type": "gateway", "archived": true, "onSuccess": {"flowNodes": ["target", "invalid"]}},
+            {"id": "retired", "type": "shutdown", "archived": true, "onSuccess": {"flowNode": "target"}},
+            {"id": "invalid", "type": "start"},
+            {"id": "third", "onSuccess": {"flowNode": "invalid"}}
+        ],
+        "checks": [
+            {"root": "first"},
+            {"root": "bridge"},
+            {"root": "retired"},
+            {"root": "invalid", "dashboardIssue": "“invalid” cannot have a predecessor.", "workerIssue": "flow node \"invalid\" cannot have a predecessor"}
+        ]
+    },
+    {
+        "name": "A historical join leaves an independent chain playable",
+        "flowNodes": [
+            {"id": "first", "onSuccess": {"flowNode": "target"}},
+            {"id": "second", "type": "exclusive-gateway", "onSuccess": {"flowNodes": ["target"]}},
+            {"id": "target", "type": "limiter"},
+            {"id": "elsewhere", "onSuccess": {"flowNode": "last"}},
+            {"id": "last"}
+        ],
+        "checks": [
+            {
+                "root": "first",
+                "dashboardIssue": "“target” can have only one predecessor. Use a gateway to join branches.",
+                "workerIssue": "flow node \"target\" can have only one predecessor; use a gateway to join branches"
+            },
+            {"root": "elsewhere"}
+        ]
+    },
+    {
+        "name": "The historical single and branch fields both count in the worker's shape check",
+        "flowNodes": [
+            {"id": "task", "onSuccess": {"flowNode": "next", "flowNodes": ["next"]}},
+            {"id": "next"}
+        ],
+        "checks": [{
+            "root": "task",
+            "workerIssue": "flow node \"task\" can have only one successor; use a gateway to split branches"
+        }]
+    }
+]

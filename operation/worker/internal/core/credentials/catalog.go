@@ -1,0 +1,305 @@
+package credentials
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/url"
+	"os"
+	"regexp"
+	"slices"
+	"strings"
+
+	"kiao/credentialstore"
+	faults "kiao/worker/internal/core/errors"
+)
+
+type Field struct {
+	Name      string `json:"name"`
+	Label     string `json:"label"`
+	Optional  bool   `json:"optional,omitempty"`
+	Pattern   string `json:"pattern,omitempty"`
+	Message   string `json:"message,omitempty"`
+	Multiline bool   `json:"multiline,omitempty"`
+}
+
+type Requirement struct {
+	ID          string       `json:"id"`
+	Name        string       `json:"name"`
+	Fields      []Field      `json:"fields"`
+	Acquire     string       `json:"acquire,omitempty"`
+	Test        string       `json:"test,omitempty"`
+	Scope       ProjectScope `json:"scope,omitempty"`
+	Description string       `json:"description,omitempty"`
+	projectID   string
+}
+
+type Entry struct {
+	Requirement
+	User      string `json:"user,omitempty"`
+	URL       string `json:"url,omitempty"`
+	HasSecret bool   `json:"hasSecret"`
+	Tested    bool   `json:"tested"`
+	ReadOnly  bool   `json:"readOnly,omitempty"`
+}
+
+type Procedure struct {
+	ID      string                                      `json:"id"`
+	Kind    string                                      `json:"kind"`
+	Methods []string                                    `json:"methods,omitempty"`
+	Harness string                                      `json:"harness,omitempty"`
+	Run     func(context.Context, string, Values) error `json:"-"`
+}
+
+type Catalog struct {
+	Store *Store
+	// Providers are registered during assembly and consulted on each request.
+	Providers  []func() []Requirement
+	Procedures map[string]Procedure
+	// NamedKeyTemplates supplies additional credential families. Each template ID is a key prefix.
+	NamedKeyTemplates func() []Requirement
+	// Apply lets a native CLI consume a manually entered credential.
+	Apply map[string]func(Values) error
+}
+
+func (c *Catalog) builtInRequirements() []Requirement {
+	var reqs []Requirement
+	for _, provider := range c.Providers {
+		for _, r := range provider() {
+			r.Fields = slices.Clone(r.Fields)
+			for i, field := range r.Fields {
+				if field.Label == "" {
+					r.Fields[i].Label = map[string]string{"user": "User name", "secret": "Secret", "url": "URL"}[field.Name]
+				}
+			}
+			reqs = append(reqs, r)
+		}
+	}
+	return reqs
+}
+
+func (c *Catalog) requirements() ([]Requirement, error) {
+	reqs := c.builtInRequirements()
+	m, err := c.Store.ProjectManifest()
+	for _, declaration := range m.Credentials {
+		reqs = append(reqs, declaration.requirement(m.ProjectID))
+	}
+	slices.SortFunc(reqs, func(a, b Requirement) int { return strings.Compare(a.Name, b.Name) })
+	return reqs, err
+}
+
+var EnvName = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
+
+var NamedID = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$`)
+
+func PiKey(id string) Requirement {
+	return Requirement{ID: PiPrefix + id, Name: "Pi API key · " + id, Fields: []Field{Token("API key")}}
+}
+
+func GitKey(id string) Requirement {
+	return Requirement{ID: GitPrefix + id, Name: "Git SSH key · " + id, Fields: []Field{
+		{Name: "url", Label: "Repository SSH URL", Optional: true},
+		{Name: "secret", Label: "Private key", Multiline: true, Pattern: `^-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY-----`, Message: "Paste a private key in OpenSSH or PEM format."},
+	}, Test: "git-read"}
+}
+
+func Token(label string) Field {
+	return Field{Name: "secret", Label: label, Pattern: `^[^\r\n]+$`, Message: "Enter the credential on one line."}
+}
+
+func (c *Catalog) Find(id string) (Requirement, error) {
+	if strings.HasPrefix(id, ProjectPrefix) {
+		m, err := c.Store.ProjectManifest()
+		if err != nil {
+			return Requirement{}, faults.Invalid(err.Error())
+		}
+		if r, ok := m.find(id); ok {
+			return r, nil
+		}
+		return Requirement{}, os.ErrNotExist
+	}
+	for _, r := range c.builtInRequirements() {
+		if r.ID == id {
+			return r, nil
+		}
+	}
+	for _, template := range c.templates() {
+		if name, ok := strings.CutPrefix(id, template.ID); ok && NamedID.MatchString(name) {
+			template.ID, template.Name = id, template.Name+name
+			return template, nil
+		}
+	}
+	return Requirement{}, os.ErrNotExist
+}
+
+func (c *Catalog) templates() []Requirement {
+	templates := []Requirement{GitKey("")}
+	if c.NamedKeyTemplates != nil {
+		templates = append(templates, c.NamedKeyTemplates()...)
+	}
+	return templates
+}
+
+func (s Snapshot) entry(r Requirement) Entry {
+	v, readOnly := s.lookup(r.storageScope(s.vault, s.context), r.ID)
+	if readOnly {
+		r.Test = ""
+	}
+	return Entry{Requirement: r, User: v.User, URL: v.URL, HasSecret: v.Secret != "", Tested: v.Tested, ReadOnly: readOnly}
+}
+
+func Validate(r Requirement, v Values) error {
+	for _, field := range r.Fields {
+		var value string
+		switch field.Name {
+		case "user":
+			value = v.User
+		case "url":
+			value = v.URL
+		case "secret":
+			value = v.Secret
+		}
+		if value == "" {
+			if field.Optional {
+				continue
+			}
+			return faults.Invalid("Enter " + field.Label + ".")
+		}
+		if field.Pattern != "" {
+			ok, err := regexp.MatchString(field.Pattern, value)
+			if err != nil {
+				return fmt.Errorf("invalid credential requirement %s", r.ID)
+			}
+			if !ok {
+				if field.Message != "" {
+					return faults.Invalid(field.Message)
+				}
+				return faults.Invalid("Check " + field.Label + ".")
+			}
+		}
+		if field.Name == "url" {
+			u, err := url.Parse(value)
+			if strings.HasPrefix(r.ID, GitPrefix) {
+				if err != nil || u.Scheme != "ssh" || u.Hostname() == "" || u.Path == "" || u.RawQuery != "" || u.Fragment != "" || (u.User != nil && strings.Contains(u.User.String(), ":")) {
+					return faults.Invalid("Enter an ssh:// repository URL.")
+				}
+			} else if _, err := credentialstore.ServiceURL(value); err != nil {
+				return faults.Invalid("Enter an HTTP or HTTPS URL without embedded credentials, query or fragment.")
+			}
+		}
+	}
+	return nil
+}
+
+func (c *Catalog) Update(r Requirement, p Patch) error {
+	return c.edit(r, func(vault credentialstore.Vault, scope string, old record) error {
+		v := old.Values
+		for _, input := range []struct {
+			name  string
+			value *string
+			dest  *string
+		}{{"user", p.User, &v.User}, {"url", p.URL, &v.URL}, {"secret", p.Secret, &v.Secret}} {
+			if input.value == nil {
+				continue
+			}
+			if !slices.ContainsFunc(r.Fields, func(f Field) bool { return f.Name == input.name }) {
+				return faults.Invalid("This entry does not accept that field.")
+			}
+			if input.name == "secret" {
+				*input.dest = *input.value
+			} else {
+				*input.dest = strings.TrimSpace(*input.value)
+			}
+		}
+		if err := Validate(r, v); err != nil {
+			return err
+		}
+		if v == old.Values && !old.Seed {
+			return nil
+		}
+		return c.persist(vault, scope, r.ID, old, v)
+	})
+}
+
+func (c *Catalog) Check(ctx context.Context, r Requirement) error {
+	procedure := c.Procedures[r.Test]
+	if procedure.Run == nil {
+		return faults.Invalid("No test procedure is available.")
+	}
+	snapshot, err := c.Store.Snapshot()
+	if err != nil {
+		return err
+	}
+	scope := r.storageScope(snapshot.vault, snapshot.context)
+	before, readOnly := snapshot.lookup(scope, r.ID)
+	if readOnly {
+		return launchManagedError()
+	}
+	err = Validate(r, before.Values)
+	if err == nil {
+		err = procedure.Run(ctx, r.ID, before.Values)
+	}
+	if saveErr := c.edit(r, func(v credentialstore.Vault, currentScope string, current record) error {
+		if currentScope != scope || current.Revision != before.Revision {
+			return faults.Invalid("The entry changed during the test. Test the saved values again.")
+		}
+		if passed := err == nil; current.Tested != passed {
+			current.Tested = passed
+			v.Put(scope, r.ID, current)
+			return c.Store.save(v)
+		}
+		return nil
+	}); saveErr != nil {
+		return saveErr
+	}
+	if err != nil {
+		var client *faults.ClientError
+		if errors.As(err, &client) {
+			return err
+		}
+		return faults.Invalid("The credential test failed.")
+	}
+	return nil
+}
+
+func launchManagedError() error {
+	return faults.Invalid("This connection is managed by the running instance.")
+}
+
+func (c *Catalog) edit(r Requirement, apply func(credentialstore.Vault, string, record) error) error {
+	s := c.Store
+	return s.withVault(func(v credentialstore.Vault) error {
+		scope := r.storageScope(v, s.location.Context)
+		s.mu.RLock()
+		old, readOnly := (Snapshot{v, s.location.Context, s.launch}).lookup(scope, r.ID)
+		s.mu.RUnlock()
+		if readOnly {
+			return launchManagedError()
+		}
+		return apply(v, scope, old)
+	})
+}
+
+func (c *Catalog) Clear(r Requirement) error {
+	return c.edit(r, func(v credentialstore.Vault, scope string, old record) error {
+		return c.persist(v, scope, r.ID, old, Values{})
+	})
+}
+
+// persist expects the store lock. Publish the edit after the native projection succeeds.
+func (c *Catalog) persist(vault credentialstore.Vault, scope, id string, old record, v Values) error {
+	s := c.Store
+	apply := c.Apply[id]
+	if apply != nil {
+		if err := apply(v); err != nil {
+			return errors.Join(err, apply(old.Values))
+		}
+	}
+	vault.Put(scope, id, record{Values: v, Revision: old.Revision + 1})
+	err := s.save(vault)
+	if err != nil && apply != nil {
+		vault.Put(scope, id, old)
+		return errors.Join(err, s.save(vault), apply(old.Values))
+	}
+	return err
+}

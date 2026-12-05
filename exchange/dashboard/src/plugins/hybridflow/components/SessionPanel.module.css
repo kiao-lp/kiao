@@ -1,0 +1,47 @@
+.header,
+.switcher {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px 4px 10px;
+    border-bottom: 1px solid var(--border, #e8e8e8);
+}
+
+.header {
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.caption {
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted, #888);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: auto;
+}
+
+.filter {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 4px;
+    font-size: 0.82em;
+    cursor: pointer;
+}
+
+.actions .filter {
+    align-self: center;
+}
+
+.select {
+    flex: 1;
+    min-width: 0;
+}
