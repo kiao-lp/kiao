@@ -1,0 +1,67 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiao-list-card-gap);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text);
+}
+
+/* Keep the stack's floating close outside the trailing actions, including after scrolling. */
+:global(.cms-stack-panel):has(.list) > :global(.cms-panel-corner-button) {
+    inset-inline-end: 1px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: var(--kiao-list-card-padding);
+    border: 1px solid var(--border);
+    border-radius: var(--kiao-list-card-radius);
+}
+
+.header, .title, .toggle, .actions {
+    display: flex;
+    align-items: center;
+}
+
+.header { gap: 4px; min-height: 24px; }
+.title, .toggle { flex: 1; gap: 4px; min-width: 0; text-align: start; }
+
+.toggle, .toggle:hover, .toggle:focus {
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chevron { justify-content: center; flex: 0 0 24px; }
+.name { overflow-wrap: anywhere; }
+.title .name { font-weight: 500; }
+.status, .metadata, .detail > footer { color: var(--muted); font-size: 0.8rem; }
+.status { margin-inline-start: auto; text-align: end; }
+.metadata, .detail { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.detail[hidden] { display: none; }
+.detail { gap: 4px; }
+.detail > p { margin: 4px 0 0; font-size: 0.85rem; white-space: pre-wrap; }
+.detail > footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.detail > footer code { padding: 0; color: inherit; background: transparent; font: 0.7rem var(--card-list-monospace); user-select: all; }
+
+.actions { gap: 2px; }
+@media (hover: hover) and (pointer: fine) {
+    .actions { opacity: 0; }
+    .card:hover > .header > .actions, .card:focus-within > .header > .actions { opacity: 1; }
+}
+@media (pointer: coarse) {
+    .header button { min-height: 32px; min-width: 32px; }
+}

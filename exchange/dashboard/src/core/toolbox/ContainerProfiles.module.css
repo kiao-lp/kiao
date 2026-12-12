@@ -1,0 +1,42 @@
+.panel, .editor {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+}
+
+.composer {
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px 6px 0;
+}
+
+.fields { border: 0; margin: 0; padding: 0; }
+.fields :global(.kiao-form-row) { align-items: start; }
+.group > button { align-self: start; }
+.actions { display: flex; flex-wrap: wrap; gap: 4px 6px; justify-content: flex-end; }
+.field, .wideField { flex: 1 1 10rem; min-width: 0; }
+.wideField { flex: 2 1 14rem; }
+.field:has(:global(.ant-select)), .field:has(input[type="number"]) { flex: 0 1 11rem; }
+.field label, .wideField label { display: block; color: var(--muted); }
+.inputTarget { display: block; }
+.inputTarget > :global(.ant-select) { width: 100%; }
+.inputTarget > input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--kiao-form-control-height);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    background: var(--input-bg);
+}
+.inputTarget > input::placeholder { color: var(--muted); opacity: 1; }
+.inputTarget > input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.inputTarget > input:disabled { pointer-events: none; opacity: 0.7; }
+.inputTarget > input[aria-invalid="true"] { border-color: var(--profile-error); }
+.fieldError, .rowError { display: flex; align-items: baseline; gap: 4px; color: var(--profile-error); font-size: 0.88em; }
+.rowError { flex-basis: 100%; }
+
+@media (pointer: coarse) {
+    .editor .inputTarget > :global(.ant-select) { --ant-select-height: 32px; }
+    .inputTarget > input, .editor button { min-height: 32px; }
+    .editor button { min-width: 32px; }
+}

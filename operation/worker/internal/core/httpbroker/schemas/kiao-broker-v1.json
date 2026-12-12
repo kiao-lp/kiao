@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KIAO HTTP broker bindings v1",
+  "type": "object",
+  "required": ["schemaVersion", "integration", "contracts", "operations"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "integration": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$"},
+    "contracts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "operations": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/text"},
+      "additionalProperties": {"$ref": "#/$defs/policy"}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "pointer": {"type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$"},
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contract", "resourceSchema", "bindings", "authentication"],
+      "oneOf": [{"required": ["response"]}, {"required": ["artifact"]}],
+      "properties": {
+        "contract": {"$ref": "#/$defs/text"},
+        "resourceSchema": {"$ref": "#/$defs/text"},
+        "bindings": {"type": "object", "additionalProperties": {"$ref": "#/$defs/binding"}},
+        "requestBody": {
+          "type": "object", "additionalProperties": false,
+          "required": ["mediaType", "base64urlFromParameters", "sha256FromResource", "maxBytes"],
+          "properties": {
+            "mediaType": {"enum": ["text/xml", "application/octet-stream", "multipart/form-data"]},
+            "base64urlFromParameters": {"$ref": "#/$defs/fieldPointer"},
+            "sha256FromResource": {"$ref": "#/$defs/fieldPointer"},
+            "filenameFromResource": {"$ref": "#/$defs/fieldPointer"},
+            "xmlReport": {
+              "type": "object", "additionalProperties": false, "required": ["format","scopeFromResource","lookupOperation"],
+              "properties": {"format": {"enum":["junit","nunit","xunit","testng","robot"]}, "scopeFromResource":{"$ref":"#/$defs/fieldPointer"}, "lookupOperation":{"$ref":"#/$defs/text"}}
+            },
+            "xmlRoots": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+            "maxBytes": {"type": "integer", "minimum": 1, "maximum": 65536}
+          }
+        },
+        "aggregate": {
+          "type": "object", "additionalProperties": false, "required": ["items","field","order","result","publicSchema"],
+          "properties": {
+            "items": {"$ref":"#/$defs/text"}, "field": {"$ref":"#/$defs/pointer"}, "result": {"$ref":"#/$defs/text"}, "publicSchema": {"$ref":"#/$defs/text"},
+            "order": {"type":"array","minItems":1,"maxItems":32,"uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
+            "maskOnUnknown": {"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/text"}}
+          }
+        },
+        "preflight": {
+          "type": "array", "minItems": 1, "maxItems": 8,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["operationId"],
+            "not": {"required": ["resource", "eachResource"]},
+            "properties": {
+              "operationId": {"$ref": "#/$defs/text"},
+              "resource": {"$ref": "#/$defs/fieldPointer"}, "eachResource": {"$ref": "#/$defs/fieldPointer"},
+              "version": {"$ref": "#/$defs/equality"}
+            }
+          }
+        },
+        "maxRedirects": {"type": "integer", "minimum": 1, "maximum": 4},
+        "poll": {
+          "type": "object", "additionalProperties": false, "required": ["fromOperation", "pathParameter"],
+          "properties": {"fromOperation": {"$ref": "#/$defs/text"}, "pathParameter": {"$ref": "#/$defs/text"}, "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 32}}
+        },
+        "authentication": {
+          "type": "object", "additionalProperties": false,
+          "required": ["connectionType"],
+          "properties": {"exchange": {"enum": ["xray", "graph"]}, "scheme": {"$ref": "#/$defs/text"}, "connectionType": {"$ref": "#/$defs/text"}}
+        },
+        "pagination": {
+          "type": "object", "additionalProperties": false, "required": ["query", "items", "maxPages"],
+          "if": {"required": ["mode"], "properties": {"mode": {"const": "offset"}}},
+          "then": {"required": ["offset"], "anyOf": [{"required": ["total"]},{"required": ["last"]}], "not": {"required": ["next"]}},
+          "else": {"required": ["next"], "not": {"anyOf": [{"required": ["offset"]},{"required": ["total"]}]}},
+          "properties": {
+            "mode": {"enum": ["link","cursor","offset"]},
+            "offset": {"$ref": "#/$defs/fieldPointer"}, "total": {"$ref": "#/$defs/fieldPointer"}, "last": {"$ref": "#/$defs/fieldPointer"},
+            "next": {"$ref": "#/$defs/fieldPointer"}, "query": {"$ref": "#/$defs/text"},
+            "items": {"$ref": "#/$defs/text"}, "maxPages": {"type":"integer","minimum":1,"maximum":10}
+          }
+        },
+        "response": {
+          "type": "object", "minProperties": 1, "additionalProperties": false,
+          "patternProperties": {"^[1-5][0-9][0-9]$": {"oneOf": [
+            {"$ref": "#/$defs/projection"},
+            {"type": "object", "additionalProperties": false, "required": ["empty"], "properties": {"empty": {"const": true}}},
+            {"type": "object", "additionalProperties": false, "required": ["followUp"], "properties": {"followUp": {"$ref": "#/$defs/text"}}},
+            {"type": "object", "additionalProperties": false, "required": ["bytes"], "properties": {"bytes": {"$ref": "#/$defs/bytes"}}}
+          ]}}
+        },
+        "artifact": {
+          "type": "object", "additionalProperties": false,
+          "required": ["mediaType", "maxBytes", "sha256FromResource"],
+          "properties": {
+            "mediaType": {"type": "string", "pattern": "^application/[a-z0-9][a-z0-9.+-]*$"},
+            "maxBytes": {"type": "integer", "minimum": 1, "maximum": 268435456},
+            "sha256FromResource": {"$ref": "#/$defs/pointer"}
+          }
+        }
+      }
+    },
+    "fieldPointer": {"allOf": [{"$ref": "#/$defs/pointer"}, {"minLength": 1}]},
+    "bytes": {
+      "type": "object", "additionalProperties": false, "required": ["mediaType", "maxBytes"],
+      "properties": {
+        "mediaType": {"enum": ["text/plain", "text/x-diff", "application/octet-stream"]},
+        "maxBytes": {"type": "integer", "minimum": 1, "maximum": 262144}
+      }
+    },
+    "binding": {
+      "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": false,
+      "properties": {"fromResource": {"$ref": "#/$defs/pointer"}, "fromParameters": {"$ref": "#/$defs/pointer"}, "const": true}
+    },
+    "tupleFields": {"type":"object","minProperties":1,"maxProperties":16,
+      "propertyNames":{"$ref":"#/$defs/pointer"},"additionalProperties":{"$ref":"#/$defs/pointer"}},
+    "equality": {
+      "type": "object", "additionalProperties": false, "required": ["body","resource"],
+      "properties": {"body": {"$ref":"#/$defs/fieldPointer"}, "resource": {"$ref":"#/$defs/fieldPointer"}}
+    },
+    "projection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["select", "publicSchema"],
+      "properties": {
+        "filterRows": {
+          "type": "object", "minProperties": 1, "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["allow"],
+            "if": {"required":["members"]}, "then":{"required":["memberFields"]}, "else":{"required":["fields"],"not":{"required":["memberFields"]}},
+            "properties": {
+              "allow": {"$ref": "#/$defs/fieldPointer"},
+              "fields": {"$ref":"#/$defs/tupleFields"}, "members": {"$ref":"#/$defs/fieldPointer"},
+              "memberFields": {"$ref":"#/$defs/tupleFields"}
+            }
+          }
+        },
+        "requireText": {
+          "type":"array", "items":{
+            "type":"object","additionalProperties":false,"required":["body","resource","format"],
+            "properties":{"body":{"$ref":"#/$defs/fieldPointer"},"resource":{"$ref":"#/$defs/fieldPointer"},"format":{"enum":["plain","storageParagraph"]}}
+          }
+        },
+        "requireEachEqual": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["items","field","resource"],
+            "properties": {"items": {"$ref":"#/$defs/pointer"}, "field": {"$ref":"#/$defs/pointer"}, "resource": {"$ref":"#/$defs/pointer"}}
+          }
+        },
+        "requireEqual": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["body", "resource"],
+            "properties": {"body": {"$ref": "#/$defs/pointer"}, "resource": {"$ref": "#/$defs/pointer"},
+              "when":{"type":"object","additionalProperties":false,"required":["body","value"],
+                "properties":{"body":{"$ref":"#/$defs/fieldPointer"},"value":{"$ref":"#/$defs/text"}}}}
+          }
+        },
+        "select": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pointer"}},
+        "publicSchema": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}

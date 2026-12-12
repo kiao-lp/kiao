@@ -1,0 +1,14 @@
+/* Compact Card */
+.kiao-card.kiao-compact {
+  padding: 20px;
+}
+
+.kiao-card.kiao-compact h1,
+.kiao-card.kiao-compact h2,
+.kiao-card.kiao-compact h3 {
+  margin-bottom: 10px;
+}
+
+.kiao-card.kiao-compact p {
+  margin-bottom: 8px;
+}

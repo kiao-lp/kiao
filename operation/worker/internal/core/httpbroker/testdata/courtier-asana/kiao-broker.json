@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "integration": "asana",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "asana.task.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas/task.json#/$defs/TaskResource",
+      "bindings": {
+        "path.task_gid": {
+          "fromResource": "/gid"
+        }
+      },
+      "authentication": {
+        "scheme": "asanaBearer",
+        "connectionType": "asana"
+      },
+      "response": {
+        "200": {
+          "requireEqual": [
+            {
+              "body": "/data/gid",
+              "resource": "/gid"
+            }
+          ],
+          "select": {
+            "gid": "/data/gid",
+            "name": "/data/name",
+            "completed": "/data/completed"
+          },
+          "publicSchema": "schemas/task.json#/$defs/PublicTask"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+/* Shared defaults have lower specificity than a theme or an application's overrides. */
+:where(:root, [data-theme]) {
+    --padding: 11px;
+    --app-height: 100vh;
+    --kiao-checkbox-radius: 4px;
+    --button-hover-bg: var(--accent);
+    --button-hover-border: var(--accent);
+    --button-hover-ink: var(--bg);
+    --kiao-heading-weight: 600;
+    --kiao-code-font-family: 'JetBrains Mono', monospace;
+    --kiao-warning-surface: rgba(255, 102, 125, 0.1);
+    --kiao-compact-gap: 7px;
+    --kiao-compact-control-height: 23px;
+    --kiao-compact-line-height: 16px;
+    --kiao-compact-padding-inline: 6px;
+    --kiao-list-card-radius: 6px;
+    --kiao-list-card-padding: 8px 10px;
+    --kiao-list-card-gap: 6px;
+    --card-resting-fill: var(--diagram-box-fill);
+    --selection-rail: none;
+
+    --panel-surface: transparent;
+    --surface-sunken: rgba(127, 127, 127, 0.08);
+    --shadow-panel-action: 0 1px 4px rgba(0, 0, 0, 0.2);
+    --shadow-tree-action: 0 1px 4px rgba(0, 0, 0, 0.18);
+    --shadow-zoom-popup: 0 10px 34px rgba(0, 0, 0, 0.32);
+
+    --status-success: #2f855a;
+    --status-attention: #b7791f;
+    --status-danger: #c53030;
+    --status-info: #2b6cb0;
+    --editor-divider: #ccc;
+    --diff-font-size: 13px;
+    --feedback-success: #52c41a;
+    --feedback-error: #ff4d4f;
+    --warning-border: #ffe58f;
+    --warning-foreground: #ad6800;
+    --error-heading: #d4a017;
+    --markdown-copy-ink: #88aaff;
+    --markdown-copy-hover-ink: #aaccff;
+    --markdown-copy-hover-bg: rgba(100, 150, 255, 0.3);
+    --diff-dirty-ink: #e2c08d;
+    --diff-error-ink: #f47174;
+    --editor-markdown-code-ink: #a9dc76;
+    --font-mono: monospace;
+    --editor-font-family: var(--font-mono);
+    --editor-font-size: 14px;
+    --editor-gutter-ink: #838383;
+    --editor-active-line-bg: transparent;
+    --diff-removed-line: rgba(229, 83, 75, 0.18);
+    --diff-added-line: rgba(70, 149, 74, 0.2);
+    --diff-removed-text: rgba(229, 83, 75, 0.35);
+    --diff-added-text: rgba(70, 149, 74, 0.4);
+    --terminal-bg: #181818;
+
+    --chat-drop-bg: rgba(22, 119, 255, 0.08);
+    --chat-table-heading-bg: rgba(0, 0, 0, 0.04);
+    --chat-marker-border: rgba(255, 255, 255, 0.55);
+    --chat-marker-ink: rgba(255, 255, 255, 0.9);
+    --chat-action: #1677ff;
+    --chat-on-action: #fff;
+    --chat-error: #cf1322;
+    --chat-error-border: #ffccc7;
+    --chat-attachment-error-border: #ffa39e;
+    --chat-code-font: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    --chat-tool-font: 'SF Mono', 'Fira Code', monospace;
+
+    --mindmap-popup-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --mindmap-marquee-bg: rgba(59, 130, 246, 0.15);
+    --mindmap-marquee-border: rgba(59, 130, 246, 0.8);
+    --mindmap-font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+    --tts-divider: #eee;
+    --tts-label: #555;
+    --tts-muted: #999;
+    --tts-script-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    --activity-tooltip-border: rgba(255, 255, 255, 0.18);
+    --activity-tooltip-hover-bg: rgba(255, 255, 255, 0.16);
+
+    --model3d-geometry: #4c8dff;
+    --model3d-textures: #e8a33d;
+    --model3d-animation: #46b37e;
+    --model3d-skinning: #b07bd6;
+    --model3d-warning: #e8a33d;
+}

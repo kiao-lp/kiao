@@ -1,0 +1,176 @@
+.configured-markdown-container {
+    position: relative;
+}
+
+.copy-html-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 4px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: var(--markdown-copy-ink);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+    z-index: 10;
+}
+
+.configured-markdown-container:hover .copy-html-btn {
+    opacity: 1;
+}
+
+.copy-html-btn:hover {
+    background: var(--markdown-copy-hover-bg);
+    color: var(--markdown-copy-hover-ink);
+}
+
+/* BlockFrame scrolls the content independently of its action menu. */
+.configured-markdown-container pre:has(> .code-block-wrapper) {
+    overflow: visible;
+}
+
+pre:has(> .code-block-wrapper.diagram-block) {
+    background-color: transparent;
+}
+
+/* Archdia and graph draw from their own two palettes; the page's variables win
+   here so their boxes match the application theme. Containers and separators
+   keep the kits' own tones. */
+.code-block-wrapper .archdia-viewer-artboard .archdia-svg {
+    --archdia-bg: var(--bg);
+    --archdia-accent-bg: var(--diagram-box-fill);
+    --archdia-text: var(--text);
+    --archdia-box-border: var(--muted);
+    --archdia-muted: var(--muted);
+}
+
+.code-block-wrapper .graph-viewer-artboard .graph-svg {
+    --graph-bg: var(--bg);
+    --graph-accent-bg: var(--diagram-box-fill);
+    --graph-text: var(--text);
+    --graph-box-border: var(--muted);
+    --graph-muted: var(--muted);
+}
+
+/* Mermaid draws what the theme variables cannot say: every box carries the
+   shared 8px radius, and every text on a line the shared 14px (see
+   KIAO_DIAGRAM_GEOMETRY). The sequence renderer writes its own 16px inline,
+   hence the !important; it measured for 16, so 14 always fits its slot. */
+.mermaid svg rect {
+    rx: 8px;
+    ry: 8px;
+}
+
+.mermaid .edgeLabel {
+    font-size: 14px;
+}
+
+.mermaid svg .messageText,
+.mermaid svg .noteText,
+.mermaid svg .loopText,
+.mermaid svg .labelText {
+    font-size: 14px !important;
+}
+
+/* A diagram drawn into a document: the picture on the page, with none of the
+   editor's artboard around it — no canvas, no instruments. */
+.archdia-viewer-container {
+    display: flex;
+    justify-content: center;
+}
+
+.archdia-viewer-artboard {
+    position: relative;
+    max-width: 100%;
+}
+
+/* The SVG carries the authored canvas size; scale it down to the column it
+   lands in, the way an image in the same document would be. */
+.archdia-viewer-artboard .archdia-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* A diagram narrower than the column it lands in sits centered in it, whatever
+   language drew it — archdia in the rules above, the rest here. */
+.mermaid svg {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+img[data-plantuml-source] {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.graph-viewer-container {
+    display: flex;
+    justify-content: center;
+}
+
+.graph-viewer-artboard {
+    position: relative;
+    max-width: 100%;
+}
+
+.graph-viewer-canvas {
+    overflow-x: auto;
+}
+
+.graph-viewer-content {
+    width: max-content;
+    /* Fit at 100%, then let magnification extend beyond the fitted width. */
+    max-width: calc(100% * var(--graph-viewer-zoom));
+    margin-inline: auto;
+}
+
+.graph-viewer-artboard .graph-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* A diagram that could not be drawn says so where it would have been, and nowhere else. */
+.mermaid-error {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--accent-bg);
+    color: var(--text);
+    font-size: 0.9em;
+    /* The block sits in the <pre> a fenced block is wrapped in, whose white-space would hold a
+       sentence on one line and run it off the edge. */
+    white-space: normal;
+}
+
+.mermaid-error strong {
+    display: block;
+    margin-bottom: 0.4em;
+    color: var(--error-heading);
+}
+
+.mermaid-error pre,
+.mermaid-error p {
+    margin: 0;
+}
+
+.mermaid-error pre {
+    white-space: pre-wrap;
+}
+
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 0;
+}

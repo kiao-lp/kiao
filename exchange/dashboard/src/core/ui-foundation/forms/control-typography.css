@@ -1,0 +1,6 @@
+:is(button, input, textarea, .kiao-control-text),
+input::file-selector-button {
+    font-family: var(--kiao-control-font-family, inherit);
+    font-size: var(--kiao-control-font-size, inherit);
+    font-weight: var(--kiao-control-font-weight, inherit);
+}

@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "apmVersion": "0.39.1",
+  "resources": [
+    {
+      "name": "skill-actlog",
+      "kind": "skill",
+      "skill": "actlog",
+      "commit": "afc018fdb84822ae963a00dfd199c8db67541f4a",
+      "remote": "git@github.com:kiao-lp/skill-actlog.git"
+    },
+    {
+      "name": "skill-archdia",
+      "kind": "skill",
+      "skill": "archdia",
+      "commit": "81a0fa9f4f862082639d1e560e8d126287d2062d",
+      "remote": "https://github.com/kiao-lp/skill-archdia.git"
+    },
+    {
+      "name": "skill-beautiful-prose",
+      "kind": "skill",
+      "skill": "beautiful-prose",
+      "commit": "61578f1803011a05a8bf5c4763b855c4e30bbaec",
+      "remote": "https://github.com/kiao-lp/skill-beautiful-prose.git"
+    },
+    {
+      "name": "skill-bitbucket",
+      "kind": "skill",
+      "skill": "bitbucket",
+      "commit": "970b0f08d4d634208fd5da840d17167708a7bb0c",
+      "remote": "https://github.com/kiao-lp/skill-bitbucket.git"
+    },
+    {
+      "name": "skill-confluence",
+      "kind": "skill",
+      "skill": "confluence",
+      "commit": "db023909df133e6223b574b4138c2214a3e7afca",
+      "remote": "https://github.com/kiao-lp/skill-confluence.git"
+    },
+    {
+      "name": "skill-featmat",
+      "kind": "skill",
+      "skill": "featmat",
+      "commit": "f3fe3bdecc436aa5ddc2173e90258b3cdd9a11a0",
+      "remote": "git@github.com:kiao-lp/skill-featmat.git"
+    },
+    {
+      "name": "skill-graph",
+      "kind": "skill",
+      "skill": "graph",
+      "commit": "a73c08b1582a4e956d9b1f951dcc4519bd2eae09",
+      "remote": "git@github.com:kiao-lp/skill-graph.git"
+    },
+    {
+      "name": "skill-hybridflow",
+      "kind": "skill",
+      "skill": "hybridflow",
+      "commit": "804689a202aee3cb58f18dbb1a15064c55a4cd56",
+      "remote": "https://github.com/kiao-lp/skill-hybridflow.git"
+    },
+    {
+      "name": "skill-jira",
+      "kind": "skill",
+      "skill": "jira",
+      "commit": "6ae6fc3435b716327051e4b10455cbc3d2704a3a",
+      "remote": "https://github.com/kiao-lp/skill-jira.git"
+    },
+    {
+      "name": "skill-kiao-adr",
+      "kind": "skill",
+      "skill": "kiao-adr",
+      "commit": "750a859b447095d5604d0b5fc53147a1a00ca469",
+      "remote": "https://github.com/kiao-lp/skill-kiao-adr.git"
+    },
+    {
+      "name": "skill-kiao-agentic-resources",
+      "kind": "skill",
+      "skill": "kiao-agentic-resources",
+      "commit": "1b5f617d3ed205297a84ce914bf8aa38cd5c9391",
+      "remote": "https://github.com/kiao-lp/skill-kiao-agentic-resources.git"
+    },
+    {
+      "name": "skill-markdown-anchors",
+      "kind": "skill",
+      "skill": "markdown-anchors",
+      "commit": "c397eaf94a61946503d6738c0209621ca2ff96ab",
+      "remote": "https://github.com/kiao-lp/skill-markdown-anchors.git"
+    },
+    {
+      "name": "skill-markdown-metadata",
+      "kind": "skill",
+      "skill": "markdown-metadata",
+      "commit": "ad22d19d2060b1d0a0f818fee02dacc3e447e234",
+      "remote": "https://github.com/kiao-lp/skill-markdown-metadata.git"
+    },
+    {
+      "name": "skill-markdown-passage-link",
+      "kind": "skill",
+      "skill": "markdown-passage-link",
+      "commit": "f8ec01d91c9ce38c3029cc892ad185e6c63c1d54",
+      "remote": "https://github.com/kiao-lp/skill-markdown-passage-link.git"
+    },
+    {
+      "name": "skill-mindmap",
+      "kind": "skill",
+      "skill": "mindmap",
+      "commit": "15ce5f9b336aadea39bac8807ba4a3d0e92cf323",
+      "remote": "https://github.com/kiao-lp/skill-mindmap.git"
+    },
+    {
+      "name": "skill-sharepoint",
+      "kind": "skill",
+      "skill": "sharepoint",
+      "commit": "fefef509837a624c3fa6fe9ff723cb763dc66578",
+      "remote": "https://github.com/kiao-lp/skill-sharepoint.git"
+    },
+    {
+      "name": "skill-strategy",
+      "kind": "skill",
+      "skill": "strategy",
+      "commit": "9d8d7fe28211379d32bb43da03f8ffce20fdf9cc",
+      "remote": "git@github.com:kiao-lp/skill-strategy.git"
+    },
+    {
+      "name": "skill-template-lang",
+      "kind": "skill",
+      "skill": "template-lang",
+      "commit": "95d3792af83508433fef3919fcc00b922f1cd5c7",
+      "remote": "https://github.com/kiao-lp/skill-template-lang.git"
+    },
+    {
+      "name": "skill-xray",
+      "kind": "skill",
+      "skill": "xray",
+      "commit": "811d599336da9b2491ffb5e109b465735c7e6248",
+      "remote": "https://github.com/kiao-lp/skill-xray.git"
+    },
+    {
+      "name": "mcp-kiao",
+      "kind": "mcp",
+      "commit": "44cd78f6d3fe4482f602762a545cac8096f63602",
+      "remote": "git@github.com:kiao-lp/mcp-kiao.git"
+    },
+    {
+      "name": "mcp-files",
+      "kind": "mcp",
+      "commit": "c95c2fb81656ae71de099866417f47ad7d9bfb47",
+      "remote": "git@github.com:kiao-lp/mcp-files.git"
+    },
+    {
+      "name": "mcp-hybridflow",
+      "kind": "mcp",
+      "commit": "6409f29a0daa5c6b88062f669c9ff16b77f72ac7",
+      "remote": "https://github.com/kiao-lp/mcp-hybridflow.git"
+    },
+    {
+      "name": "skill-verify",
+      "kind": "skill",
+      "skill": "verify",
+      "delivery": "development",
+      "commit": "501a0d8c2fb4e70eb8d8dfba2dde79037cb393a9",
+      "remote": "git@github.com:kiao-lp/skill-verify.git"
+    },
+    {
+      "name": "skill-hexarch",
+      "kind": "skill",
+      "skill": "hexarch",
+      "delivery": "development",
+      "commit": "9e9640c1ad950eeb7adc8f54777d9011056f4fd7",
+      "remote": "git@github.com:kiao-lp/skill-hexarch.git"
+    },
+    {
+      "name": "skill-dashboard-plugin",
+      "kind": "skill",
+      "skill": "dashboard-plugin",
+      "delivery": "development",
+      "commit": "9915796fd27251b8788ab16a9b4562822c2be72e",
+      "remote": "git@github.com:kiao-lp/skill-dashboard-plugin.git"
+    },
+    {
+      "name": "skill-file-actions",
+      "kind": "skill",
+      "skill": "file-actions",
+      "delivery": "development",
+      "commit": "8e30c12429f7665eff2ae383843b206e2c774d72",
+      "remote": "git@github.com:kiao-lp/skill-file-actions.git"
+    },
+    {
+      "name": "mcp-fetch",
+      "kind": "mcp",
+      "commit": "38252486d3a0b3497720c8374abcfd5c237c15be",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-duckduckgo",
+      "kind": "mcp",
+      "commit": "9127e624bd01145c3f6b7c6540cc05492a40943a",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-markitdown",
+      "kind": "mcp",
+      "commit": "559234ef67d832f590e0bbcb4fecee178e612ad1",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-papers",
+      "kind": "mcp",
+      "commit": "8d76500db24b711637beab3a1c86e36446a763d1",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-playwright",
+      "kind": "mcp",
+      "commit": "483aba17488555375071704af845b9ad32705f42",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-searxng",
+      "kind": "mcp",
+      "commit": "02c0b188f54bde98ac5e9dd1b0624df3ee3ddbdc",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-git",
+      "kind": "mcp",
+      "commit": "83d23c5a62a1a801c9bb05393d0d7b789b71c4e5",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "mcp-github",
+      "kind": "mcp",
+      "commit": "0dff87bf490afd5cb7f158b4a2a8ee4c93bf82d5",
+      "remote": null,
+      "default": false
+    },
+    {
+      "name": "agent-developer",
+      "kind": "agent",
+      "id": "da10e3cb-5e40-45d2-8dcd-828615e5ebe4",
+      "commit": "b622cbb41c93f07ea13a5f405ba67ffa0a0a8365",
+      "remote": "https://github.com/kiao-lp/agent-developer.git"
+    },
+    {
+      "name": "agent-equiped-developer",
+      "kind": "agent",
+      "id": "971df7a2-56d9-4257-b5ba-aa6ec5b74f2e",
+      "commit": "9483ef0ede094b513b0e3e54558ecea5d8d6978e",
+      "remote": "https://github.com/kiao-lp/agent-equiped-developer.git"
+    },
+    {
+      "name": "agent-kiao-developer",
+      "kind": "agent",
+      "id": "d5067808-410b-4ee8-b5ba-e8ff14037448",
+      "commit": "72a4a47e33afb76a6aecf7e30a86e619b9a76d39",
+      "remote": "https://github.com/kiao-lp/agent-kiao-developer.git"
+    },
+    {
+      "name": "courtier-asana",
+      "kind": "skill",
+      "skill": "courtier-asana",
+      "commit": "98da1a3409f4d525fd3b4ff76a7372ca9444d30b",
+      "remote": "https://github.com/kiao-lp/integration-asana.git"
+    },
+    {
+      "name": "courtier-azure-key-vault",
+      "kind": "skill",
+      "skill": "courtier-azure-key-vault",
+      "commit": "18c4d9e5d017b84314d8992d1b43162799c623e6",
+      "remote": "https://github.com/kiao-lp/integration-azure-key-vault.git"
+    },
+    {
+      "name": "courtier-azure-speech",
+      "kind": "skill",
+      "skill": "courtier-azure-speech",
+      "commit": "11b9ad5b00eabc7fa7333839578d85313c00f751",
+      "remote": "https://github.com/kiao-lp/integration-azure-speech.git"
+    },
+    {
+      "name": "courtier-bitbucket",
+      "kind": "skill",
+      "skill": "courtier-bitbucket",
+      "commit": "03103966c9d65d99b8f87705c320245520d73906",
+      "remote": "https://github.com/kiao-lp/integration-bitbucket.git"
+    },
+    {
+      "name": "courtier-confluence",
+      "kind": "skill",
+      "skill": "courtier-confluence",
+      "commit": "59e394e61d3a3e202c023e76bcc3925dcc93e097",
+      "remote": "https://github.com/kiao-lp/integration-confluence.git"
+    },
+    {
+      "name": "courtier-duckduckgo",
+      "kind": "skill",
+      "skill": "courtier-duckduckgo",
+      "commit": "2b1f2a16c813593835c6b1bcb8d5830d6d58f465",
+      "remote": "https://github.com/kiao-lp/integration-duckduckgo.git"
+    },
+    {
+      "name": "courtier-fetch",
+      "kind": "skill",
+      "skill": "courtier-fetch",
+      "commit": "307045189bc713634290b4e097a84343d503d793",
+      "remote": "https://github.com/kiao-lp/integration-fetch.git"
+    },
+    {
+      "name": "courtier-ghcr",
+      "kind": "skill",
+      "skill": "courtier-ghcr",
+      "commit": "a64ee747b3d1a043b20a4b95b606503517276427",
+      "remote": "https://github.com/kiao-lp/integration-ghcr.git"
+    },
+    {
+      "name": "courtier-git-ssh",
+      "kind": "skill",
+      "skill": "courtier-git-ssh",
+      "commit": "9548538cef7ad7b3b559c145140345d943d82af3",
+      "remote": "https://github.com/kiao-lp/integration-git-ssh.git"
+    },
+    {
+      "name": "courtier-github",
+      "kind": "skill",
+      "skill": "courtier-github",
+      "commit": "1687bf5b207fa3c13b25fe6292bb2b899e2f5db4",
+      "remote": "https://github.com/kiao-lp/integration-github.git"
+    },
+    {
+      "name": "courtier-google-downloads",
+      "kind": "skill",
+      "skill": "courtier-google-downloads",
+      "commit": "5242715c9039c6436d8d7378881e321475e417d1",
+      "remote": "https://github.com/kiao-lp/integration-google-downloads.git"
+    },
+    {
+      "name": "courtier-google-speech",
+      "kind": "skill",
+      "skill": "courtier-google-speech",
+      "commit": "88be3ebe703eda3b6ac70a742a7c1229468b0dfb",
+      "remote": "https://github.com/kiao-lp/integration-google-speech.git"
+    },
+    {
+      "name": "courtier-jira",
+      "kind": "skill",
+      "skill": "courtier-jira",
+      "commit": "d1530f6296d94b5aa802d3bd8591a01b362e6e3f",
+      "remote": "https://github.com/kiao-lp/integration-jira.git"
+    },
+    {
+      "name": "courtier-markitdown",
+      "kind": "skill",
+      "skill": "courtier-markitdown",
+      "commit": "269eae07c868e0eb1baa8bc9c173e22585f936ed",
+      "remote": "https://github.com/kiao-lp/integration-markitdown.git"
+    },
+    {
+      "name": "courtier-openai-responses",
+      "kind": "skill",
+      "skill": "courtier-openai-responses",
+      "commit": "f9b0920bb655d0e0afd89dc847b9272c09f8440f",
+      "remote": "https://github.com/kiao-lp/integration-openai-responses.git"
+    },
+    {
+      "name": "courtier-papers",
+      "kind": "skill",
+      "skill": "courtier-papers",
+      "commit": "033dc735dae41e304d44c0f1629c17b6af5116c0",
+      "remote": "https://github.com/kiao-lp/integration-papers.git"
+    },
+    {
+      "name": "courtier-playwright",
+      "kind": "skill",
+      "skill": "courtier-playwright",
+      "commit": "bb5602b8339cb654107c4e29e6edabd9a8bbddb9",
+      "remote": "https://github.com/kiao-lp/integration-playwright.git"
+    },
+    {
+      "name": "courtier-searxng",
+      "kind": "skill",
+      "skill": "courtier-searxng",
+      "commit": "fc4d0a23029379ca0bd3895323ec9e9b0ace6c4e",
+      "remote": "https://github.com/kiao-lp/integration-searxng.git"
+    },
+    {
+      "name": "courtier-sharepoint",
+      "kind": "skill",
+      "skill": "courtier-sharepoint",
+      "commit": "ee4a55ba57e4c574c3b7411c1cbb3be8523f8317",
+      "remote": "https://github.com/kiao-lp/integration-sharepoint.git"
+    },
+    {
+      "name": "courtier-vps-deploy",
+      "kind": "skill",
+      "skill": "courtier-vps-deploy",
+      "commit": "51fa3fd74b42040218527871762eeb5a89f6e451",
+      "remote": "https://github.com/kiao-lp/integration-vps-deploy.git"
+    },
+    {
+      "name": "courtier-xray",
+      "kind": "skill",
+      "skill": "courtier-xray",
+      "commit": "c418bc9e706cfb00b6011f4b42b61e0c3dc27034",
+      "remote": "https://github.com/kiao-lp/integration-xray.git"
+    },
+    {
+      "name": "agent-courtier-pilote",
+      "kind": "agent",
+      "id": "25c581c2-7870-5631-94d8-c2545ffb0062",
+      "commit": "2c7ea7f9e5adc3485f5eb25fc8f99132a4fa0964",
+      "remote": "https://github.com/kiao-lp/agent-courtier-pilote.git"
+    }
+  ]
+}

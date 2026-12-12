@@ -1,0 +1,35 @@
+.cms-manual {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    padding: 12px clamp(12px, 4%, 32px) 32px;
+    overflow-wrap: anywhere;
+}
+
+.cms-manual-reading-column {
+    max-inline-size: 78ch;
+    margin-inline: auto;
+}
+
+.cms-manual-reading-column table {
+    display: block;
+    overflow-x: auto;
+}
+
+.cms-manual-reading-column img {
+    max-inline-size: 100%;
+    height: auto;
+}
+
+.cms-manual-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cms-manual-close {
+    display: inline-flex;
+    position: sticky;
+    inset-inline-end: 0;
+    background: var(--accent-bg);
+}

@@ -1,0 +1,4 @@
+name: courtier-jira
+version: 0.1.0
+description: Read a Jira issue through the worker
+targets: [codex, claude]

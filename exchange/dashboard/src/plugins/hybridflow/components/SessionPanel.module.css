@@ -1,0 +1,13 @@
+.actions, .switcher {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+.switcher {
+    flex: 0 0 auto;
+    padding: 2px 4px;
+    border-bottom: 1px solid var(--border);
+}
+.select { flex: 1; min-width: 0; }
+.popup :global(.ant-select-item) { min-height: 24px; padding: 2px 8px; }

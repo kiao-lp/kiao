@@ -1,0 +1,190 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, test, workerApi } from '../harness';
+
+test('repairs Hybridflow credentials from Tools while the services are offline', async ({ page, request }) => {
+    const api = workerApi();
+    const catalog = await (await request.get(`${api}/credentials`)).json();
+    const original = catalog.entries.find((entry: { id: string }) => entry.id === 'KIAO_WORKER_HYBRIDFLOW');
+    const path = `${api}/credentials/KIAO_WORKER_HYBRIDFLOW`;
+    const fixtureToken = 'credential-panel-test-token';
+    const upstream = createServer((req, res) => {
+        if (req.url === '/boards' && req.headers.authorization === `Bearer ${fixtureToken}`) {
+            res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"boards":[]}');
+        } else {
+            res.writeHead(401).end();
+        }
+    });
+    await new Promise<void>(resolve => upstream.listen(0, '127.0.0.1', resolve));
+    try {
+        expect((await request.put(path, { data: { url: 'http://127.0.0.1:1', secret: 'wrong' } })).ok()).toBeTruthy();
+        await page.route('**/api/agentic/**', route => route.fulfill({ status: 503 }));
+        await page.goto('welcome.md');
+        await page.getByRole('button', { name: 'Tools', exact: true }).click();
+        await page.getByRole('menuitem', { name: 'Credential Store…' }).click();
+        const entry = page.getByRole('region', { name: 'Hybridflow Credentials' });
+        const summary = entry.getByRole('button', { name: 'Hybridflow Credentials', exact: true });
+        await expect(summary).toHaveAttribute('aria-expanded', 'false');
+        await expect(entry.getByLabel('URL', { exact: true })).toBeHidden();
+        expect((await request.put(path, { data: { allowSystemScripts: true } })).status()).toBe(400);
+        await summary.press('Shift+F10');
+        await page.getByRole('menuitem', { name: 'Test connection' }).click();
+        await expect(entry.getByText(/could not reach the service/i)).toBeVisible();
+        await expect(summary).toHaveAttribute('aria-expanded', 'true');
+        await expect(entry.getByLabel('Allow System Scripts to read this value')).toHaveCount(0);
+        await entry.getByLabel('URL', { exact: true }).fill(`http://127.0.0.1:${(upstream.address() as AddressInfo).port}`);
+        await entry.getByLabel('Token', { exact: true }).fill(fixtureToken);
+        await entry.getByRole('button', { name: 'Save', exact: true }).click();
+        await expect(entry.getByLabel('Token', { exact: true })).toHaveValue('');
+        await entry.getByRole('button', { name: 'More actions' }).click();
+        await page.getByRole('menuitem', { name: 'Test connection' }).click();
+        await expect(entry.getByText('Tested successfully')).toBeVisible();
+        const proxied = await request.get(new URL('/api/hybridflow/boards', page.url()).href);
+        expect(proxied.status()).toBe(200);
+        const listing = await (await request.get(`${api}/credentials`)).text();
+        expect(listing).not.toContain(fixtureToken);
+        expect(JSON.parse(listing).entries.find((item: {id: string}) => item.id === original.id).tested).toBe(true);
+        await summary.click({ button: 'right' });
+        await page.getByRole('menuitem', { name: 'Clear saved values' }).click();
+        const confirmation = page.getByRole('dialog', { name: /Clear the saved values for Hybridflow/ });
+        await confirmation.getByRole('button', { name: 'Cancel' }).click();
+        await expect(entry.getByText('Tested successfully')).toBeVisible();
+        await entry.getByRole('button', { name: 'More actions' }).click();
+        await page.getByRole('menuitem', { name: 'Clear saved values' }).click();
+        await confirmation.getByRole('button', { name: 'Clear', exact: true }).click();
+        await expect(entry.getByText('Not configured', { exact: true })).toBeVisible();
+    } finally {
+        if (original.url) await request.put(path, { data: { url: original.url, secret: process.env.E2E_HYBRIDFLOW_TOKEN || '' } });
+        else await request.delete(path);
+        await new Promise<void>(resolve => upstream.close(() => resolve()));
+    }
+});
+
+test('configures a named Git SSH key and grants push separately', async ({ page, request }) => {
+    const dir = mkdtempSync(join(tmpdir(), 'kiao-git-panel-'));
+    const id = 'GIT_SSH.panel-test';
+    const api = workerApi();
+    try {
+        const key = join(dir, 'identity');
+        execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-C', 'panel-test', '-f', key]);
+        const secret = readFileSync(key, 'utf8');
+        const publicKey = readFileSync(key + '.pub', 'utf8').trim();
+        await page.goto('welcome.md');
+        await page.getByRole('button', { name: 'Tools', exact: true }).click();
+        await page.getByRole('menuitem', { name: 'Credential Store…' }).click();
+        await page.getByRole('button', { name: 'Add a named key' }).click();
+        await page.getByRole('combobox', { name: 'Key type' }).click();
+        await page.getByRole('option', { name: 'Git SSH key', exact: true }).click();
+        await page.getByLabel('Key name').fill('panel-test');
+        const entry = page.getByRole('region', { name: 'Git SSH key · panel-test' });
+        const url = entry.getByLabel('Repository SSH URL');
+        const hostKey = entry.getByLabel('SSH server public key');
+        const push = entry.getByLabel('Allow delegated Git push with this key');
+        const save = entry.getByRole('button', { name: 'Save' });
+        await expect(push).not.toBeChecked();
+        await expect(hostKey).not.toHaveAttribute('required');
+        await push.check();
+        await expect(hostKey).toHaveAttribute('required');
+        await expect(url).toHaveAttribute('required');
+        await hostKey.hover();
+        const hint = page.getByRole('tooltip').filter({ hasText: 'SSH server public key' });
+        await expect(hint).toHaveText(/Omit the hostname\. \*$/);
+        await expect(hint.locator('strong').first()).toHaveText('SSH server public key');
+        expect(await hint.evaluate(e => getComputedStyle(e.querySelector('strong')!).color === getComputedStyle(e).color)).toBe(true);
+        await expect(hostKey.locator('xpath=ancestor-or-self::*[@title]')).toHaveCount(0);
+        await url.fill('ssh://git@git.example.com:team/project.git');
+        await hostKey.fill(publicKey);
+        await entry.getByLabel('Private key').fill(secret);
+        await save.click();
+        await expect(entry.getByRole('alert')).toContainText('ssh://git@example.com/team/repo.git');
+        await expect(url).toHaveAccessibleDescription(/ssh:\/\/git@example.com\/team\/repo.git/);
+
+        await url.fill('git@git.example.com:team/project.git');
+        await hostKey.fill(`git.example.com ${publicKey}\ngit.example.com ${publicKey}`);
+        await save.click();
+        await expect(entry.getByRole('alert')).toContainText('Omit the hostname.');
+        await expect(hostKey).toHaveAccessibleDescription(/Omit the hostname/);
+
+        await hostKey.fill(publicKey);
+        await push.uncheck();
+        await save.click();
+        await expect(entry.getByLabel('Private key')).toHaveValue('');
+        await expect(entry.getByLabel('SSH server public key')).toHaveValue(publicKey);
+        await expect(entry.getByLabel('Allow System Scripts to read this value')).toHaveCount(0);
+
+        for (const enabled of [true, false]) {
+            await push.setChecked(enabled);
+            const saved = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('/credentials/' + id));
+            await save.click();
+            expect((await saved).ok()).toBe(true);
+            const catalog = await (await request.get(api + '/credentials')).text();
+            expect(catalog.includes(secret.trim().split('\n')[1])).toBe(false);
+            expect(JSON.parse(catalog).entries.find((e: { id: string }) => e.id === id)).toMatchObject({
+                url: 'git@git.example.com:team/project.git', hostKey: publicKey, hasSecret: true, allowGitPush: enabled,
+            });
+        }
+    } finally {
+        await request.delete(api + '/credentials/' + id);
+        rmSync(dir, { recursive: true, force: true });
+    }
+});
+
+test('keeps credential drafts through collapse, resize and catalog retries', async ({ page }) => {
+    let state: 'offline' | 'empty' | 'ready' = 'offline';
+    await page.route('**/credentials', route => {
+        if (state === 'offline') return route.fulfill({ status: 503, body: 'Catalog unavailable' });
+        const entries = state === 'empty' ? [] : [
+            { id: 'PROJECT.REPORT_TOKEN', name: 'Report token', fields: [{ name: 'secret', label: 'Value' }],
+                allowSystemScripts: false, hasSecret: true, tested: false, scope: 'local' },
+            { id: 'SERVICE', name: 'Launch connection', fields: [], readOnly: true, hasSecret: true, tested: false,
+                url: 'https://example.test' },
+        ];
+        return route.fulfill({ json: { entries, templates: [], procedures: {} } });
+    });
+    await page.goto('welcome.md');
+    await page.getByRole('button', { name: 'Tools', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Credential Store…' }).click();
+    const panel = page.getByRole('dialog', { name: 'Credential Store', exact: true });
+    await expect(panel.getByRole('alert')).toBeVisible();
+    state = 'empty';
+    await panel.getByRole('button', { name: 'Retry' }).click();
+    await expect(panel.getByText('No credentials required')).toBeVisible();
+    state = 'ready';
+    await page.evaluate(() => window.dispatchEvent(new Event('kiao:toolbox-changed')));
+    const entry = panel.getByRole('region', { name: 'Report token' });
+    const summary = entry.getByRole('button', { name: 'Report token' });
+    await summary.press('Enter');
+    const grant = entry.getByRole('checkbox', { name: 'Allow System Scripts to read this value' });
+    const value = entry.getByLabel('Value', { exact: true });
+    await expect(value).not.toHaveAttribute('required');
+    await grant.check();
+    await expect(value).toHaveAttribute('required');
+    await value.fill('draft-fixture');
+    await summary.press('Space');
+    await expect(value).toBeHidden();
+    await page.setViewportSize({ width: 480, height: 720 });
+    await summary.press('Enter');
+    await expect(value).toHaveValue('draft-fixture');
+    state = 'offline';
+    await page.evaluate(() => window.dispatchEvent(new Event('kiao:toolbox-changed')));
+    await expect(panel.getByRole('alert')).toBeVisible();
+    await expect(value).toHaveValue('draft-fixture');
+    state = 'ready';
+    await panel.getByRole('button', { name: 'Retry' }).click();
+    await expect(panel.getByRole('alert')).toBeHidden();
+    await expect(grant).toBeChecked();
+    await expect(value).toHaveValue('draft-fixture');
+    const locked = panel.getByRole('region', { name: 'Launch connection' });
+    await locked.getByRole('button', { name: 'Launch connection' }).click();
+    await expect(locked.getByText('Set at launch')).toBeVisible();
+    await expect(locked.getByText('https://example.test')).toBeVisible();
+    await expect(locked.getByRole('textbox')).toHaveCount(0);
+    await expect(panel.getByRole('heading')).toHaveCount(0);
+    await expect(entry.locator('[title]')).toHaveCount(0);
+    const body = panel.locator('.cms-stack-body');
+    expect(await body.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});

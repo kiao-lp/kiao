@@ -1,0 +1,4 @@
+/* Ant's popup has its own foreground, including on a light document surface. */
+.ant-tooltip :where(strong, b) {
+    color: inherit;
+}

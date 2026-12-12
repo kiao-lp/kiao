@@ -1,0 +1,4 @@
+name: courtier-asana
+version: 0.1.0
+description: Read a Asana task through the worker
+targets: [codex, claude]
