@@ -1,0 +1,1 @@
+{"version":1,"entries":{"cli-oidc:v1:tokens":"{\"version\":1,\"issuer\":\"https://auth.mistral.ai\",\"client_id\":\"829da7e7-628f-4795-829a-8cca609c76d4\",\"audience\":\"https://api.mistral.ai\",\"subject\":\"fixture\",\"access_token\":\"fixture-access\",\"refresh_token\":\"fixture-refresh\",\"id_token\":\"fixture-id\",\"expires_at\":4102444800}"}}

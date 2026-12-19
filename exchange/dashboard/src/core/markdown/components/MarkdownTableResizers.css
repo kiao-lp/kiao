@@ -1,0 +1,60 @@
+/* The renderer owns the on-screen widths, including for tables with authored HTML sizes. */
+table:has(> colgroup[data-markdown-column-widths]) {
+    display: table;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+}
+
+table:has(> colgroup[data-markdown-column-widths]) > colgroup:not([data-markdown-column-widths]) {
+    display: none;
+}
+
+table:has(> colgroup[data-markdown-column-widths]) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    width: auto !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    &:not(:has(> .markdown-column-resize-handle)) {
+        overflow: auto;
+    }
+}
+
+table :is(th, td):has(> .markdown-column-resize-handle) {
+    position: relative;
+    padding-inline-end: max(0.85em, var(--cms-resize-handle));
+}
+
+.markdown-column-resize-handle {
+    --markdown-column-handle-overhang: 3px;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(-1 * var(--markdown-column-handle-overhang));
+    inline-size: calc(var(--cms-resize-handle) + var(--markdown-column-handle-overhang));
+    z-index: 1;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+@media (hover: hover) {
+    table :is(th, td):hover > .markdown-column-resize-handle::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: var(--markdown-column-handle-overhang);
+        inline-size: 2px;
+        background: var(--accent);
+        pointer-events: none;
+    }
+}
+
+.markdown-column-resize-handle:focus-visible {
+    outline: 2px solid var(--focus-ink, var(--accent));
+    outline-offset: -2px;
+}

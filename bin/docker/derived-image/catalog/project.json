@@ -1,0 +1,13 @@
+{
+  "components": [
+    {
+      "id": "project-make",
+      "kind": "runtime",
+      "title": "GNU Make",
+      "role": "Run project checks from a Makefile",
+      "recipes": {
+        "alpine": { "channel": "detect", "bin": "make", "packages": ["make"] }
+      }
+    }
+  ]
+}

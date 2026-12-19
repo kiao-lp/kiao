@@ -1,0 +1,19 @@
+{
+    "name": "kiao-e2e",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "description": "End-to-end tests for Kiao",
+    "scripts": {
+        "postinstall": "playwright install chromium",
+        "test": "bin/run-tests.sh",
+        "test:playwright": "playwright test",
+        "codegen": "playwright codegen"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.65.1",
+        "@types/node": "^24.19.4",
+        "@xmldom/xmldom": "^0.8.15",
+        "jszip": "^3.10.2",
+        "typescript": "^6.0.3"
+    }
+}

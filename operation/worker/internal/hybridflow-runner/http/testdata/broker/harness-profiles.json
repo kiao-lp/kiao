@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "defaultPiProfileId": "local",
+  "installations": [{"id":"pinned","engine":"pi","external":true,"path":"/usr/local/bin/pi","protocol":"pi-rpc-1.7","version":"1.7.0"}],
+  "profiles": [{"id":"local","name":"Local RPC fixture","installationId":"pinned","defaultModel":"test/local","defaultEffort":"off","connections":[{"provider":"test","api":"openai-completions","baseUrl":"http://127.0.0.1:1/v1","models":[{"id":"local","input":["text"]}]}]}]
+}

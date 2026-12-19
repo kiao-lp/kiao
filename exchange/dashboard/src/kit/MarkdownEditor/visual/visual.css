@@ -1,0 +1,87 @@
+.markdown-visual {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.markdown-formatting {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cms-document-area .markdown-formatting,
+.cms-stack-panel .markdown-formatting {
+    padding-inline-end: 46px;
+}
+
+.markdown-formatting .ant-btn {
+    font-size: var(--kiao-control-font-size, 14px);
+}
+
+.markdown-visual-page {
+    flex: 1;
+    overflow: auto;
+}
+
+.markdown-visual-page > div,
+.markdown-visual-page .milkdown {
+    height: 100%;
+}
+
+.markdown-visual-page .ProseMirror {
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.markdown-visual-page .ProseMirror:focus {
+    outline: 1px solid var(--link);
+    outline-offset: -1px;
+}
+
+.markdown-visual-page .ProseMirror > :first-child {
+    margin-top: 0;
+}
+
+.markdown-visual-page .ProseMirror > p:only-child:has(> br:only-child)::before {
+    content: 'Start writing…';
+    color: var(--muted);
+    pointer-events: none;
+    position: absolute;
+}
+
+.markdown-visual-page img {
+    max-width: 100%;
+}
+
+.markdown-visual-page li[data-checked="true"]::marker {
+    content: '☑  ';
+}
+
+.markdown-visual-page li[data-checked="false"]::marker {
+    content: '☐  ';
+}
+
+.markdown-visual-page :is(th, td) {
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+}
+
+.markdown-visual-page :is(li, td) > p,
+.markdown-visual-page th > div > p {
+    margin: 0;
+}
+
+.markdown-visual-page blockquote {
+    margin-inline: 0;
+    padding-inline-start: 1em;
+    border-inline-start: 3px solid var(--border);
+}

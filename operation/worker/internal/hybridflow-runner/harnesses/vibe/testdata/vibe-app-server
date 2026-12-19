@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""App-server fixture for the model picker, sign-in and account reads."""
+import json
+import os
+import sys
+import tomllib
+from pathlib import Path
+
+if "--version" in sys.argv:
+    print("vibe-app-server 3.2.3")
+    sys.exit()
+
+
+def receive():
+    line = sys.stdin.readline()
+    if not line:
+        sys.exit()
+    if log := os.getenv("KIAO_TEST_VIBE_LOG"):
+        with open(log, "a") as file:
+            file.write(line)
+    return json.loads(line)
+
+
+def send(**frame):
+    print(json.dumps(dict(jsonrpc="2.0", **frame)), flush=True)
+
+
+def env_json(name, default):
+    raw = os.getenv(name)
+    return json.loads(raw) if raw else default
+
+
+home = Path(os.environ["VIBE_HOME"])
+tokens = home / "oidc_tokens.json"
+assert not tokens.is_symlink()
+assert not (home / ".env").exists()
+assert json.loads((home / "auth_mechanism.json").read_text())["mechanism"] == "oidc"
+assert os.environ["VIBE_TOKEN_STORE"] == "file"
+assert os.environ["VIBE_CLI_OIDC_ENABLED"] == "1"
+assert "MISTRAL_API_KEY" not in os.environ and "VIBE_AUTH_MECHANISM" not in os.environ
+
+# Poll answers in order: the first carries the device page, the last one ends the wait.
+oidc_statuses = env_json("KIAO_TEST_VIBE_OIDC_STATUSES", ["waiting", "waiting", "completed"])
+oidc_page = env_json("KIAO_TEST_VIBE_OIDC_PAGE", {
+    "verificationUri": "https://console.mistral.ai/device",
+    "verificationUriComplete": "https://console.mistral.ai/device?user_code=ABCD-1234",
+    "userCode": "ABCD-1234",
+})
+oidc_detail = os.getenv("KIAO_TEST_VIBE_OIDC_DETAIL", "")
+
+while True:
+    frame = receive()
+    method, params = frame.get("method", ""), frame.get("params") or {}
+    if "id" not in frame:
+        continue
+    result = {}
+    error = None
+    if method == "initialize":
+        result = {"serverInfo": {"name": "vibe-app-server", "version": "3.2.3"}, "protocolVersion": 1}
+    elif method == "setup/status":
+        result = env_json("KIAO_TEST_VIBE_STATUS", {
+            "hasApiKey": False, "activeCredentialSource": "cli_oidc" if tokens.exists() else "", "supportsBrowserSignIn": True, "oidcEnabled": True,
+        })
+    elif method == "config/read":
+        assert Path(params["cwd"]) == home
+        assert (home / "config.toml").is_file()
+        config = tomllib.loads((home / "config.toml").read_text())
+        assert config["enable_connectors"] is False and config["enable_telemetry"] is False
+        for key, value in env_json("KIAO_TEST_VIBE_MODEL_SETTINGS", {}).items():
+            assert config[key] == value
+        builtin = {
+            "alias": "mistral-large-4-0", "name": "mistral-large-4-0", "displayName": "Mistral Large 4",
+            "source": "local", "thinking": "high", "thinkingLevels": ["low", "medium", "high"],
+        }
+        view = env_json("KIAO_TEST_VIBE_LOCAL_VIEW", {
+            "activeModel": builtin, "defaultModelAlias": builtin["alias"], "models": [builtin],
+        })
+        if tokens.exists():
+            view = env_json("KIAO_TEST_VIBE_CATALOGUE", view)
+        result = {"config": view}
+    elif method == "session/start":
+        if not tokens.exists() or os.getenv("KIAO_TEST_VIBE_NOAUTH") == "1":
+            error = {"code": "unauthorized", "message": "secret provider diagnostics"}
+        else:
+            result = {"state": {"session": {"id": "fixture-session"}}}
+    elif method == "account/read":
+        account = env_json("KIAO_TEST_VIBE_ACCOUNT", {"status": "ready", "budget": {
+            "usagePercentage": 42.4, "resetAt": "2027-01-01T00:00:00Z", "paygEnabled": False,
+        }})
+        result = {"account": account}
+    elif method == "setup/oidc-start":
+        if os.getenv("KIAO_TEST_VIBE_OIDC") == "off":
+            error = {"code": "invalid_params", "message": "CLI OIDC authentication is disabled"}
+        else:
+            result = {"attemptId": "fixture-attempt", "flow": "device"}
+    elif method == "setup/oidc-poll":
+        status = oidc_statuses.pop(0) if len(oidc_statuses) > 1 else oidc_statuses[0]
+        result = dict(status=status, detail=oidc_detail or None)
+        if status == "completed":
+            tmp = home / "new-session"
+            tmp.write_bytes(Path(__file__).with_name("oidc_tokens.json").read_bytes())
+            tmp.chmod(0o600)
+            tmp.replace(tokens)
+        if status == "waiting":
+            result.update(oidc_page)
+    elif method == "setup/oidc-cancel":
+        result = {}
+    else:
+        error = {"code": "method_not_found", "message": method}
+    if error is not None:
+        send(id=frame["id"], error=error)
+    else:
+        send(id=frame["id"], result=result)

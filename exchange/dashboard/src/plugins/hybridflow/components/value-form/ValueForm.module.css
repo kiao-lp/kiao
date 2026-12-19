@@ -1,0 +1,41 @@
+.frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 4.5rem;
+}
+
+.body { flex: 1; min-height: 0; overflow: auto; }
+.formBody { padding: 8px 10px 38px; overflow-wrap: anywhere; }
+.formBody :global(.ant-form-item) { margin-block-end: 6px; }
+.formBody :global(.ant-form-item-label) { padding: 0; }
+.formBody :global(.ant-form-item-extra) { min-height: 0; }
+.formBody :global(.ant-divider) { margin-block: 4px; }
+.body :global(.cm-content) { padding-bottom: 36px; }
+.toolbar {
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    z-index: 1;
+    display: inline-flex;
+    gap: var(--kiao-form-gap, 0px);
+    padding: 2px;
+    background: var(--panel-surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.toolbar button[aria-pressed='true'] { color: var(--accent); background: var(--state-pointed-bg); }
+.collection, .openField { display: grid; gap: 4px; min-width: 0; padding: 0; border: 0; margin: 0 0 6px; }
+.collection legend, .openField > label, .readFields dt { font-weight: 600; }
+.collection legend { font-size: inherit; padding: 0; }
+.collection > button, .openField > button { justify-self: start; }
+.item { min-width: 0; margin: 4px 0; border-inline-start: 2px solid var(--border); padding-inline-start: 8px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.actions > input { flex: 1; min-width: 7em; }
+.issue { color: var(--danger, #b42318); }
+.readFields, .readFields dd, .readList { margin: 0; }
+.readFields > div { margin-bottom: var(--kiao-form-gap, 5px); }
+.readFields dd, .readList { padding-inline-start: 1em; white-space: pre-wrap; }
+.result { display: grid; max-height: 55vh; min-height: 6rem; }

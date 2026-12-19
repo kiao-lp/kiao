@@ -1,0 +1,3 @@
+.markdown-codemirror-editor .cm-monospace {
+    color: var(--editor-markdown-code-ink) !important;
+}

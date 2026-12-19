@@ -1,0 +1,31 @@
+# DCMS exclusions cover this subtree. Nested declarations add to inherited rules.
+# Rules before the first section apply to all passes.
+# [migration] runs at startup, [refactor] updates links after rename or delete.
+# [search] covers search and delete previews, which enter explicitly targeted folders
+# and apply exclusions within them.
+# .git and worker state are always excluded. Syntax in migrations/README.md.
+
+# Independent agentic resource repositories.
+agentic-resources
+
+node_modules
+bower_components
+vendor
+build
+dist
+out
+target
+coverage
+__pycache__
+
+.*
+
+[migration]
+# Protect fixtures and authored architecture documents.
+/
+
+[refactor]
+# Preserve fixture assertion paths.
+e2e/data
+
+# Fixtures remain searchable under shared rules.

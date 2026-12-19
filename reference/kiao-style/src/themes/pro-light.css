@@ -1,0 +1,71 @@
+@scope (:root:not([data-theme]), [data-theme="pro-light"]) to ([data-theme]) {
+    h1, h2 {
+        font-family: "STIX Two Text", "Bitstream Charter", Georgia, serif;
+        line-height: 1.22;
+    }
+
+    h1 { font-size: 1.85em; }
+    p { line-height: 1.55; }
+    table { font-variant-numeric: tabular-nums; }
+
+    :is(.kiao-prose, .kiao-card.prose) {
+        > :is(p, blockquote) { max-inline-size: 74ch; }
+
+        table {
+            border-collapse: collapse;
+            margin-block: 0.75em;
+        }
+
+        th, td {
+            padding: 0.35em clamp(0.4em, 1.5vw, 0.85em);
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        thead th {
+            background-color: var(--inner-area-bg);
+            border-block-end: 2px solid var(--accent);
+        }
+
+        th:not([align]) { text-align: start; }
+
+        blockquote {
+            margin-inline: 0;
+            padding-inline-start: 1em;
+            border-inline-start: 3px solid var(--border);
+            color: var(--muted);
+        }
+    }
+
+    a[href] {
+        text-decoration-line: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    ::placeholder {
+        color: var(--muted);
+        opacity: 1;
+    }
+
+    :is(a[href], button, input, select, textarea, [role="menuitem"], [role="menuitemradio"]):focus-visible,
+    :is(.ant-select, .ant-input-affix-wrapper):has(input:focus-visible) {
+        outline: 3px solid var(--focus-ink);
+        outline-offset: 2px;
+    }
+
+    :is(.ant-select, .ant-input-affix-wrapper) input:focus-visible {
+        outline: none;
+    }
+
+    button:disabled, input:is([type="submit"], [type="button"]):disabled {
+        background-color: var(--table-even);
+        color: var(--text-disabled);
+        opacity: 1;
+    }
+
+    .selected .selected-background,
+    .ant-select-item-option-selected,
+    button[aria-pressed="true"] {
+        box-shadow: var(--selection-rail);
+    }
+}
