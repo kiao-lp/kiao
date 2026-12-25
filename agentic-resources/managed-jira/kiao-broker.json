@@ -1,0 +1,1845 @@
+{
+  "schemaVersion": 1,
+  "integration": "jira",
+  "contracts": [
+    "openapi.json",
+    "vues-ticket.json",
+    "vues-pieces-jointes.json",
+    "r2.openapi.json",
+    "r2.scope.openapi.json",
+    "r2.description.openapi.json",
+    "r2.links.openapi.json"
+  ],
+  "operations": {
+    "jira.issue.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_get_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "summary,status"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "key": "/key",
+            "summary": "/fields/summary",
+            "status": "/fields/status/name"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_get_result",
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            }
+          ]
+        }
+      }
+    },
+    "jira.issue.details": {
+      "contract": "vues-ticket.json",
+      "resourceSchema": "schemas.json#/$defs/issue_details_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "key": "/key",
+            "fields": "/fields"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_details_result",
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            }
+          ]
+        }
+      }
+    },
+    "jira.issue.search": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_search_resource",
+      "bindings": {
+        "body#/jql": {
+          "fromParameters": "/jql"
+        },
+        "body#/fields": {
+          "const": [
+            "summary",
+            "status",
+            "labels",
+            "priority",
+            "project",
+            "issuetype"
+          ]
+        },
+        "body#/maxResults": {
+          "const": 20
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/issues"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_search_result",
+          "requireEachEqual": [
+            {
+              "items": "/issues",
+              "field": "/fields/project/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.issue.create": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_create_resource",
+      "bindings": {
+        "body#/fields/project/key": {
+          "fromResource": "/project"
+        },
+        "body#/fields/issuetype/name": {
+          "fromParameters": "/kind"
+        },
+        "body#/fields/summary": {
+          "fromParameters": "/summary"
+        },
+        "body#/fields/parent/key": {
+          "fromParameters": "/parent"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "key": "/key",
+            "id": "/id"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_create_result"
+        }
+      }
+    },
+    "jira.issue.edit": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_edit_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "body#/fields/summary": {
+          "fromParameters": "/summary"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ]
+    },
+    "jira.issue.transitions": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_transitions_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/transitions"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_transitions_result"
+        }
+      }
+    },
+    "jira.issue.edit_field": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_edit_field_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "summary": "/fields/summary"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_edit_field_result"
+        }
+      }
+    },
+    "jira.issue.link_types": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_link_types_resource",
+      "bindings": {},
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/issueLinkTypes"
+          },
+          "publicSchema": "schemas.json#/$defs/issue_link_types_result"
+        }
+      }
+    },
+    "jira.comment.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/comment_get_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "path.comment": {
+          "fromResource": "/comment"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "body": "/body"
+          },
+          "publicSchema": "schemas.json#/$defs/comment_get_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/comment"
+            }
+          ]
+        }
+      }
+    },
+    "jira.comment.create": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/comment_create_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "body#/body": {
+          "fromParameters": "/body"
+        },
+        "body#/visibility": {
+          "fromParameters": "/visibility"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "id": "/id",
+            "body": "/body",
+            "visibility": "/visibility"
+          },
+          "publicSchema": "schemas.json#/$defs/comment_create_result"
+        }
+      }
+    },
+    "jira.comment.edit": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/comment_edit_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "path.comment": {
+          "fromResource": "/comment"
+        },
+        "body#/body": {
+          "fromParameters": "/body"
+        },
+        "body#/visibility": {
+          "fromParameters": "/visibility"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "body": "/body",
+            "visibility": "/visibility"
+          },
+          "publicSchema": "schemas.json#/$defs/comment_edit_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/comment"
+            }
+          ]
+        }
+      }
+    },
+    "jira.project.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/project_get_resource",
+      "bindings": {
+        "path.project": {
+          "fromResource": "/project"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "key": "/key",
+            "name": "/name",
+            "projectTypeKey": "/projectTypeKey"
+          },
+          "publicSchema": "schemas.json#/$defs/project_get_result",
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.project.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/project_list_resource",
+      "bindings": {
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        },
+        "query.keys": {
+          "fromResource": "/project"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/project_list_result",
+          "requireEachEqual": [
+            {
+              "items": "/values",
+              "field": "/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.project.types": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/project_types_resource",
+      "bindings": {
+        "path.project": {
+          "fromResource": "/project"
+        },
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/issueTypes"
+          },
+          "publicSchema": "schemas.json#/$defs/project_types_result"
+        }
+      }
+    },
+    "jira.project.create_fields": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/project_create_fields_resource",
+      "bindings": {
+        "path.project": {
+          "fromResource": "/project"
+        },
+        "path.issueType": {
+          "fromResource": "/issueType"
+        },
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/fields"
+          },
+          "publicSchema": "schemas.json#/$defs/project_create_fields_result"
+        }
+      }
+    },
+    "jira.project.components": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/project_components_resource",
+      "bindings": {
+        "path.project": {
+          "fromResource": "/project"
+        },
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/project_components_result"
+        }
+      }
+    },
+    "jira.project.versions": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/project_versions_resource",
+      "bindings": {
+        "path.project": {
+          "fromResource": "/project"
+        },
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/project_versions_result"
+        }
+      }
+    },
+    "jira.field.search": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/field_search_resource",
+      "bindings": {
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        },
+        "query.query": {
+          "fromParameters": "/name"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/field_search_result"
+        }
+      }
+    },
+    "jira.user.me": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/user_me_resource",
+      "bindings": {},
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "accountId": "/accountId",
+            "displayName": "/displayName",
+            "active": "/active"
+          },
+          "publicSchema": "schemas.json#/$defs/user_me_result"
+        }
+      }
+    },
+    "jira.user.search": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/user_search_resource",
+      "bindings": {
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        },
+        "query.query": {
+          "fromParameters": "/query"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": ""
+          },
+          "publicSchema": "schemas.json#/$defs/user_search_result",
+          "requireEachEqual": [
+            {
+              "items": "",
+              "field": "/accountId",
+              "resource": "/account"
+            }
+          ]
+        }
+      }
+    },
+    "jira.filter.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/filter_get_resource",
+      "bindings": {
+        "path.filter": {
+          "fromResource": "/filter"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "name": "/name"
+          },
+          "publicSchema": "schemas.json#/$defs/filter_get_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/filter"
+            },
+            {
+              "body": "/jql",
+              "resource": "/jql"
+            }
+          ]
+        }
+      }
+    },
+    "jira.board.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/board_get_resource",
+      "bindings": {
+        "path.board": {
+          "fromResource": "/board"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "name": "/name",
+            "type": "/type"
+          },
+          "publicSchema": "schemas.json#/$defs/board_get_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/board"
+            }
+          ]
+        }
+      }
+    },
+    "jira.board.issues": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/board_issues_resource",
+      "bindings": {
+        "path.board": {
+          "fromResource": "/board"
+        },
+        "query.fields": {
+          "const": "summary,status,labels,priority,project,issuetype"
+        },
+        "query.maxResults": {
+          "const": 20
+        },
+        "query.jql": {
+          "fromParameters": "/jql"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/issues"
+          },
+          "publicSchema": "schemas.json#/$defs/board_issues_result",
+          "requireEachEqual": [
+            {
+              "items": "/issues",
+              "field": "/fields/project/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.board.backlog": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/board_backlog_resource",
+      "bindings": {
+        "path.board": {
+          "fromResource": "/board"
+        },
+        "query.fields": {
+          "const": "summary,status,labels,priority,project,issuetype"
+        },
+        "query.maxResults": {
+          "const": 20
+        },
+        "query.jql": {
+          "fromParameters": "/jql"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/issues"
+          },
+          "publicSchema": "schemas.json#/$defs/board_backlog_result",
+          "requireEachEqual": [
+            {
+              "items": "/issues",
+              "field": "/fields/project/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.sprint.issues": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_issues_resource",
+      "bindings": {
+        "path.sprint": {
+          "fromResource": "/sprint"
+        },
+        "query.fields": {
+          "const": "summary,status,labels,priority,project,issuetype"
+        },
+        "query.maxResults": {
+          "const": 20
+        },
+        "query.jql": {
+          "fromParameters": "/jql"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/issues"
+          },
+          "publicSchema": "schemas.json#/$defs/sprint_issues_result",
+          "requireEachEqual": [
+            {
+              "items": "/issues",
+              "field": "/fields/project/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.sprint.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_list_resource",
+      "bindings": {
+        "path.board": {
+          "fromResource": "/board"
+        },
+        "query.startAt": {
+          "const": 0
+        },
+        "query.maxResults": {
+          "const": 20
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/sprint_list_result",
+          "requireEachEqual": [
+            {
+              "items": "/values",
+              "field": "/originBoardId",
+              "resource": "/board"
+            }
+          ]
+        }
+      }
+    },
+    "jira.sprint.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_get_resource",
+      "bindings": {
+        "path.sprint": {
+          "fromResource": "/sprint"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "name": "/name",
+            "state": "/state",
+            "originBoardId": "/originBoardId"
+          },
+          "publicSchema": "schemas.json#/$defs/sprint_get_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/sprint"
+            },
+            {
+              "body": "/originBoardId",
+              "resource": "/board"
+            }
+          ]
+        }
+      }
+    },
+    "jira.sprint.create": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_create_resource",
+      "bindings": {
+        "body#/name": {
+          "fromParameters": "/name"
+        },
+        "body#/originBoardId": {
+          "fromResource": "/board"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "id": "/id",
+            "name": "/name",
+            "state": "/state",
+            "originBoardId": "/originBoardId"
+          },
+          "publicSchema": "schemas.json#/$defs/sprint_create_result",
+          "requireEqual": [
+            {
+              "body": "/originBoardId",
+              "resource": "/board"
+            }
+          ]
+        }
+      }
+    },
+    "jira.sprint.edit": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_edit_resource",
+      "bindings": {
+        "path.sprint": {
+          "fromResource": "/sprint"
+        },
+        "body#/name": {
+          "fromParameters": "/name"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "name": "/name",
+            "state": "/state",
+            "originBoardId": "/originBoardId"
+          },
+          "publicSchema": "schemas.json#/$defs/sprint_edit_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/sprint"
+            }
+          ]
+        }
+      }
+    },
+    "jira.worklog.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/worklog_get_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "path.worklog": {
+          "fromResource": "/worklog"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "issueId": "/issueId",
+            "started": "/started",
+            "timeSpentSeconds": "/timeSpentSeconds"
+          },
+          "publicSchema": "schemas.json#/$defs/worklog_get_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/worklog"
+            },
+            {
+              "body": "/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "jira.worklog.add": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/worklog_add_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "body#/started": {
+          "fromParameters": "/started"
+        },
+        "body#/timeSpentSeconds": {
+          "fromParameters": "/timeSpentSeconds"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "id": "/id",
+            "issueId": "/issueId",
+            "started": "/started",
+            "timeSpentSeconds": "/timeSpentSeconds"
+          },
+          "publicSchema": "schemas.json#/$defs/worklog_add_result",
+          "requireEqual": [
+            {
+              "body": "/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "jira.attachment.list": {
+      "contract": "vues-pieces-jointes.json",
+      "resourceSchema": "schemas.json#/$defs/attachment_list_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "attachment"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/fields/attachment"
+          },
+          "publicSchema": "schemas.json#/$defs/attachment_list_result",
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            }
+          ]
+        }
+      }
+    },
+    "jira.request.comment.create": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/request_comment_create_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "body#/body": {
+          "fromParameters": "/body"
+        },
+        "body#/public": {
+          "fromParameters": "/public"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "id": "/id",
+            "body": "/body",
+            "public": "/public"
+          },
+          "publicSchema": "schemas.json#/$defs/request_comment_create_result"
+        }
+      }
+    },
+    "jira.scope.issue": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_issue_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "project"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_issue_r2_public",
+          "select": {
+            "key": "/key"
+          },
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            },
+            {
+              "body": "/fields/project/key",
+              "resource": "/project"
+            }
+          ]
+        }
+      }
+    },
+    "jira.issue.assign": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_assign_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "body#/accountId": {
+          "fromResource": "/account"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ]
+    },
+    "jira.issue.transition": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_transition_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "body#/transition/id": {
+          "fromResource": "/transition"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ]
+    },
+    "jira.watcher.add": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/watcher_add_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "body#": {
+          "fromResource": "/account"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ]
+    },
+    "jira.issue.link": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_link_resource",
+      "bindings": {
+        "body#/inwardIssue/key": {
+          "fromResource": "/inward/key"
+        },
+        "body#/outwardIssue/key": {
+          "fromResource": "/outward/key"
+        },
+        "body#/type": {
+          "fromResource": "/linkType"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "201": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/inward"
+        },
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/outward"
+        }
+      ]
+    },
+    "jira.scope.board": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_board_resource",
+      "bindings": {
+        "path.board": {
+          "fromResource": "/board"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_board_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/board"
+            },
+            {
+              "body": "/filter/id",
+              "resource": "/filter"
+            }
+          ]
+        }
+      }
+    },
+    "jira.scope.board_filter": {
+      "contract": "r2.scope.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_board_filter_resource",
+      "bindings": {
+        "path.filter": {
+          "fromResource": "/filter"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_board_filter_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/filter"
+            },
+            {
+              "body": "/jql",
+              "resource": "/jql"
+            }
+          ]
+        }
+      }
+    },
+    "jira.scope.sprint": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_sprint_resource",
+      "bindings": {
+        "path.sprint": {
+          "fromResource": "/sprint"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_sprint_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/sprint"
+            },
+            {
+              "body": "/originBoardId",
+              "resource": "/board"
+            }
+          ]
+        }
+      }
+    },
+    "jira.sprint.move": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_move_resource",
+      "bindings": {
+        "path.sprint": {
+          "fromResource": "/sprint/sprint"
+        },
+        "body#/issues/0": {
+          "fromResource": "/tickets/0/key"
+        },
+        "body#/issues/1": {
+          "fromResource": "/tickets/1/key"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.board",
+          "resource": "/board"
+        },
+        {
+          "operationId": "jira.scope.board_filter",
+          "resource": "/board"
+        },
+        {
+          "operationId": "jira.scope.sprint",
+          "resource": "/sprint"
+        },
+        {
+          "operationId": "jira.scope.issue",
+          "eachResource": "/tickets"
+        }
+      ]
+    },
+    "jira.sprint.backlog": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/sprint_backlog_resource",
+      "bindings": {
+        "body#/issues/0": {
+          "fromResource": "/tickets/0/key"
+        },
+        "body#/issues/1": {
+          "fromResource": "/tickets/1/key"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.board",
+          "resource": "/board"
+        },
+        {
+          "operationId": "jira.scope.board_filter",
+          "resource": "/board"
+        },
+        {
+          "operationId": "jira.scope.issue",
+          "eachResource": "/tickets"
+        }
+      ]
+    },
+    "jira.attachment.upload": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/attachment_upload_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "header.X-Atlassian-Token": {
+          "const": "no-check"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/attachment_upload_r2_public",
+          "select": {
+            "items": ""
+          },
+          "requireEachEqual": [
+            {
+              "items": "",
+              "field": "/filename",
+              "resource": "/filename"
+            }
+          ]
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ],
+      "requestBody": {
+        "mediaType": "multipart/form-data",
+        "filenameFromResource": "/filename",
+        "sha256FromResource": "/sha256",
+        "base64urlFromParameters": "/payload",
+        "maxBytes": 32768
+      }
+    },
+    "jira.scope.ticket_attachment": {
+      "contract": "r2.scope.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_ticket_attachment_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "project,attachment"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_ticket_attachment_r2_public",
+          "select": {
+            "items": "/fields/attachment"
+          },
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            },
+            {
+              "body": "/fields/project/key",
+              "resource": "/project"
+            }
+          ],
+          "filterRows": {
+            "items": {
+              "allow": "/allowed",
+              "fields": {
+                "/id": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "jira.attachment.download": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/attachment_download_resource",
+      "bindings": {
+        "path.attachment": {
+          "fromResource": "/ticket/allowed/0"
+        },
+        "query.redirect": {
+          "const": "false"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.ticket_attachment",
+          "resource": "/ticket"
+        }
+      ],
+      "maxRedirects": 1,
+      "artifact": {
+        "mediaType": "application/octet-stream",
+        "maxBytes": 32768,
+        "sha256FromResource": "/sha256"
+      }
+    },
+    "jira.issue.description": {
+      "contract": "r2.description.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_description_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "description"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/issue_description_r2_public",
+          "select": {
+            "description": "/fields/description"
+          },
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            }
+          ]
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue"
+        }
+      ]
+    },
+    "jira.comment.list": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/comment_list_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "query.maxResults": {
+          "const": 2
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/comment_list_r2_public",
+          "select": {
+            "items": "/comments"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/visible",
+              "fields": {
+                "/id": "/id",
+                "/visibility/type": "/type",
+                "/visibility/value": "/value"
+              }
+            }
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ],
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "jira.worklog.list": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/worklog_list_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "query.maxResults": {
+          "const": 2
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/worklog_list_r2_public",
+          "select": {
+            "items": "/worklogs"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/visible",
+              "fields": {
+                "/id": "/id",
+                "/visibility/type": "/type",
+                "/visibility/value": "/value"
+              }
+            }
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ],
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "jira.issue.changelog": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_changelog_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "query.maxResults": {
+          "const": 2
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/issue_changelog_r2_public",
+          "select": {
+            "items": "/values"
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        }
+      ],
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "jira.issue.links": {
+      "contract": "r2.links.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/issue_links_resource",
+      "bindings": {
+        "path.key": {
+          "fromResource": "/ticket/key"
+        },
+        "query.fields": {
+          "const": "issuelinks"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/issue_links_r2_public",
+          "select": {
+            "items": "/fields/issuelinks"
+          },
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/ticket/key"
+            }
+          ],
+          "filterRows": {
+            "items": {
+              "allow": "/links",
+              "fields": {
+                "/inwardIssue/key": "/in",
+                "/outwardIssue/key": "/out",
+                "/type/id": "/id"
+              }
+            }
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.issue",
+          "resource": "/ticket"
+        },
+        {
+          "operationId": "jira.scope.issue",
+          "eachResource": "/neighbours"
+        }
+      ]
+    },
+    "jira.filter.list": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/filter_list_resource",
+      "bindings": {
+        "query.maxResults": {
+          "const": 1
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/filter_list_r2_public",
+          "select": {
+            "items": "/values"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/filters",
+              "fields": {
+                "/id": "/id",
+                "/jql": "/jql"
+              }
+            }
+          }
+        }
+      },
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "jira.board.list": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/board_list_resource",
+      "bindings": {
+        "query.maxResults": {
+          "const": 1
+        },
+        "query.projectKeyOrId": {
+          "fromResource": "/project"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/board_list_r2_public",
+          "select": {
+            "items": "/values"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/boards",
+              "fields": {
+                "/id": "/board",
+                "/location/projectKey": "/project"
+              }
+            }
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.board",
+          "eachResource": "/boards"
+        },
+        {
+          "operationId": "jira.scope.board_filter",
+          "eachResource": "/boards"
+        }
+      ],
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "jira.scope.priority_scheme": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_priority_scheme_resource",
+      "bindings": {
+        "path.scheme": {
+          "fromResource": "/priorityScheme"
+        },
+        "query.maxResults": {
+          "const": 2
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_priority_scheme_r2_public",
+          "select": {
+            "items": "/values"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/projects",
+              "fields": {
+                "/key": ""
+              }
+            }
+          }
+        }
+      },
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "jira.priority.search": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/priority_search_resource",
+      "bindings": {
+        "path.scheme": {
+          "fromResource": "/priorityScheme"
+        },
+        "query.maxResults": {
+          "const": 1
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/priority_search_r2_public",
+          "select": {
+            "items": "/values"
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "jira.scope.priority_scheme"
+        }
+      ],
+      "pagination": {
+        "mode": "offset",
+        "query": "startAt",
+        "offset": "/startAt",
+        "total": "/total",
+        "items": "items",
+        "maxPages": 3
+      }
+    }
+  }
+}

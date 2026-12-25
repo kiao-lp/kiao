@@ -1,0 +1,141 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier bitbucket",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "bitbucketBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bitbucketBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/2.0/repositories/{workspace}/{repo}/commit/{commit}/statuses": {
+      "get": {
+        "operationId": "bitbucket.commit.build_state",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "commit": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "hash": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "hash"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "state",
+                          "commit"
+                        ]
+                      },
+                      "maxItems": 60
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 8192
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "commit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          },
+          {
+            "name": "pagelen",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ]
+      }
+    }
+  }
+}

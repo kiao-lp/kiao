@@ -1,0 +1,26 @@
+{
+  "name": "mcp-git",
+  "version": "1.0.0",
+  "description": "git MCP configuration, 2026.11.11",
+  "targets": [
+    "codex",
+    "claude"
+  ],
+  "dependencies": {
+    "mcp": [
+      {
+        "name": "git",
+        "registry": false,
+        "transport": "stdio",
+        "command": "uvx",
+        "args": [
+          "--with",
+          "mcp<2",
+          "--from",
+          "mcp-server-git==2026.11.11",
+          "mcp-server-git"
+        ]
+      }
+    ]
+  }
+}

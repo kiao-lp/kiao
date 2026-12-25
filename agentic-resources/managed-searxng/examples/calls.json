@@ -1,0 +1,21 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "searxng",
+      "operation": "searxng.search",
+      "resource": {
+        "type": "recherche",
+        "q": "documentation",
+        "language": "fr",
+        "engines": "wikipedia",
+        "page": 1
+      },
+      "parameters": {}
+    }
+  ]
+}

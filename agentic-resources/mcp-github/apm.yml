@@ -1,0 +1,22 @@
+{
+  "name": "mcp-github",
+  "version": "1.0.0",
+  "description": "github MCP configuration, remote",
+  "targets": [
+    "codex",
+    "claude"
+  ],
+  "dependencies": {
+    "mcp": [
+      {
+        "name": "github",
+        "registry": false,
+        "transport": "http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": {
+          "Authorization": "Bearer ${GITHUB_TOKEN}"
+        }
+      }
+    ]
+  }
+}

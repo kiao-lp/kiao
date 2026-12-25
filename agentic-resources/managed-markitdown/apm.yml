@@ -1,0 +1,9 @@
+{
+  "name": "managed-markitdown",
+  "version": "1.0.0",
+  "description": "MarkItDown · accès contrôlé. Client du courtier HTTP pour markitdown.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

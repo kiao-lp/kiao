@@ -1,0 +1,133 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "courtier-asana",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/1.0/tasks/{gid}": {
+      "get": {
+        "operationId": "asana.task.get",
+        "description": "Lire une tâche Asana par GID exactement accordé.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "gid": {
+                          "type": "string",
+                          "maxLength": 32768
+                        },
+                        "name": {
+                          "type": "string",
+                          "maxLength": 32768
+                        },
+                        "completed": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "gid",
+                        "name",
+                        "completed"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://app.asana.com"
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "gid",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{1,32}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "opt_fields",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "task_getResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "task"
+          },
+          "gid": {
+            "type": "string",
+            "pattern": "^[0-9]{1,32}$"
+          }
+        },
+        "required": [
+          "type",
+          "gid"
+        ],
+        "additionalProperties": false
+      },
+      "task_getPublic": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "completed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "gid",
+          "name",
+          "completed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

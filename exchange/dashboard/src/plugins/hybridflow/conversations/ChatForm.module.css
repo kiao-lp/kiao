@@ -1,0 +1,42 @@
+.pending {
+    flex: 0 1 auto;
+    max-block-size: 55%;
+    overflow: auto;
+    padding: 0 10px 8px;
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 8rem;
+    max-height: 40vh;
+    min-width: 0;
+}
+
+/* Keep the view switch outside the scrollable fields, including while typing in the last one. */
+.editor > div > [role="group"] {
+    position: static;
+    align-self: flex-end;
+    margin: 4px;
+}
+
+.editor > div > div:first-child { padding-block-end: 0; }
+
+.editor fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.editor :global(.ant-form-item) { margin-block-end: var(--kiao-form-gap); }
+.editor :global(.ant-form-item .ant-form-item-label.ant-col) {
+    padding: 0;
+    white-space: normal;
+    text-align: start;
+}
+.editor :global(.ant-form-item .ant-form-item-label > label) { height: auto; }
+.editor :global(.ant-form-item .ant-form-item-control-input) { min-height: 0; }
+.actions { justify-content: flex-end; }
+.error { color: var(--status-danger); }

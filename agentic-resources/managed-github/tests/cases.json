@@ -1,0 +1,89 @@
+[
+  {
+    "integration": "github",
+    "operation": "github.issue.get",
+    "resource": {
+      "type": "issue",
+      "owner": "team",
+      "repo": "app",
+      "number": 42
+    },
+    "parameters": {},
+    "refused": {
+      "type": "issue",
+      "owner": "team",
+      "repo": "private",
+      "number": 42
+    },
+    "method": "GET",
+    "path": "/repos/team/app/issues/42",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-github",
+    "token": true,
+    "gateway": false,
+    "description": "Lire les champs publics d’une issue (le détail des pull requests est exclu).",
+    "expected": {
+      "number": 42,
+      "title": "Export",
+      "state": "open"
+    },
+    "provider": {
+      "number": 42,
+      "title": "Export",
+      "state": "open",
+      "repository_url": "https://api.github.com/repos/team/app",
+      "user": {
+        "email": "diagnostic-prive-de-recette"
+      },
+      "body": "non projeté",
+      "html_url": "https://github.com/team/app/issues/42"
+    },
+    "wrongProvider": {
+      "number": 42,
+      "title": "Export",
+      "state": "open",
+      "repository_url": "https://api.github.com/repos/team/app",
+      "user": {
+        "email": "diagnostic-prive-de-recette"
+      },
+      "body": "non projeté",
+      "pull_request": {
+        "url": "https://github.com/team/app/pull/42"
+      }
+    }
+  },
+  {
+    "integration": "github",
+    "operation": "github.release_asset.download",
+    "resource": {
+      "type": "release-asset",
+      "owner": "plantuml",
+      "repo": "plantuml",
+      "tag": "v1.2026.10",
+      "name": "plantuml-1.2026.10.jar",
+      "sha256": "a12d0656fd72d69ba91731a5995f7896b451925789286c83b193d1f2e5e3006b"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "release-asset",
+      "owner": "plantuml",
+      "repo": "plantuml",
+      "tag": "v1.2026.09",
+      "name": "plantuml-1.2026.10.jar",
+      "sha256": "a12d0656fd72d69ba91731a5995f7896b451925789286c83b193d1f2e5e3006b"
+    },
+    "method": "GET",
+    "path": "/v1/assets/plantuml/plantuml/v1.2026.10/plantuml-1.2026.10.jar/a12d0656fd72d69ba91731a5995f7896b451925789286c83b193d1f2e5e3006b",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-github-passerelle",
+    "token": true,
+    "gateway": true,
+    "description": "Télécharger le JAR PlantUML épinglé à un tag et un SHA-256.",
+    "artifact": {
+      "file": "tests/fixtures/release_asset_download.bin",
+      "mediaType": "application/octet-stream"
+    }
+  }
+]

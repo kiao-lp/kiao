@@ -1,0 +1,76 @@
+[
+  {
+    "integration": "git-ssh",
+    "operation": "git_ssh.read",
+    "resource": {
+      "type": "repository",
+      "id": "team-app"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "repository",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read/team-app",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-git-ssh",
+    "token": true,
+    "gateway": true,
+    "description": "Lire le HEAD du dépôt accordé.",
+    "expected": {
+      "id": "team-app",
+      "head": "1111111111111111111111111111111111111111"
+    },
+    "provider": {
+      "id": "team-app",
+      "head": "1111111111111111111111111111111111111111",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "head": "1111111111111111111111111111111111111111",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "git-ssh",
+    "operation": "git_ssh.write",
+    "resource": {
+      "type": "publication",
+      "id": "team-app-release"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "publication",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/write/team-app-release",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-git-ssh",
+    "token": true,
+    "gateway": true,
+    "description": "Publier la ref préparée et accordée.",
+    "expected": {
+      "id": "team-app-release",
+      "commit": "1111111111111111111111111111111111111111"
+    },
+    "provider": {
+      "id": "team-app-release",
+      "commit": "1111111111111111111111111111111111111111",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "commit": "1111111111111111111111111111111111111111",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

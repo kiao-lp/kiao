@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "integration": "searxng",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "searxng.search": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/searchResource",
+      "bindings": {
+        "query.q": {
+          "fromResource": "/q"
+        },
+        "query.language": {
+          "fromResource": "/language"
+        },
+        "query.engines": {
+          "fromResource": "/engines"
+        },
+        "query.pageno": {
+          "fromResource": "/page"
+        },
+        "query.format": {
+          "const": "json"
+        },
+        "query.safesearch": {
+          "const": "1"
+        }
+      },
+      "authentication": {
+        "connectionType": "searxng"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "results": "/results"
+          },
+          "requireEqual": [],
+          "publicSchema": "openapi.json#/components/schemas/searchPublic"
+        }
+      }
+    }
+  }
+}

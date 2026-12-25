@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "integration": "duckduckgo",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "duckduckgo.search": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/searchResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "duckduckgo",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "results": "/results"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/searchPublic"
+        }
+      }
+    },
+    "duckduckgo.result.read": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/result_readResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "duckduckgo",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "markdown": "/markdown",
+            "nextOffset": "/nextOffset"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/result_readPublic"
+        }
+      }
+    }
+  }
+}

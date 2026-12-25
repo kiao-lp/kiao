@@ -1,0 +1,4312 @@
+{
+  "cases": {
+    "jira.issue.assign": [
+      {
+        "scenario": "normal",
+        "operation": "jira.issue.assign",
+        "resource": {
+          "type": "issue-write",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "account": "fixture-account"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/ABC-1/assignee",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "accountId": "fixture-account"
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/ABC-1/assignee",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "accountId": "fixture-account"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/ABC-1",
+          "query": {
+            "fields": "assignee"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "ABC-1",
+              "fields": {
+                "assignee": {
+                  "accountId": "fixture-account"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "jira.issue.transition": [
+      {
+        "scenario": "normal",
+        "operation": "jira.issue.transition",
+        "resource": {
+          "type": "issue-write",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "transition": "31"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issue/ABC-1/transitions",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "transition": {
+                "id": "31"
+              }
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issue/ABC-1/transitions",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "transition": {
+                "id": "31"
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/ABC-1",
+          "query": {
+            "fields": "status"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "ABC-1",
+              "fields": {
+                "status": {
+                  "name": "Done"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "jira.watcher.add": [
+      {
+        "scenario": "normal",
+        "operation": "jira.watcher.add",
+        "resource": {
+          "type": "issue-write",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "account": "fixture-account"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issue/ABC-1/watchers",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": "fixture-account"
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issue/ABC-1/watchers",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": "fixture-account"
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/ABC-1/watchers",
+          "query": {},
+          "response": {
+            "status": 200,
+            "json": {
+              "watchers": [
+                {
+                  "accountId": "fixture-account"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "jira.issue.link": [
+      {
+        "scenario": "entrant",
+        "operation": "jira.issue.link",
+        "resource": {
+          "type": "link",
+          "inward": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "outward": {
+            "type": "issue-project",
+            "key": "ABC-2",
+            "project": "ABC"
+          },
+          "linkType": {
+            "name": "Blocks"
+          }
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issueLink",
+            "query": {},
+            "response": {
+              "status": 201
+            },
+            "body": {
+              "inwardIssue": {
+                "key": "ABC-1"
+              },
+              "outwardIssue": {
+                "key": "ABC-2"
+              },
+              "type": {
+                "name": "Blocks"
+              }
+            }
+          }
+        ],
+        "status": 201,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issueLink",
+            "query": {},
+            "response": {
+              "status": 201
+            },
+            "body": {
+              "inwardIssue": {
+                "key": "ABC-1"
+              },
+              "outwardIssue": {
+                "key": "ABC-2"
+              },
+              "type": {
+                "name": "Blocks"
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-2",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-2",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/ABC-1",
+          "query": {
+            "fields": "issuelinks"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "ABC-1",
+              "fields": {
+                "issuelinks": [
+                  {
+                    "type": {
+                      "name": "Blocks"
+                    },
+                    "outwardIssue": {
+                      "key": "ABC-2"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "scenario": "sortant",
+        "operation": "jira.issue.link",
+        "resource": {
+          "type": "link",
+          "inward": {
+            "type": "issue-project",
+            "key": "ABC-2",
+            "project": "ABC"
+          },
+          "outward": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "linkType": {
+            "name": "Blocks"
+          }
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issueLink",
+            "query": {},
+            "response": {
+              "status": 201
+            },
+            "body": {
+              "inwardIssue": {
+                "key": "ABC-2"
+              },
+              "outwardIssue": {
+                "key": "ABC-1"
+              },
+              "type": {
+                "name": "Blocks"
+              }
+            }
+          }
+        ],
+        "status": 201,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issueLink",
+            "query": {},
+            "response": {
+              "status": 201
+            },
+            "body": {
+              "inwardIssue": {
+                "key": "ABC-2"
+              },
+              "outwardIssue": {
+                "key": "ABC-1"
+              },
+              "type": {
+                "name": "Blocks"
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-2",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-2",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/ABC-2",
+          "query": {
+            "fields": "issuelinks"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "ABC-2",
+              "fields": {
+                "issuelinks": [
+                  {
+                    "type": {
+                      "name": "Blocks"
+                    },
+                    "outwardIssue": {
+                      "key": "ABC-1"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "scenario": "xray",
+        "operation": "jira.issue.link",
+        "resource": {
+          "type": "link",
+          "inward": {
+            "type": "issue-project",
+            "key": "QA-17",
+            "project": "QA"
+          },
+          "outward": {
+            "type": "issue-project",
+            "key": "QA-42",
+            "project": "QA"
+          },
+          "linkType": {
+            "id": "10002"
+          }
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/QA-17",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "QA-17",
+                "fields": {
+                  "project": {
+                    "key": "QA"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/QA-42",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "QA-42",
+                "fields": {
+                  "project": {
+                    "key": "QA"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issueLink",
+            "query": {},
+            "response": {
+              "status": 201
+            },
+            "body": {
+              "inwardIssue": {
+                "key": "QA-17"
+              },
+              "outwardIssue": {
+                "key": "QA-42"
+              },
+              "type": {
+                "id": "10002"
+              }
+            }
+          }
+        ],
+        "status": 201,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issueLink",
+            "query": {},
+            "response": {
+              "status": 201
+            },
+            "body": {
+              "inwardIssue": {
+                "key": "QA-17"
+              },
+              "outwardIssue": {
+                "key": "QA-42"
+              },
+              "type": {
+                "id": "10002"
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/QA-17",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "QA-17",
+                    "fields": {
+                      "project": {
+                        "key": "QA"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/QA-42",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "QA-42",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/QA-17",
+          "query": {
+            "fields": "issuelinks"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "QA-17",
+              "fields": {
+                "issuelinks": [
+                  {
+                    "type": {
+                      "id": "10002"
+                    },
+                    "outwardIssue": {
+                      "key": "QA-42"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "jira.issue.edit": [
+      {
+        "scenario": "summary",
+        "operation": "jira.issue.edit",
+        "resource": {
+          "type": "issue",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          }
+        },
+        "parameters": {
+          "summary": "Export corrigé"
+        },
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "fields": {
+                "summary": "Export corrigé"
+              }
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "fields": {
+                "summary": "Export corrigé"
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/ABC-1",
+          "query": {
+            "fields": "summary"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "ABC-1",
+              "fields": {
+                "summary": "Export corrigé"
+              }
+            }
+          }
+        }
+      },
+      {
+        "scenario": "xray",
+        "operation": "jira.issue.edit",
+        "resource": {
+          "type": "issue",
+          "ticket": {
+            "type": "issue-project",
+            "key": "QA-42",
+            "project": "QA"
+          }
+        },
+        "parameters": {
+          "summary": "Défaut détecté par Xray"
+        },
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/QA-42",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "QA-42",
+                "fields": {
+                  "project": {
+                    "key": "QA"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/QA-42",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "fields": {
+                "summary": "Défaut détecté par Xray"
+              }
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/QA-42",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "fields": {
+                "summary": "Défaut détecté par Xray"
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/QA-42",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "QA-42",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/rest/api/3/issue/QA-42",
+          "query": {
+            "fields": "summary"
+          },
+          "response": {
+            "status": 200,
+            "json": {
+              "key": "QA-42",
+              "fields": {
+                "summary": "Défaut détecté par Xray"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "jira.sprint.move": [
+      {
+        "scenario": "normal",
+        "operation": "jira.sprint.move",
+        "resource": {
+          "type": "sprint-write",
+          "board": {
+            "board": 42,
+            "filter": "7",
+            "project": "ABC",
+            "jql": "project = ABC ORDER BY updated DESC"
+          },
+          "tickets": [
+            {
+              "type": "issue-project",
+              "key": "ABC-1",
+              "project": "ABC"
+            },
+            {
+              "type": "issue-project",
+              "key": "ABC-2",
+              "project": "ABC"
+            }
+          ],
+          "sprint": {
+            "sprint": 13,
+            "board": 42
+          }
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board/42/configuration",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": 42,
+                "filter": {
+                  "id": "7"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/7",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "7",
+                "jql": "project = ABC ORDER BY updated DESC"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/sprint/13",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": 13,
+                "originBoardId": 42
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/agile/1.0/sprint/13/issue",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "issues": [
+                "ABC-1",
+                "ABC-2"
+              ]
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/agile/1.0/sprint/13/issue",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "issues": [
+                "ABC-1",
+                "ABC-2"
+              ]
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board/42/configuration",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": 42,
+                    "filter": {
+                      "id": "7"
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/7",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "7",
+                    "jql": "project = ABC ORDER BY updated DESC"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/sprint/13",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": 13,
+                    "originBoardId": 42
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-2",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-2",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "sprint"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "sprint": {
+                    "id": 13
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "sprint"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "sprint": {
+                    "id": 13
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "jira.sprint.backlog": [
+      {
+        "scenario": "normal",
+        "operation": "jira.sprint.backlog",
+        "resource": {
+          "type": "sprint-write",
+          "board": {
+            "board": 42,
+            "filter": "7",
+            "project": "ABC",
+            "jql": "project = ABC ORDER BY updated DESC"
+          },
+          "tickets": [
+            {
+              "type": "issue-project",
+              "key": "ABC-1",
+              "project": "ABC"
+            },
+            {
+              "type": "issue-project",
+              "key": "ABC-2",
+              "project": "ABC"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board/42/configuration",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": 42,
+                "filter": {
+                  "id": "7"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/7",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "7",
+                "jql": "project = ABC ORDER BY updated DESC"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/agile/1.0/backlog/issue",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "issues": [
+                "ABC-1",
+                "ABC-2"
+              ]
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/agile/1.0/backlog/issue",
+            "query": {},
+            "response": {
+              "status": 204
+            },
+            "body": {
+              "issues": [
+                "ABC-1",
+                "ABC-2"
+              ]
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board/42/configuration",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": 42,
+                    "filter": {
+                      "id": "7"
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/7",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "7",
+                    "jql": "project = ABC ORDER BY updated DESC"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-2",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-2",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "sprint"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "sprint": []
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "sprint"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "sprint": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "jira.attachment.upload": [
+      {
+        "scenario": "normal",
+        "operation": "jira.attachment.upload",
+        "resource": {
+          "type": "attachment-upload",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "filename": "export.csv",
+          "sha256": "afeef64639803f993092a737d27450e0eaa839bf29eb5f7d4d9c43de315d85cf"
+        },
+        "parameters": {
+          "payload": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo"
+        },
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issue/ABC-1/attachments",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": [
+                {
+                  "id": "10003",
+                  "filename": "export.csv",
+                  "size": 26
+                }
+              ]
+            },
+            "multipart": {
+              "name": "export.csv",
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo"
+            },
+            "headers": {
+              "X-Atlassian-Token": "no-check"
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 1,
+        "expected": {
+          "items": [
+            {
+              "id": "10003",
+              "filename": "export.csv",
+              "size": 26
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/rest/api/3/issue/ABC-1/attachments",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": [
+                {
+                  "id": "10003",
+                  "filename": "export.csv",
+                  "size": 26
+                }
+              ]
+            },
+            "multipart": {
+              "name": "export.csv",
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo"
+            },
+            "headers": {
+              "X-Atlassian-Token": "no-check"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [],
+            "status": 403,
+            "parameters": {
+              "payload": "Y2hhbmdlZA"
+            }
+          }
+        ],
+        "readback": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "attachment"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "attachment": [
+                    {
+                      "id": "10003",
+                      "filename": "export.csv",
+                      "size": 26
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/attachment/content/10003",
+            "query": {
+              "redirect": "false"
+            },
+            "response": {
+              "status": 200,
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+              "media": "application/octet-stream"
+            }
+          }
+        ]
+      }
+    ],
+    "jira.attachment.download": [
+      {
+        "scenario": "normal",
+        "operation": "jira.attachment.download",
+        "resource": {
+          "type": "attachment-download",
+          "ticket": {
+            "type": "ticket-attachment",
+            "key": "ABC-1",
+            "project": "ABC",
+            "allowed": [
+              "10003"
+            ]
+          },
+          "sha256": "afeef64639803f993092a737d27450e0eaa839bf29eb5f7d4d9c43de315d85cf"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project,attachment"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  },
+                  "attachment": [
+                    {
+                      "id": "10003",
+                      "filename": "export.csv",
+                      "size": 26
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/attachment/content/10003",
+            "query": {
+              "redirect": "false"
+            },
+            "response": {
+              "status": 200,
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+              "media": "application/octet-stream"
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expectedBytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/attachment/content/10003",
+            "query": {
+              "redirect": "false"
+            },
+            "response": {
+              "status": 200,
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+              "media": "application/octet-stream"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project,attachment"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      },
+                      "attachment": [
+                        {
+                          "id": "99999",
+                          "filename": "export.csv",
+                          "size": 26
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "client": {
+          "output": true
+        }
+      },
+      {
+        "scenario": "destination-privée",
+        "operation": "jira.attachment.download",
+        "resource": {
+          "type": "attachment-download",
+          "ticket": {
+            "type": "ticket-attachment",
+            "key": "ABC-1",
+            "project": "ABC",
+            "allowed": [
+              "10003"
+            ]
+          },
+          "sha256": "afeef64639803f993092a737d27450e0eaa839bf29eb5f7d4d9c43de315d85cf"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project,attachment"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  },
+                  "attachment": [
+                    {
+                      "id": "10003",
+                      "filename": "export.csv",
+                      "size": 26
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/attachment/content/10003",
+            "query": {
+              "redirect": "false"
+            },
+            "response": {
+              "status": 303,
+              "headers": {
+                "Location": "${origin}/assets/10003?file=10003&sig=private-a2"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/assets/10003",
+            "query": {
+              "file": "10003",
+              "sig": "private-a2"
+            },
+            "response": {
+              "status": 200,
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+              "media": "application/octet-stream"
+            },
+            "headers": {
+              "Authorization": ""
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expectedBytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/attachment/content/10003",
+            "query": {
+              "redirect": "false"
+            },
+            "response": {
+              "status": 200,
+              "bytes": "aXNzdWUsc3RhdHVzDQpBQkMtMSxkb25lDQo",
+              "media": "application/octet-stream"
+            }
+          }
+        ],
+        "grant": {
+          "redirectTargets": [
+            {
+              "url": "${origin}/assets/10003?file=10003",
+              "signedQuery": [
+                "sig"
+              ]
+            }
+          ]
+        },
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project,attachment"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      },
+                      "attachment": [
+                        {
+                          "id": "10003",
+                          "filename": "export.csv",
+                          "size": 26
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/attachment/content/10003",
+                "query": {
+                  "redirect": "false"
+                },
+                "response": {
+                  "status": 303,
+                  "headers": {
+                    "Location": "${origin}/assets/foreign?file=10003&sig=private-a2"
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "client": {
+          "output": true
+        }
+      }
+    ],
+    "jira.issue.description": [
+      {
+        "scenario": "normal",
+        "operation": "jira.issue.description",
+        "resource": {
+          "type": "issue-project",
+          "key": "ABC-1",
+          "project": "ABC"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "description"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "description": {
+                    "type": "doc",
+                    "version": 1,
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Guide",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://docs.example.com/guide",
+                                  "title": "witness-private"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "description": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Guide",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://docs.example.com/guide"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "description"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "description": {
+                    "type": "doc",
+                    "version": 1,
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Guide",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "https://docs.example.com/guide",
+                                  "title": "witness-private"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "description"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "description": {
+                        "type": "doc",
+                        "version": 1,
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Guide",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "https://foreign.example.com/guide"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.comment.list": [
+      {
+        "scenario": "normal",
+        "operation": "jira.comment.list",
+        "resource": {
+          "type": "ticket-collection",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "visible": [
+            {
+              "id": "10001"
+            },
+            {
+              "id": "10002",
+              "type": "role",
+              "value": "Developers"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/comment",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 3,
+                "comments": [
+                  {
+                    "id": "10001",
+                    "body": {
+                      "type": "doc",
+                      "version": 1,
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Guide",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://docs.example.com/guide"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "10009",
+                    "body": {
+                      "type": "doc",
+                      "version": 1,
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Guide",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://docs.example.com/guide"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "visibility": {
+                      "type": "role",
+                      "value": "Operations"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/comment",
+            "query": {
+              "startAt": 2,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 2,
+                "total": 3,
+                "comments": [
+                  {
+                    "id": "10002",
+                    "body": {
+                      "type": "doc",
+                      "version": 1,
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Guide",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://docs.example.com/guide"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "visibility": {
+                      "type": "role",
+                      "value": "Developers"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": "10001",
+              "body": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Guide",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://docs.example.com/guide"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "10002",
+              "body": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Guide",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://docs.example.com/guide"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "visibility": {
+                "type": "role",
+                "value": "Developers"
+              }
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/comment",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 3,
+                "comments": [
+                  {
+                    "id": "10001",
+                    "body": {
+                      "type": "doc",
+                      "version": 1,
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Guide",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://docs.example.com/guide"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "10009",
+                    "body": {
+                      "type": "doc",
+                      "version": 1,
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Guide",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://docs.example.com/guide"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "visibility": {
+                      "type": "role",
+                      "value": "Operations"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/comment",
+            "query": {
+              "startAt": 2,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 2,
+                "total": 3,
+                "comments": [
+                  {
+                    "id": "10002",
+                    "body": {
+                      "type": "doc",
+                      "version": 1,
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "type": "text",
+                              "text": "Guide",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://docs.example.com/guide"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "visibility": {
+                      "type": "role",
+                      "value": "Developers"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1/comment",
+                "query": {
+                  "startAt": 0,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 3,
+                    "comments": [
+                      {
+                        "id": "10001",
+                        "body": {
+                          "type": "doc",
+                          "version": 1,
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Guide",
+                                  "marks": [
+                                    {
+                                      "type": "link",
+                                      "attrs": {
+                                        "href": "https://docs.example.com/guide"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "10009",
+                        "body": {
+                          "type": "doc",
+                          "version": 1,
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Guide",
+                                  "marks": [
+                                    {
+                                      "type": "link",
+                                      "attrs": {
+                                        "href": "https://docs.example.com/guide"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "visibility": {
+                          "type": "role",
+                          "value": "Operations"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1/comment",
+                "query": {
+                  "startAt": 2,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 2,
+                    "total": 4,
+                    "comments": [
+                      {
+                        "id": "10002",
+                        "body": {
+                          "type": "doc",
+                          "version": 1,
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "Guide",
+                                  "marks": [
+                                    {
+                                      "type": "link",
+                                      "attrs": {
+                                        "href": "https://docs.example.com/guide"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "visibility": {
+                          "type": "role",
+                          "value": "Developers"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.worklog.list": [
+      {
+        "scenario": "normal",
+        "operation": "jira.worklog.list",
+        "resource": {
+          "type": "ticket-collection",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "visible": [
+            {
+              "id": "10001"
+            },
+            {
+              "id": "10002",
+              "type": "role",
+              "value": "Developers"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/worklog",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 3,
+                "worklogs": [
+                  {
+                    "id": "10001",
+                    "author": {
+                      "accountId": "fixture-account"
+                    },
+                    "started": "2026-12-08T09:00:00.000+0000",
+                    "timeSpentSeconds": 60
+                  },
+                  {
+                    "id": "10009",
+                    "author": {
+                      "accountId": "fixture-account"
+                    },
+                    "started": "2026-12-08T09:00:00.000+0000",
+                    "timeSpentSeconds": 120,
+                    "visibility": {
+                      "type": "role",
+                      "value": "Operations"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/worklog",
+            "query": {
+              "startAt": 2,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 2,
+                "total": 3,
+                "worklogs": [
+                  {
+                    "id": "10002",
+                    "author": {
+                      "accountId": "fixture-account"
+                    },
+                    "started": "2026-12-08T09:00:00.000+0000",
+                    "timeSpentSeconds": 180,
+                    "visibility": {
+                      "type": "role",
+                      "value": "Developers"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": "10001",
+              "author": {
+                "accountId": "fixture-account"
+              },
+              "started": "2026-12-08T09:00:00.000+0000",
+              "timeSpentSeconds": 60
+            },
+            {
+              "id": "10002",
+              "author": {
+                "accountId": "fixture-account"
+              },
+              "started": "2026-12-08T09:00:00.000+0000",
+              "timeSpentSeconds": 180,
+              "visibility": {
+                "type": "role",
+                "value": "Developers"
+              }
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/worklog",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 3,
+                "worklogs": [
+                  {
+                    "id": "10001",
+                    "author": {
+                      "accountId": "fixture-account"
+                    },
+                    "started": "2026-12-08T09:00:00.000+0000",
+                    "timeSpentSeconds": 60
+                  },
+                  {
+                    "id": "10009",
+                    "author": {
+                      "accountId": "fixture-account"
+                    },
+                    "started": "2026-12-08T09:00:00.000+0000",
+                    "timeSpentSeconds": 120,
+                    "visibility": {
+                      "type": "role",
+                      "value": "Operations"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/worklog",
+            "query": {
+              "startAt": 2,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 2,
+                "total": 3,
+                "worklogs": [
+                  {
+                    "id": "10002",
+                    "author": {
+                      "accountId": "fixture-account"
+                    },
+                    "started": "2026-12-08T09:00:00.000+0000",
+                    "timeSpentSeconds": 180,
+                    "visibility": {
+                      "type": "role",
+                      "value": "Developers"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1/worklog",
+                "query": {
+                  "startAt": 0,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 3,
+                    "worklogs": [
+                      {
+                        "id": "10001",
+                        "author": {
+                          "accountId": "fixture-account"
+                        },
+                        "started": "2026-12-08T09:00:00.000+0000",
+                        "timeSpentSeconds": 60
+                      },
+                      {
+                        "id": "10009",
+                        "author": {
+                          "accountId": "fixture-account"
+                        },
+                        "started": "2026-12-08T09:00:00.000+0000",
+                        "timeSpentSeconds": 120,
+                        "visibility": {
+                          "type": "role",
+                          "value": "Operations"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1/worklog",
+                "query": {
+                  "startAt": 2,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 2,
+                    "total": 4,
+                    "worklogs": [
+                      {
+                        "id": "10002",
+                        "author": {
+                          "accountId": "fixture-account"
+                        },
+                        "started": "2026-12-08T09:00:00.000+0000",
+                        "timeSpentSeconds": 180,
+                        "visibility": {
+                          "type": "role",
+                          "value": "Developers"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.issue.changelog": [
+      {
+        "scenario": "normal",
+        "operation": "jira.issue.changelog",
+        "resource": {
+          "type": "ticket-collection",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          }
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/changelog",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "101",
+                    "created": "2026-12-08T09:00:00Z",
+                    "items": [
+                      {
+                        "field": "status",
+                        "fromString": "Open",
+                        "toString": "Done"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/changelog",
+            "query": {
+              "startAt": 1,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "102",
+                    "created": "2026-12-08T09:30:00Z",
+                    "items": [
+                      {
+                        "field": "assignee",
+                        "fromString": "Alex",
+                        "toString": "Camille"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": "101",
+              "created": "2026-12-08T09:00:00Z",
+              "items": [
+                {
+                  "field": "status",
+                  "fromString": "Open",
+                  "toString": "Done"
+                }
+              ]
+            },
+            {
+              "id": "102",
+              "created": "2026-12-08T09:30:00Z",
+              "items": [
+                {
+                  "field": "assignee",
+                  "fromString": "Alex",
+                  "toString": "Camille"
+                }
+              ]
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/changelog",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "101",
+                    "created": "2026-12-08T09:00:00Z",
+                    "items": [
+                      {
+                        "field": "status",
+                        "fromString": "Open",
+                        "toString": "Done"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1/changelog",
+            "query": {
+              "startAt": 1,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "102",
+                    "created": "2026-12-08T09:30:00Z",
+                    "items": [
+                      {
+                        "field": "assignee",
+                        "fromString": "Alex",
+                        "toString": "Camille"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1/changelog",
+                "query": {
+                  "startAt": 0,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": "101",
+                        "created": "2026-12-08T09:00:00Z",
+                        "items": [
+                          {
+                            "field": "status",
+                            "fromString": "Open",
+                            "toString": "Done"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1/changelog",
+                "query": {
+                  "startAt": 1,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 1,
+                    "total": 3,
+                    "values": [
+                      {
+                        "id": "102",
+                        "created": "2026-12-08T09:30:00Z",
+                        "items": [
+                          {
+                            "field": "assignee",
+                            "fromString": "Alex",
+                            "toString": "Camille"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.issue.links": [
+      {
+        "scenario": "normal",
+        "operation": "jira.issue.links",
+        "resource": {
+          "type": "issue-links",
+          "ticket": {
+            "type": "issue-project",
+            "key": "ABC-1",
+            "project": "ABC"
+          },
+          "neighbours": [
+            {
+              "type": "issue-project",
+              "key": "ABC-2",
+              "project": "ABC"
+            }
+          ],
+          "links": [
+            {
+              "in": "ABC-2",
+              "id": "1"
+            },
+            {
+              "out": "ABC-2",
+              "id": "1"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-2",
+            "query": {
+              "fields": "project"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-2",
+                "fields": {
+                  "project": {
+                    "key": "ABC"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "issuelinks"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "issuelinks": [
+                    {
+                      "type": {
+                        "id": "1",
+                        "name": "Blocks"
+                      },
+                      "inwardIssue": {
+                        "key": "ABC-2"
+                      }
+                    },
+                    {
+                      "type": {
+                        "id": "1",
+                        "name": "Blocks"
+                      },
+                      "outwardIssue": {
+                        "key": "ABC-2"
+                      }
+                    },
+                    {
+                      "type": {
+                        "id": "1",
+                        "name": "Blocks"
+                      },
+                      "outwardIssue": {
+                        "key": "DEF-1"
+                      }
+                    },
+                    {
+                      "type": {
+                        "id": "7",
+                        "name": "Wrong"
+                      },
+                      "inwardIssue": {
+                        "key": "ABC-2"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "type": {
+                "id": "1",
+                "name": "Blocks"
+              },
+              "inwardIssue": {
+                "key": "ABC-2"
+              }
+            },
+            {
+              "type": {
+                "id": "1",
+                "name": "Blocks"
+              },
+              "outwardIssue": {
+                "key": "ABC-2"
+              }
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/issue/ABC-1",
+            "query": {
+              "fields": "issuelinks"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "key": "ABC-1",
+                "fields": {
+                  "issuelinks": [
+                    {
+                      "type": {
+                        "id": "1",
+                        "name": "Blocks"
+                      },
+                      "inwardIssue": {
+                        "key": "ABC-2"
+                      }
+                    },
+                    {
+                      "type": {
+                        "id": "1",
+                        "name": "Blocks"
+                      },
+                      "outwardIssue": {
+                        "key": "ABC-2"
+                      }
+                    },
+                    {
+                      "type": {
+                        "id": "1",
+                        "name": "Blocks"
+                      },
+                      "outwardIssue": {
+                        "key": "DEF-1"
+                      }
+                    },
+                    {
+                      "type": {
+                        "id": "7",
+                        "name": "Wrong"
+                      },
+                      "inwardIssue": {
+                        "key": "ABC-2"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-1",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-1",
+                    "fields": {
+                      "project": {
+                        "key": "ABC"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/issue/ABC-2",
+                "query": {
+                  "fields": "project"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "key": "ABC-2",
+                    "fields": {
+                      "project": {
+                        "key": "DEF"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.filter.list": [
+      {
+        "scenario": "normal",
+        "operation": "jira.filter.list",
+        "resource": {
+          "type": "filter-list",
+          "filters": [
+            {
+              "id": "7",
+              "jql": "project = ABC ORDER BY updated DESC"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/search",
+            "query": {
+              "maxResults": 1,
+              "startAt": 0
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "7",
+                    "name": "Exports",
+                    "jql": "project = ABC ORDER BY updated DESC OR assignee = currentUser()"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/search",
+            "query": {
+              "maxResults": 1,
+              "startAt": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "7",
+                    "name": "Exports",
+                    "jql": "project = ABC ORDER BY updated DESC"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": "7",
+              "name": "Exports",
+              "jql": "project = ABC ORDER BY updated DESC"
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/search",
+            "query": {
+              "maxResults": 1,
+              "startAt": 0
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "7",
+                    "name": "Exports",
+                    "jql": "project = ABC ORDER BY updated DESC OR assignee = currentUser()"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/search",
+            "query": {
+              "maxResults": 1,
+              "startAt": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "7",
+                    "name": "Exports",
+                    "jql": "project = ABC ORDER BY updated DESC"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/search",
+                "query": {
+                  "maxResults": 1,
+                  "startAt": 0
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": "7",
+                        "name": "Exports",
+                        "jql": "project = ABC ORDER BY updated DESC OR assignee = currentUser()"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/search",
+                "query": {
+                  "maxResults": 1,
+                  "startAt": 1
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": "7",
+                        "name": "Exports",
+                        "jql": "project = ABC ORDER BY updated DESC"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.board.list": [
+      {
+        "scenario": "normal",
+        "operation": "jira.board.list",
+        "resource": {
+          "type": "board-list",
+          "project": "ABC",
+          "boards": [
+            {
+              "board": 42,
+              "filter": "7",
+              "project": "ABC",
+              "jql": "project = ABC ORDER BY updated DESC"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board/42/configuration",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": 42,
+                "filter": {
+                  "id": "7"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/7",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "7",
+                "jql": "project = ABC ORDER BY updated DESC"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board",
+            "query": {
+              "maxResults": 1,
+              "projectKeyOrId": "ABC",
+              "startAt": 0
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": 99,
+                    "name": "Exports",
+                    "type": "scrum",
+                    "location": {
+                      "projectKey": "DEF"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board/42/configuration",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": 42,
+                "filter": {
+                  "id": "7"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/filter/7",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "7",
+                "jql": "project = ABC ORDER BY updated DESC"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board",
+            "query": {
+              "maxResults": 1,
+              "projectKeyOrId": "ABC",
+              "startAt": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": 42,
+                    "name": "Exports",
+                    "type": "scrum",
+                    "location": {
+                      "projectKey": "ABC"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": 42,
+              "name": "Exports",
+              "type": "scrum",
+              "location": {
+                "projectKey": "ABC"
+              }
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board",
+            "query": {
+              "maxResults": 1,
+              "projectKeyOrId": "ABC",
+              "startAt": 0
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": 99,
+                    "name": "Exports",
+                    "type": "scrum",
+                    "location": {
+                      "projectKey": "DEF"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/agile/1.0/board",
+            "query": {
+              "maxResults": 1,
+              "projectKeyOrId": "ABC",
+              "startAt": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": 42,
+                    "name": "Exports",
+                    "type": "scrum",
+                    "location": {
+                      "projectKey": "ABC"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board/42/configuration",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": 42,
+                    "filter": {
+                      "id": "7"
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/7",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "7",
+                    "jql": "project = ABC ORDER BY updated DESC"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board",
+                "query": {
+                  "maxResults": 1,
+                  "projectKeyOrId": "ABC",
+                  "startAt": 0
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": 99,
+                        "name": "Exports",
+                        "type": "scrum",
+                        "location": {
+                          "projectKey": "DEF"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board/42/configuration",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": 42,
+                    "filter": {
+                      "id": "7"
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/7",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "7",
+                    "jql": "project = ABC ORDER BY updated DESC"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board",
+                "query": {
+                  "maxResults": 1,
+                  "projectKeyOrId": "ABC",
+                  "startAt": 1
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": 42,
+                        "name": "Exports",
+                        "type": "scrum",
+                        "location": {
+                          "projectKey": "ABC"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          },
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/agile/1.0/board/42/configuration",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": 42,
+                    "filter": {
+                      "id": "7"
+                    }
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/filter/7",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "7",
+                    "jql": "project = DEF"
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "jira.priority.search": [
+      {
+        "scenario": "normal",
+        "operation": "jira.priority.search",
+        "resource": {
+          "type": "priority-scheme",
+          "projects": [
+            "ABC"
+          ],
+          "priorityScheme": "3"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/priorityscheme/3/projects",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 1,
+                "values": [
+                  {
+                    "key": "ABC"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/priorityscheme/3/priorities",
+            "query": {
+              "maxResults": 1,
+              "startAt": 0
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "1",
+                    "name": "High"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/priorityscheme/3/projects",
+            "query": {
+              "startAt": 0,
+              "maxResults": 2
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 1,
+                "values": [
+                  {
+                    "key": "ABC"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/priorityscheme/3/priorities",
+            "query": {
+              "maxResults": 1,
+              "startAt": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "2",
+                    "name": "Low"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": "1",
+              "name": "High"
+            },
+            {
+              "id": "2",
+              "name": "Low"
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/rest/api/3/priority/search",
+            "query": {
+              "maxResults": 1,
+              "startAt": 0,
+              "projectId": "10000"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 0,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "1",
+                    "name": "High"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/rest/api/3/priority/search",
+            "query": {
+              "maxResults": 1,
+              "startAt": 1,
+              "projectId": "10000"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "startAt": 1,
+                "total": 2,
+                "values": [
+                  {
+                    "id": "2",
+                    "name": "Low"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/priorityscheme/3/projects",
+                "query": {
+                  "startAt": 0,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 1,
+                    "values": [
+                      {
+                        "key": "ABC"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/priorityscheme/3/priorities",
+                "query": {
+                  "maxResults": 1,
+                  "startAt": 0
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": "1",
+                        "name": "High"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/priorityscheme/3/projects",
+                "query": {
+                  "startAt": 0,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 1,
+                    "values": [
+                      {
+                        "key": "ABC"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/rest/api/3/priorityscheme/3/priorities",
+                "query": {
+                  "maxResults": 1,
+                  "startAt": 1
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 2,
+                    "values": [
+                      {
+                        "id": "2",
+                        "name": "Low"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          },
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/rest/api/3/priorityscheme/3/projects",
+                "query": {
+                  "startAt": 0,
+                  "maxResults": 2
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "startAt": 0,
+                    "total": 1,
+                    "values": [
+                      {
+                        "key": "DEF"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ]
+  },
+  "prerequisites": [
+    "jira.scope.issue",
+    "jira.scope.board",
+    "jira.scope.board_filter",
+    "jira.scope.sprint",
+    "jira.scope.ticket_attachment",
+    "jira.scope.priority_scheme"
+  ]
+}

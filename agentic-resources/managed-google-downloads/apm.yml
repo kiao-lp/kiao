@@ -1,0 +1,9 @@
+{
+  "name": "managed-google-downloads",
+  "version": "1.0.0",
+  "description": "Google Downloads · accès contrôlé. Client du courtier HTTP pour google_downloads.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

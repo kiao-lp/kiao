@@ -1,0 +1,596 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "papers",
+      "operation": "papers.search_papers",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_arxiv",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_pubmed",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_biorxiv",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_medrxiv",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_google_scholar",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_iacr",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_semantic",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_crossref",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_openalex",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_pmc",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_core",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_europepmc",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_dblp",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_openaire",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_citeseerx",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_doaj",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_base",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_zenodo",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_hal",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_ssrn",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_unpaywall",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.get_crossref_paper_by_doi",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_arxiv_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_pubmed_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_biorxiv_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_medrxiv_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_iacr_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_semantic_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_crossref_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_dblp_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_openaire_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_citeseerx_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_doaj_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_base_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_zenodo_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_hal_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_ssrn_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_openalex_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_arxiv",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_pubmed",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_biorxiv",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_medrxiv",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_iacr",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_semantic",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_crossref",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_scihub",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_with_fallback",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_dblp",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_openaire",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_citeseerx",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_doaj",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_base",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_zenodo",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_hal",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_ssrn",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_openalex",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_ieee",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_ieee",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_ieee_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.search_acm",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.download_acm",
+      "resource": {
+        "type": "paper",
+        "id": "article",
+        "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "papers",
+      "operation": "papers.read_acm_paper",
+      "resource": {
+        "type": "paper",
+        "id": "article"
+      },
+      "parameters": {}
+    }
+  ]
+}

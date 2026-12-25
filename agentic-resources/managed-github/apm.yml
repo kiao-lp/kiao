@@ -1,0 +1,9 @@
+{
+  "name": "managed-github",
+  "version": "1.0.0",
+  "description": "GitHub · accès contrôlé. Client du courtier HTTP pour github.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

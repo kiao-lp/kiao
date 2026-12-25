@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "integration": "markitdown",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "markitdown.document.read_for_conversion": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/document_read_for_conversionResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "markitdown",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "markdown": "/markdown"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/document_read_for_conversionPublic"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "971df7a2-56d9-4257-b5ba-aa6ec5b74f2e",
+  "name": "Equipped Developer",
+  "harnesses": [
+    "claude",
+    "codex",
+    "muse",
+    "pi",
+    "vibe"
+  ],
+  "supersedes": [
+    "a6bf733e-a92a-4a4d-b70b-1157d3c3d6c3"
+  ],
+  "createdAt": "2026-12-11T18:42:33.702408Z",
+  "updatedAt": "2026-12-25T11:08:30.750731652Z",
+  "revision": 19
+}

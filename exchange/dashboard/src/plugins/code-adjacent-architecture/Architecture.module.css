@@ -1,0 +1,136 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    color: inherit;
+    font-size: max(14px, 0.875rem, var(--kiao-font-size, 14px));
+}
+
+.toolbar {
+    padding: var(--kiao-form-gap);
+}
+
+.toolbar input::placeholder,
+.sources input::placeholder {
+    color: var(--muted);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.panel > :global(.ant-tabs) {
+    flex: 1;
+    min-height: 0;
+}
+
+.panel :global(.ant-tabs-content) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.panel :global(.ant-tabs-tab),
+.sourceTabs :global(.ant-tabs-tab) {
+    padding-inline: 4px;
+}
+
+.body {
+    height: 100%;
+    overflow: auto;
+    container-type: inline-size;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 4px 8px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.table th {
+    position: sticky;
+    top: 0;
+    background: var(--accent-bg);
+    font-weight: 600;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.sortable {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    user-select: none;
+}
+
+.table tbody tr:hover {
+    background: var(--panel-surface);
+}
+
+.title {
+    overflow-wrap: anywhere;
+    color: inherit;
+    text-decoration: none;
+}
+
+.title:hover {
+    text-decoration: underline;
+}
+
+.nowrap {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.status {
+    width: clamp(4.5em, 20cqi, 8em);
+    overflow-wrap: anywhere;
+}
+
+@container (max-width: 440px) {
+    .table th,
+    .table td {
+        padding-inline: 3px;
+    }
+}
+
+/* Reserve the corner for the stack's close button. */
+.sourceTabs > :global(.ant-tabs-nav) {
+    margin-inline-end: 32px;
+}
+
+.sources {
+    padding-block: var(--kiao-form-gap);
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.dropActive {
+    outline: 1px dashed var(--accent);
+    outline-offset: -2px;
+}
+
+.path {
+    flex: 2 1 min(100% - 36px, 15rem);
+    min-width: 0;
+}
+
+.name {
+    flex: 1 1 10rem;
+    min-width: 0;
+}

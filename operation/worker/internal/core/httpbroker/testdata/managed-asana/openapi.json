@@ -1,0 +1,55 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Asana task fixture",
+    "version": "0.1.0"
+  },
+  "security": [
+    {
+      "asanaBearer": []
+    }
+  ],
+  "paths": {
+    "/api/1.0/tasks/{task_gid}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/taskGid"
+        }
+      ],
+      "get": {
+        "operationId": "asana.task.get",
+        "responses": {
+          "200": {
+            "description": "Task details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "schemas/task.json#/$defs/ProviderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "asanaBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "taskGid": {
+        "name": "task_gid",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        }
+      }
+    }
+  }
+}

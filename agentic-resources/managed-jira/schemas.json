@@ -1,0 +1,4067 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "issue_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "issue_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "key",
+        "summary",
+        "status"
+      ]
+    },
+    "issue_details_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "issue_details_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "status": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "maxItems": 20
+            },
+            "priority": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "project": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "key"
+              ]
+            },
+            "issuetype": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "status",
+            "labels",
+            "priority",
+            "project",
+            "issuetype"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "fields"
+      ]
+    },
+    "issue_search_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "issue_search_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "status": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "maxItems": 20
+                  },
+                  "priority": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "project": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  },
+                  "issuetype": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "summary",
+                  "status",
+                  "labels",
+                  "priority",
+                  "project",
+                  "issuetype"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "fields"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "issue_create_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "issue_create_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "key",
+        "id"
+      ]
+    },
+    "issue_edit_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "ticket"
+      ]
+    },
+    "issue_edit_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "key",
+        "summary",
+        "status"
+      ]
+    },
+    "issue_transitions_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "issue_transitions_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "to": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "to"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "issue_edit_field_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "issue_edit_field_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "required",
+            "name",
+            "schema",
+            "operations"
+          ]
+        }
+      },
+      "required": [
+        "summary"
+      ]
+    },
+    "issue_link_types_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "catalogue"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "issue_link_types_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "inward": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "outward": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "inward",
+              "outward"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "comment_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-comment"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "comment"
+      ]
+    },
+    "comment_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "content": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "text"
+                      ]
+                    },
+                    "maxItems": 20
+                  }
+                },
+                "required": [
+                  "type",
+                  "content"
+                ]
+              },
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "type",
+            "version",
+            "content"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "body"
+      ]
+    },
+    "comment_create_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "comment_create_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "content": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "text"
+                      ]
+                    },
+                    "maxItems": 20
+                  }
+                },
+                "required": [
+                  "type",
+                  "content"
+                ]
+              },
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "type",
+            "version",
+            "content"
+          ]
+        },
+        "visibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "body",
+        "visibility"
+      ]
+    },
+    "comment_edit_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-comment"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "comment"
+      ]
+    },
+    "comment_edit_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "content": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "content": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "text"
+                      ]
+                    },
+                    "maxItems": 20
+                  }
+                },
+                "required": [
+                  "type",
+                  "content"
+                ]
+              },
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "type",
+            "version",
+            "content"
+          ]
+        },
+        "visibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "body",
+        "visibility"
+      ]
+    },
+    "project_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "project_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "key": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "projectTypeKey": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "name",
+        "projectTypeKey"
+      ]
+    },
+    "project_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "project_list_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "key": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "projectTypeKey": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "key",
+              "name",
+              "projectTypeKey"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "project_types_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "project_types_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "subtask": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "subtask"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "project_create_fields_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project-issue-type"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        },
+        "issueType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "project",
+        "issueType"
+      ]
+    },
+    "project_create_fields_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fieldId": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "required": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "fieldId",
+              "name",
+              "required"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "project_components_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "project_components_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "project_versions_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "project"
+      ]
+    },
+    "project_versions_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "released": {
+                "type": "boolean"
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "released",
+              "archived"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "field_search_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "field-catalogue"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "field_search_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "schema"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "user_me_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "self"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "user_me_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "accountId",
+        "displayName",
+        "active"
+      ]
+    },
+    "user_search_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "directory-user"
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Za-z0-9_:-]{1,128}$"
+        }
+      },
+      "required": [
+        "type",
+        "account"
+      ]
+    },
+    "user_search_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "accountId": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "displayName": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "accountId",
+              "displayName",
+              "active"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "filter_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "project-filter"
+        },
+        "filter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "jql": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "type",
+        "filter",
+        "jql"
+      ]
+    },
+    "filter_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "board_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "board"
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "type",
+        "board"
+      ]
+    },
+    "board_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ]
+    },
+    "board_issues_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "board-project"
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "board",
+        "project"
+      ]
+    },
+    "board_issues_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "status": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "maxItems": 20
+                  },
+                  "priority": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "project": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  },
+                  "issuetype": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "summary",
+                  "status",
+                  "labels",
+                  "priority",
+                  "project",
+                  "issuetype"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "fields"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "board_backlog_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "board-project"
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "board",
+        "project"
+      ]
+    },
+    "board_backlog_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "status": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "maxItems": 20
+                  },
+                  "priority": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "project": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  },
+                  "issuetype": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "summary",
+                  "status",
+                  "labels",
+                  "priority",
+                  "project",
+                  "issuetype"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "fields"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "sprint_issues_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "sprint-project"
+        },
+        "sprint": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "sprint",
+        "project"
+      ]
+    },
+    "sprint_issues_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "status": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "maxItems": 20
+                  },
+                  "priority": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "project": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  },
+                  "issuetype": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "summary",
+                  "status",
+                  "labels",
+                  "priority",
+                  "project",
+                  "issuetype"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "fields"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "sprint_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "board"
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "type",
+        "board"
+      ]
+    },
+    "sprint_list_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "state": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "originBoardId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "state",
+              "originBoardId"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "sprint_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "sprint"
+        },
+        "sprint": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "type",
+        "sprint",
+        "board"
+      ]
+    },
+    "sprint_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "originBoardId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "state",
+        "originBoardId"
+      ]
+    },
+    "sprint_create_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "board"
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "type",
+        "board"
+      ]
+    },
+    "sprint_create_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "originBoardId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "state",
+        "originBoardId"
+      ]
+    },
+    "sprint_edit_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "sprint"
+        },
+        "sprint": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "type",
+        "sprint"
+      ]
+    },
+    "sprint_edit_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "originBoardId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "state",
+        "originBoardId"
+      ]
+    },
+    "worklog_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "issueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "worklog": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "issueId",
+        "worklog"
+      ]
+    },
+    "worklog_get_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "issueId": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "started": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "timeSpentSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "issueId",
+        "started",
+        "timeSpentSeconds"
+      ]
+    },
+    "worklog_add_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "issueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "issueId"
+      ]
+    },
+    "worklog_add_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "issueId": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "started": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "timeSpentSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "issueId",
+        "started",
+        "timeSpentSeconds"
+      ]
+    },
+    "attachment_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "attachment_list_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "filename": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "filename",
+              "size"
+            ]
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "request_comment_create_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "request_comment_create_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "public": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "body",
+        "public"
+      ]
+    },
+    "scope_issue_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-project"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "project"
+      ]
+    },
+    "scope_issue_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "key"
+      ]
+    },
+    "issue_assign_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-write"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Za-z0-9_:-]{1,128}$"
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "account"
+      ]
+    },
+    "issue_transition_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-write"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "transition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "transition"
+      ]
+    },
+    "watcher_add_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-write"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Za-z0-9_:-]{1,128}$"
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "account"
+      ]
+    },
+    "issue_link_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "link"
+        },
+        "inward": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "outward": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "linkType": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "name"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "inward",
+        "outward",
+        "linkType"
+      ]
+    },
+    "scope_board_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "filter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        },
+        "jql": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+        }
+      },
+      "required": [
+        "board",
+        "filter",
+        "project",
+        "jql"
+      ]
+    },
+    "scope_board_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "scope_board_filter_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "filter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        },
+        "jql": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+        }
+      },
+      "required": [
+        "board",
+        "filter",
+        "project",
+        "jql"
+      ]
+    },
+    "scope_board_filter_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "scope_sprint_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sprint": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "board": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "sprint",
+        "board"
+      ]
+    },
+    "scope_sprint_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "sprint_move_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "sprint-write"
+        },
+        "board": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "board": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "filter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            },
+            "jql": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+            }
+          },
+          "required": [
+            "board",
+            "filter",
+            "project",
+            "jql"
+          ]
+        },
+        "tickets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "issue-project"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+              }
+            },
+            "required": [
+              "type",
+              "key",
+              "project"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "sprint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sprint": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "board": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "sprint",
+            "board"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "board",
+        "tickets",
+        "sprint"
+      ]
+    },
+    "sprint_backlog_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "sprint-write"
+        },
+        "board": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "board": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "filter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            },
+            "jql": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+            }
+          },
+          "required": [
+            "board",
+            "filter",
+            "project",
+            "jql"
+          ]
+        },
+        "tickets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "issue-project"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+              }
+            },
+            "required": [
+              "type",
+              "key",
+              "project"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2
+        }
+      },
+      "required": [
+        "type",
+        "board",
+        "tickets"
+      ]
+    },
+    "attachment_upload_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "attachment-upload"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "filename",
+        "sha256"
+      ]
+    },
+    "attachment_upload_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "filename": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "filename",
+              "size"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "scope_ticket_attachment_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "ticket-attachment"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        },
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[1-9][0-9]{0,14}$"
+          },
+          "maxItems": 1,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "project",
+        "allowed"
+      ]
+    },
+    "scope_ticket_attachment_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "filename": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "filename",
+              "size"
+            ]
+          },
+          "maxItems": 1,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "attachment_download_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "attachment-download"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "ticket-attachment"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            },
+            "allowed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "maxItems": 1,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project",
+            "allowed"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "sha256"
+      ]
+    },
+    "AdfNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "doc",
+            "paragraph",
+            "text",
+            "heading",
+            "bulletList",
+            "orderedList",
+            "listItem"
+          ]
+        },
+        "version": {
+          "const": 1
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AdfNode"
+          },
+          "maxItems": 64
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "link"
+              },
+              "attrs": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "href": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^https://docs\\.example\\.com/[A-Za-z0-9_./-]+$"
+                  }
+                },
+                "required": [
+                  "href"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "attrs"
+            ]
+          },
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "doc"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "version",
+              "content"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        }
+      ]
+    },
+    "issue_description_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-project"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "key",
+        "project"
+      ]
+    },
+    "issue_description_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/AdfNode"
+        }
+      },
+      "required": [
+        "description"
+      ]
+    },
+    "comment_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "ticket-collection"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "visible": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "type": {
+                "enum": [
+                  "role",
+                  "group"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "visible"
+      ]
+    },
+    "comment_list_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "body": {
+                "$ref": "#/$defs/AdfNode"
+              },
+              "visibility": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "role",
+                      "group"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "type",
+                  "value"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "body"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "worklog_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "ticket-collection"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "visible": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "type": {
+                "enum": [
+                  "role",
+                  "group"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "visible"
+      ]
+    },
+    "worklog_list_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "author": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "accountId": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "accountId"
+                ]
+              },
+              "started": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "timeSpentSeconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "visibility": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "role",
+                      "group"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 96
+                  }
+                },
+                "required": [
+                  "type",
+                  "value"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "author",
+              "started",
+              "timeSpentSeconds"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "issue_changelog_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "ticket-collection"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "ticket"
+      ]
+    },
+    "issue_changelog_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "created": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "fromString": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "toString": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "fromString",
+                    "toString"
+                  ]
+                },
+                "maxItems": 60
+              }
+            },
+            "required": [
+              "id",
+              "created",
+              "items"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "issue_links_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "issue-links"
+        },
+        "ticket": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "issue-project"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "project"
+          ]
+        },
+        "neighbours": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "issue-project"
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+              }
+            },
+            "required": [
+              "type",
+              "key",
+              "project"
+            ]
+          },
+          "maxItems": 32
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "in": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+              },
+              "out": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "type",
+        "ticket",
+        "neighbours",
+        "links"
+      ]
+    },
+    "issue_links_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              "inwardIssue": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              },
+              "outwardIssue": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "inwardIssue"
+                ]
+              },
+              {
+                "required": [
+                  "outwardIssue"
+                ]
+              }
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "filter_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "filter-list"
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "jql": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+              }
+            },
+            "required": [
+              "id",
+              "jql"
+            ]
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "type",
+        "filters"
+      ]
+    },
+    "filter_list_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "jql": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "jql"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "board_list_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "board-list"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "board": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "filter": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+              },
+              "jql": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+              }
+            },
+            "required": [
+              "board",
+              "filter",
+              "project",
+              "jql"
+            ]
+          },
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "type",
+        "project",
+        "boards"
+      ]
+    },
+    "board_list_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "type": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "location": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "projectKey": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "projectKey"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "type",
+              "location"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "scope_priority_scheme_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "priority-scheme"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+          },
+          "maxItems": 1,
+          "minItems": 1
+        },
+        "priorityScheme": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "priorityScheme",
+        "projects"
+      ]
+    },
+    "scope_priority_scheme_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "priority_search_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "priority-scheme"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+          },
+          "maxItems": 1,
+          "minItems": 1
+        },
+        "priorityScheme": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "priorityScheme",
+        "projects"
+      ]
+    },
+    "priority_search_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  }
+}

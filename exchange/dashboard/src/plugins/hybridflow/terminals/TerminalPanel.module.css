@@ -1,0 +1,55 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-width: 100%;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+.switcher { flex-wrap: wrap; }
+.switcher > :global(.ant-select), .switcher > :global(.ant-input) { flex: 1 1 5.25rem; min-width: 0; }
+.controls:empty { display: none; }
+.taskLink {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    color: inherit;
+}
+.taskLink:hover {
+    background: var(--state-pointed-bg);
+}
+.screen {
+    flex: 1 1 auto;
+    min-height: 10rem;
+    min-width: 0;
+    overflow: hidden;
+    padding: 4px;
+    background: var(--terminal-bg);
+}
+
+.attempt {
+    overflow-wrap: anywhere;
+}
+.attempt + .attempt {
+    border-top: 1px solid var(--border);
+    padding-top: var(--kiao-form-gap);
+}
+.attempt > button {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    padding-inline: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

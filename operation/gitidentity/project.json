@@ -1,0 +1,10 @@
+{
+  "name": "gitidentity",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "command": "./bin/build-native.sh gitidentity",
+      "cache": false
+    }
+  }
+}

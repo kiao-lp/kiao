@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "neverConnectToCloud": true,
+  "analytics": false,
+  "useDaemonProcess": false,
+  "cacheDirectory": ".nx/cache",
+  "namedInputs": {
+    "referenceBuild": [
+      "{projectRoot}/**/*",
+      { "runtime": "node -p 'process.version + process.platform + process.arch'" },
+      { "runtime": "npm --version" },
+      { "env": "NODE_ENV" }
+    ]
+  },
+  "tui": { "enabled": false },
+  "plugins": ["./bin/architecture/nx-plugin.cjs"],
+  "conformance": {
+    "rules": [
+      {
+        "rule": "./bin/architecture/rule/index.cjs",
+        "status": "enforced"
+      },
+      {
+        "rule": "./bin/architecture/rule/coverage.cjs",
+        "status": "evaluated"
+      }
+    ]
+  }
+}

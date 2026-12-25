@@ -1,0 +1,159 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier jira",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "jiraBasic": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "jiraBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "paths": {
+    "/rest/api/3/issue/{key}": {
+      "get": {
+        "operationId": "jira.issue.links",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "issuelinks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ]
+                              },
+                              "inwardIssue": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 240,
+                                    "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "outwardIssue": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 240,
+                                    "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "oneOf": [
+                              {
+                                "required": [
+                                  "inwardIssue"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "outwardIssue"
+                                ]
+                              }
+                            ]
+                          },
+                          "maxItems": 60
+                        }
+                      },
+                      "required": [
+                        "issuelinks"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fields"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "issuelinks"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

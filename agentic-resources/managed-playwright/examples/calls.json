@@ -1,0 +1,18 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "playwright",
+      "operation": "playwright.page.render",
+      "resource": {
+        "type": "journey",
+        "id": "lecture-apres-consentement"
+      },
+      "parameters": {}
+    }
+  ]
+}

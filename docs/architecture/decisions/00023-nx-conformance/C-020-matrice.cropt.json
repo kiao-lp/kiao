@@ -1,0 +1,756 @@
+{
+  "criteria": [
+    {
+      "id": "M1",
+      "label": "M1 · Gratuité",
+      "description": "Usage local et CI, code privé ou public, sans abonnement pour les fonctions proposées. Le temps de développement reste à financer."
+    },
+    {
+      "id": "M2",
+      "label": "M2 · Maintenance active",
+      "description": "Activité et corrections récentes du socle. Examiner séparément la responsabilité des extensions maison."
+    },
+    {
+      "id": "M3",
+      "label": "M3 · Stabilité",
+      "description": "Moteur publié hors préversion, versions fixables, sans dépendance indispensable à une fonction expérimentale. Qualification locale à conduire pour tout code ajouté."
+    },
+    {
+      "id": "M4",
+      "label": "M4 · Définition réutilisable",
+      "description": "Lire les éléments versionnés sans interface et obtenir un graphe exploitable par un autre outil."
+    },
+    {
+      "id": "M5",
+      "label": "M5 · Conteneurs et composants",
+      "description": "Identifier un conteneur, ses composants et leurs chemins, avec une identité distincte du nom du répertoire."
+    },
+    {
+      "id": "M6g",
+      "label": "M6g · Modules Go observés",
+      "description": "Faire remonter les liens réels entre modules Go dans le graphe contrôlé, sans les ressaisir."
+    },
+    {
+      "id": "M6t",
+      "label": "M6t · Imports TypeScript observés",
+      "description": "Retrouver un import dynamique littéral entre deux plugins sans manifeste individuel et le relier aux identifiants du graphe contrôlé."
+    },
+    {
+      "id": "M7",
+      "label": "M7 · Règles automatiques",
+      "description": "Bloquer en CI une relation interdite entre deux éléments connus et nommer les deux extrémités."
+    },
+    {
+      "id": "M8",
+      "label": "M8 · Appels entre conteneurs",
+      "description": "Comparer des collaborations effectives aux attentes, en indiquant la configuration et les relations non vérifiées."
+    },
+    {
+      "id": "M9",
+      "label": "M9 · Cohésion interne",
+      "description": "Calculer une densité de liens entre paquets ou fichiers du même élément, avec effectifs et valeur indéfinie pour moins de deux unités."
+    },
+    {
+      "id": "M10",
+      "label": "M10 · Couplage externe",
+      "description": "Mesurer la part des liens sortants qui franchissent une frontière. Distinguer les entrants, les sortants et les voisins uniques."
+    },
+    {
+      "id": "M11",
+      "label": "M11 · Couverture vérifiable",
+      "description": "Signaler les éléments orphelins, doubles rattachements, résolutions inconnues et analyses vides."
+    },
+    {
+      "id": "M12",
+      "label": "M12 · Construction polyglotte",
+      "description": "Piloter les commandes Go, npm et Maven, respecter les prérequis et propager les erreurs."
+    },
+    {
+      "id": "M13",
+      "label": "M13 · Autonomie du socle",
+      "description": "Le socle reste utilisable seul. Un assemblage complémentaire peut ajouter ses projets sans introduire de référence inverse."
+    },
+    {
+      "id": "M14",
+      "label": "M14 · Exactitude des variantes",
+      "description": "Revenir d’une variante Vite à une autre sans fichier résiduel. Désactiver le cache des tâches non maîtrisées."
+    },
+    {
+      "id": "M15",
+      "label": "M15 · Provenance de livraison",
+      "description": "Préserver le contrôle de la révision Git et du catalogue épinglé avant d’utiliser le résultat commun."
+    },
+    {
+      "id": "S1",
+      "label": "S1 · Prise en main",
+      "description": "Un humain peut ajouter un projet courant sans programmer le moteur ni modifier le découpage des autres projets."
+    },
+    {
+      "id": "S2",
+      "label": "S2 · Plan vivant",
+      "description": "Régénérer un plan documentaire avec responsabilités, liens attendus, liens observés et écarts par révision."
+    },
+    {
+      "id": "S3",
+      "label": "S3 · Exploration du graphe",
+      "description": "Consulter les dépendances et les consommateurs à partir d’un projet."
+    },
+    {
+      "id": "S4",
+      "label": "S4 · Autres langages",
+      "description": "Étendre les contrôles fins à Java, Kotlin et Dart. Distinguer compilation et observation des sources."
+    },
+    {
+      "id": "S5",
+      "label": "S5 · Réemploi des inventaires",
+      "description": "Exploiter le catalogue des plugins, les modules Go et les sources épinglées sans ressaisie durable."
+    },
+    {
+      "id": "S6",
+      "label": "S6 · Reconstruction ciblée",
+      "description": "Une modification de gitidentity relance exactement deux exécutables. Une entrée partagée de Dashboard ne relance que Dashboard."
+    },
+    {
+      "id": "C1",
+      "label": "C1 · Descriptions",
+      "description": "Porter une description lisible avec la définition des éléments et la restituer dans un export."
+    },
+    {
+      "id": "C2",
+      "label": "C2 · Retour à chaud",
+      "description": "Restituer le binaire et le dossier Dashboard effacés en moins de deux secondes sans exécuter de commande de construction. Repère indicatif."
+    }
+  ],
+  "options": [
+    {
+      "id": "N",
+      "label": "N · Nx + Conformance",
+      "assessments": {
+        "M1": {
+          "level": "ootb",
+          "comment": "Nx et Conformance sont sous MIT depuis la version 24.1 pour le périmètre retenu. Essai sans Nx Cloud."
+        },
+        "M2": {
+          "level": "ootb",
+          "comment": "Nx 24.1.1 du 3 décembre 2026. Versions Nx et Conformance alignées."
+        },
+        "M3": {
+          "level": "ootb",
+          "comment": "Version stable, politique de support publiée. Une extension locale Go reste à qualifier."
+        },
+        "M4": {
+          "level": "ootb",
+          "comment": "project.json et nx.json. Export JSON des nœuds, métadonnées et dépendances contrôlé."
+        },
+        "M5": {
+          "level": "configuration",
+          "comment": "Projets imbriqués et métadonnées. Le catalogue Docker appelé project.json est à écarter de la détection."
+        },
+        "M6g": {
+          "level": "customization",
+          "comment": "Quatre liens retrouvés par une extension createDependencies écrite pour l’essai autour de go list. Éviter les faux positifs de la lecture textuelle."
+        },
+        "M6t": {
+          "level": "configuration",
+          "comment": "Avec lecture des sources et 22 projets, Nx trouve activity-log → text-edit, le type dynamique et le fichier en cause."
+        },
+        "M7": {
+          "level": "configuration",
+          "comment": "Une règle Conformance par tags a fait échouer le contrôle. En faire un préalable explicite de la construction."
+        },
+        "M8": {
+          "level": "customization",
+          "comment": "Relier contrats, routes et tests ciblés aux identifiants. Un appel du worker au store ne crée aucune obligation de compiler le store avant le worker."
+        },
+        "M9": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les imports directs, dédupliqués et ramenés à des couples non orientés. Le graphe des tâches perd cette information."
+        },
+        "M10": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les arcs orientés de production, avec le périmètre et les dénominateurs. Isoler les appels réseau."
+        },
+        "M11": {
+          "level": "customization",
+          "comment": "Comparer les fichiers attendus, les unités du catalogue et le relevé des extracteurs. Une absence de lien peut provenir d’une donnée manquante."
+        },
+        "M12": {
+          "level": "configuration",
+          "comment": "Huit tâches sur dix projets avec run-commands et dependsOn. Aucun passage à un espace npm unique nécessaire."
+        },
+        "M13": {
+          "level": "configuration",
+          "comment": "Prévoir un espace autonome et un point d’entrée d’assemblage supérieur. La double racine reste à tester."
+        },
+        "M14": {
+          "level": "configuration",
+          "comment": "Entrées Vite déclarées. Le retour sur A restitue les 415 fichiers et l’empreinte initiale, y compris au second essai."
+        },
+        "M15": {
+          "level": "configuration",
+          "comment": "Appeler le contrôle existant hors cache et ne jamais restaurer le marqueur de révision. Le contrôle a été testé sur le parcours de référence, pas dans cet orchestrateur."
+        },
+        "S1": {
+          "level": "configuration",
+          "comment": "JSON local et commandes existantes. Former aux entrées, aux projets imbriqués et aux conventions de découverte."
+        },
+        "S2": {
+          "level": "customization",
+          "comment": "Un générateur doit joindre descriptions, observations, attentes et révision. Le plan ArchDia de la première étude montre le rendu envisageable."
+        },
+        "S3": {
+          "level": "ootb",
+          "comment": "Graphe interactif et sélection des projets affectés."
+        },
+        "S4": {
+          "level": "customization",
+          "comment": "Des lecteurs spécifiques restent à qualifier pour les trois écosystèmes. La réussite du réacteur Maven ne prouve aucune analyse des imports JVM ou Dart."
+        },
+        "S5": {
+          "level": "customization",
+          "comment": "Raccorder les inventaires existants et contrôler les correspondances. Le catalogue des plugins doit aussi fournir les liens d’assemblage."
+        },
+        "S6": {
+          "level": "configuration",
+          "comment": "Deux cas réussis avec inputs et dépendances. La sélection Git et l’invalidation du cache demandent des essais séparés."
+        },
+        "C1": {
+          "level": "ootb",
+          "comment": "metadata.description conservé dans le graphe JSON examiné."
+        },
+        "C2": {
+          "level": "ootb",
+          "comment": "0,768 s observée sur un passage. Empreintes conformes."
+        }
+      }
+    },
+    {
+      "id": "M",
+      "label": "M · moon + extensions",
+      "assessments": {
+        "M1": {
+          "level": "ootb",
+          "comment": "CLI MIT, projets, contraintes et cache local sans service payant. Extensions officielles utilisées localement."
+        },
+        "M2": {
+          "level": "ootb",
+          "comment": "moon 2.6.10 du 14 décembre 2026. Prévoir le suivi des extensions en plus de la CLI."
+        },
+        "M3": {
+          "level": "ootb",
+          "comment": "Version stable 2.6.10. Épingler aussi les versions des extensions et éprouver leurs mises à jour."
+        },
+        "M4": {
+          "level": "ootb",
+          "comment": "moon.yml et .moon/workspace.yml. Export JSON observé avec moon query projects."
+        },
+        "M5": {
+          "level": "configuration",
+          "comment": "Identifiants explicites dans le workspace. Des projets imbriqués ont représenté les 22 plugins."
+        },
+        "M6g": {
+          "level": "configuration",
+          "comment": "L’extension Go 1.5.3 activée avec go: {} a retrouvé les quatre liens sans saisie manuelle."
+        },
+        "M6t": {
+          "level": "customization",
+          "comment": "Avec 22 projets et les extensions JavaScript et TypeScript, le lien était absent. Ajouter un contrôle de sources tel que dependency-cruiser et le relier au modèle."
+        },
+        "M7": {
+          "level": "configuration",
+          "comment": "Une contrainte tagRelationships a fait échouer le calcul du graphe. Seules les relations visibles sont vérifiées."
+        },
+        "M8": {
+          "level": "customization",
+          "comment": "Relier contrats, routes et tests ciblés aux identifiants. Un appel du worker au store ne crée aucune obligation de compiler le store avant le worker."
+        },
+        "M9": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les imports directs, dédupliqués et ramenés à des couples non orientés. Le graphe des tâches perd cette information."
+        },
+        "M10": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les arcs orientés de production, avec le périmètre et les dénominateurs. Isoler les appels réseau."
+        },
+        "M11": {
+          "level": "customization",
+          "comment": "Comparer les fichiers attendus, les unités du catalogue et le relevé des extracteurs. Une absence de lien peut provenir d’une donnée manquante."
+        },
+        "M12": {
+          "level": "configuration",
+          "comment": "Huit tâches avec commandes système et dépendances explicites. Aucun espace npm unique nécessaire."
+        },
+        "M13": {
+          "level": "configuration",
+          "comment": "Configurer la sélection de projets dans chaque contexte. Vérifier l’agrégation depuis la racine supérieure."
+        },
+        "M14": {
+          "level": "configuration",
+          "comment": "Entrées Vite déclarées. Deux retours sur A corrects avec 415 fichiers et l’empreinte initiale."
+        },
+        "M15": {
+          "level": "configuration",
+          "comment": "Appeler le contrôle existant hors cache et ne jamais restaurer le marqueur de révision. Le contrôle a été testé sur le parcours de référence, pas dans cet orchestrateur."
+        },
+        "S1": {
+          "level": "configuration",
+          "comment": "YAML local, descriptions et commandes système. Expliquer la différence entre dépendance de projet et dépendance de tâche."
+        },
+        "S2": {
+          "level": "customization",
+          "comment": "Un générateur doit joindre descriptions, observations, attentes et révision. Le plan ArchDia de la première étude montre le rendu envisageable."
+        },
+        "S3": {
+          "level": "ootb",
+          "comment": "moon project-graph et filtre des dépendants."
+        },
+        "S4": {
+          "level": "customization",
+          "comment": "Des lecteurs spécifiques restent à qualifier pour les trois écosystèmes. La réussite du réacteur Maven ne prouve aucune analyse des imports JVM ou Dart."
+        },
+        "S5": {
+          "level": "customization",
+          "comment": "Raccorder les inventaires existants et contrôler les correspondances. Le catalogue des plugins doit aussi fournir les liens d’assemblage."
+        },
+        "S6": {
+          "level": "configuration",
+          "comment": "Deux cas réussis avec les références project:// et les entrées de fichier."
+        },
+        "C1": {
+          "level": "ootb",
+          "comment": "project.description et métadonnées dans la réponse de moon query projects."
+        },
+        "C2": {
+          "level": "ootb",
+          "comment": "0,725 s observée sur un passage. Empreintes conformes."
+        }
+      }
+    },
+    {
+      "id": "U",
+      "label": "U · Turborepo",
+      "assessments": {
+        "M1": {
+          "level": "ootb",
+          "comment": "CLI MIT. Cache local utilisé, aucun cache distant requis."
+        },
+        "M2": {
+          "level": "ootb",
+          "comment": "Turborepo 2.11.17 du 17 décembre 2026."
+        },
+        "M3": {
+          "level": "ootb",
+          "comment": "Moteur de tâches stable. Le contrôle expérimental turbo boundaries est exclu de la solution, ce qui impose un autre contrôle."
+        },
+        "M4": {
+          "level": "configuration",
+          "comment": "package.json et turbo.json, préparation des workspaces et export des tâches ou requêtes sur les paquets."
+        },
+        "M5": {
+          "level": "customization",
+          "comment": "Le paquet sert de frontière. Il faut représenter en plus les composants internes dépourvus de package.json."
+        },
+        "M6g": {
+          "level": "customization",
+          "comment": "Les wrappers npm ne lisent pas les imports Go. Ajouter un extracteur et rapprocher les identifiants."
+        },
+        "M6t": {
+          "level": "customization",
+          "comment": "Prévoir un contrôle des sources pour les plugins internes à un paquet. Le contrôle expérimental est exclu."
+        },
+        "M7": {
+          "level": "customization",
+          "comment": "Le moteur de frontières est expérimental. Avec l’exigence de stabilité, prévoir une vérification externe."
+        },
+        "M8": {
+          "level": "customization",
+          "comment": "Relier contrats, routes et tests ciblés aux identifiants. Un appel du worker au store ne crée aucune obligation de compiler le store avant le worker."
+        },
+        "M9": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les imports directs, dédupliqués et ramenés à des couples non orientés. Le graphe des tâches perd cette information."
+        },
+        "M10": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les arcs orientés de production, avec le périmètre et les dénominateurs. Isoler les appels réseau."
+        },
+        "M11": {
+          "level": "customization",
+          "comment": "Comparer les fichiers attendus, les unités du catalogue et le relevé des extracteurs. Une absence de lien peut provenir d’une donnée manquante."
+        },
+        "M12": {
+          "level": "configuration",
+          "comment": "Huit tâches réussies après création de six manifestes npm pour les cinq modules Go et le réacteur Java."
+        },
+        "M13": {
+          "level": "configuration",
+          "comment": "Deux ensembles de workspaces à coordonner. Le montage unique de l’essai ne valide pas encore cette séparation."
+        },
+        "M14": {
+          "level": "customization",
+          "comment": "421 fichiers au lieu de 415, deux fois. Isoler les sorties ou vider le dossier avant restitution. Le cas nettoyé est correct."
+        },
+        "M15": {
+          "level": "configuration",
+          "comment": "Appeler le contrôle existant hors cache et ne jamais restaurer le marqueur de révision. Le contrôle a été testé sur le parcours de référence, pas dans cet orchestrateur."
+        },
+        "S1": {
+          "level": "configuration",
+          "comment": "Simple côté npm. Un projet Go ou Java réclame aussi un manifeste et son enregistrement dans le workspace."
+        },
+        "S2": {
+          "level": "customization",
+          "comment": "Un générateur doit joindre descriptions, observations, attentes et révision. Le plan ArchDia de la première étude montre le rendu envisageable."
+        },
+        "S3": {
+          "level": "ootb",
+          "comment": "Requêtes sur les paquets et graphe de tâches."
+        },
+        "S4": {
+          "level": "customization",
+          "comment": "Des lecteurs spécifiques restent à qualifier pour les trois écosystèmes. La réussite du réacteur Maven ne prouve aucune analyse des imports JVM ou Dart."
+        },
+        "S5": {
+          "level": "customization",
+          "comment": "Raccorder les inventaires existants et contrôler les correspondances. Le catalogue des plugins doit aussi fournir les liens d’assemblage."
+        },
+        "S6": {
+          "level": "configuration",
+          "comment": "Deux cas réussis avec les entrées de racine et les dépendances de tâches."
+        },
+        "C1": {
+          "level": "ootb",
+          "comment": "Le champ description est standard dans package.json. Le lire à côté du graphe des tâches."
+        },
+        "C2": {
+          "level": "ootb",
+          "comment": "0,178 s observée sur un passage. Empreintes conformes depuis des sorties vides."
+        }
+      }
+    },
+    {
+      "id": "B",
+      "label": "B · Bazel",
+      "assessments": {
+        "M1": {
+          "level": "ootb",
+          "comment": "Bazel sous Apache-2.0. Utilisation locale possible. Vérifier les licences des règles tierces retenues."
+        },
+        "M2": {
+          "level": "ootb",
+          "comment": "Bazel 9.4.0 du 18 décembre 2026, branche LTS."
+        },
+        "M3": {
+          "level": "ootb",
+          "comment": "Version stable LTS. La stabilité des règles Go et TypeScript doit être qualifiée avec cette version."
+        },
+        "M4": {
+          "level": "configuration",
+          "comment": "Les fichiers BUILD emploient Starlark. Utiliser query pour consommer le graphe résolu."
+        },
+        "M5": {
+          "level": "customization",
+          "comment": "Les labels des cibles suivent les chemins. Construire la correspondance entre cibles et identifiants métier durables."
+        },
+        "M6g": {
+          "level": "customization",
+          "comment": "Les règles Go savent compiler et vérifier les dépendances. L’extraction à partir des modules actuels suppose de générer ou de rapprocher les cibles."
+        },
+        "M6t": {
+          "level": "customization",
+          "comment": "La visibilité porte sur des cibles. Construire la correspondance avec les imports et les sélections Vite."
+        },
+        "M7": {
+          "level": "configuration",
+          "comment": "Configurer la visibilité entre cibles et packages. L’efficacité dépend de la finesse du découpage."
+        },
+        "M8": {
+          "level": "customization",
+          "comment": "Relier contrats, routes et tests ciblés aux identifiants. Un appel du worker au store ne crée aucune obligation de compiler le store avant le worker."
+        },
+        "M9": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les imports directs, dédupliqués et ramenés à des couples non orientés. Le graphe des tâches perd cette information."
+        },
+        "M10": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les arcs orientés de production, avec le périmètre et les dénominateurs. Isoler les appels réseau."
+        },
+        "M11": {
+          "level": "customization",
+          "comment": "Comparer les fichiers attendus, les unités du catalogue et le relevé des extracteurs. Une absence de lien peut provenir d’une donnée manquante."
+        },
+        "M12": {
+          "level": "customization",
+          "comment": "Possibilité de lancer les outils ou de recourir aux règles natives. Adapter les scripts à leurs entrées et sorties déclarées demande du travail."
+        },
+        "M13": {
+          "level": "configuration",
+          "comment": "Modules et dépôts externes permettent d’exprimer la séparation. Qualification locale requise."
+        },
+        "M14": {
+          "level": "configuration",
+          "comment": "Prévoir des cibles et sorties distinctes par variante. Possibilité documentée, sans exécution locale ici."
+        },
+        "M15": {
+          "level": "configuration",
+          "comment": "Appeler le contrôle existant hors cache et ne jamais restaurer le marqueur de révision. Le contrôle a été testé sur le parcours de référence, pas dans cet orchestrateur."
+        },
+        "S1": {
+          "level": "customization",
+          "comment": "Starlark, labels, règles et chaînes d’outils à apprendre. Migration plus lourde ici."
+        },
+        "S2": {
+          "level": "customization",
+          "comment": "Un générateur doit joindre descriptions, observations, attentes et révision. Le plan ArchDia de la première étude montre le rendu envisageable."
+        },
+        "S3": {
+          "level": "ootb",
+          "comment": "Requêtes deps et rdeps sur les cibles."
+        },
+        "S4": {
+          "level": "customization",
+          "comment": "Des lecteurs spécifiques restent à qualifier pour les trois écosystèmes. La réussite du réacteur Maven ne prouve aucune analyse des imports JVM ou Dart."
+        },
+        "S5": {
+          "level": "customization",
+          "comment": "Raccorder les inventaires existants et contrôler les correspondances. Le catalogue des plugins doit aussi fournir les liens d’assemblage."
+        },
+        "S6": {
+          "level": "configuration",
+          "comment": "Le découpage en actions et les entrées déclarées permettent ce ciblage. À valider ici."
+        },
+        "C1": {
+          "level": "configuration",
+          "comment": "Utiliser les métadonnées des cibles avec une convention pour les descriptions."
+        }
+      }
+    },
+    {
+      "id": "H",
+      "label": "H · Scripts + catalogue",
+      "assessments": {
+        "M1": {
+          "level": "ootb",
+          "comment": "Scripts du dépôt, Go et dependency-cruiser peuvent fonctionner localement."
+        },
+        "M2": {
+          "level": "customization",
+          "comment": "Les scripts et analyseurs existent. Il faudrait prendre en charge leur intégration en tant que produit interne."
+        },
+        "M3": {
+          "level": "customization",
+          "comment": "Les scripts servent déjà aux livraisons. Le contrat commun de contrôle et de construction reste à stabiliser."
+        },
+        "M4": {
+          "level": "configuration",
+          "comment": "Définir un catalogue JSON validé par un schéma lisible par les autres outils."
+        },
+        "M5": {
+          "level": "configuration",
+          "comment": "Le catalogue peut décrire le parent, la nature et les chemins comme dans le relevé initial."
+        },
+        "M6g": {
+          "level": "customization",
+          "comment": "go list livre le détail. Un adaptateur doit le rapprocher du catalogue et des contrôles."
+        },
+        "M6t": {
+          "level": "customization",
+          "comment": "dependency-cruiser détecte le cas. Rapprocher les fichiers et les identifiants du catalogue."
+        },
+        "M7": {
+          "level": "customization",
+          "comment": "Rassembler les contrôles locaux et leurs diagnostics sous les mêmes identifiants."
+        },
+        "M8": {
+          "level": "customization",
+          "comment": "Relier contrats, routes et tests ciblés aux identifiants. Un appel du worker au store ne crée aucune obligation de compiler le store avant le worker."
+        },
+        "M9": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les imports directs, dédupliqués et ramenés à des couples non orientés. Le graphe des tâches perd cette information."
+        },
+        "M10": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les arcs orientés de production, avec le périmètre et les dénominateurs. Isoler les appels réseau."
+        },
+        "M11": {
+          "level": "customization",
+          "comment": "Comparer les fichiers attendus, les unités du catalogue et le relevé des extracteurs. Une absence de lien peut provenir d’une donnée manquante."
+        },
+        "M12": {
+          "level": "ootb",
+          "comment": "Les scripts actuels pilotent déjà les outils natifs et leur ordre de construction."
+        },
+        "M13": {
+          "level": "ootb",
+          "comment": "L’assemblage complémentaire appelle déjà les scripts du socle dans ce sens."
+        },
+        "M14": {
+          "level": "ootb",
+          "comment": "Les scripts relancent la construction du bundle pour chaque destination. Garder un seul écrivain par dossier."
+        },
+        "M15": {
+          "level": "ootb",
+          "comment": "Le script existant accepte les six artefacts puis refuse le catalogue modifié sur la copie testée."
+        },
+        "S1": {
+          "level": "configuration",
+          "comment": "Conserver les scripts familiers et décrire chaque nouvel élément dans le catalogue."
+        },
+        "S2": {
+          "level": "customization",
+          "comment": "Un générateur doit joindre descriptions, observations, attentes et révision. Le plan ArchDia de la première étude montre le rendu envisageable."
+        },
+        "S3": {
+          "level": "customization",
+          "comment": "Construire les vues navigables à partir des identifiants."
+        },
+        "S4": {
+          "level": "customization",
+          "comment": "Des lecteurs spécifiques restent à qualifier pour les trois écosystèmes. La réussite du réacteur Maven ne prouve aucune analyse des imports JVM ou Dart."
+        },
+        "S5": {
+          "level": "customization",
+          "comment": "Raccorder les inventaires existants et contrôler les correspondances. Le catalogue des plugins doit aussi fournir les liens d’assemblage."
+        },
+        "S6": {
+          "level": "customization",
+          "comment": "Les compilateurs réutilisent déjà du travail. Ajouter la sélection interprojet au niveau des scripts."
+        },
+        "C1": {
+          "level": "configuration",
+          "comment": "Prévoir une propriété description dans le schéma. Exemple dans le relevé initial."
+        }
+      }
+    },
+    {
+      "id": "D",
+      "label": "D · Développement intégral",
+      "assessments": {
+        "M1": {
+          "level": "ootb",
+          "comment": "Pas de redevance imposée par le choix de développer le moteur. Le coût humain est le plus élevé."
+        },
+        "M2": {
+          "level": "not-supported",
+          "comment": "Aucun moteur ni historique de maintenance à ce jour."
+        },
+        "M3": {
+          "level": "not-supported",
+          "comment": "Aucune version stable disponible."
+        },
+        "M4": {
+          "level": "customization",
+          "comment": "Concevoir, documenter et versionner le format et son export."
+        },
+        "M5": {
+          "level": "customization",
+          "comment": "Programmer la résolution des chemins, inclusions et exceptions."
+        },
+        "M6g": {
+          "level": "customization",
+          "comment": "Créer l’extraction et la résolution par cible de compilation."
+        },
+        "M6t": {
+          "level": "customization",
+          "comment": "Prévoir le parseur, les alias, les imports dynamiques et les modules virtuels."
+        },
+        "M7": {
+          "level": "customization",
+          "comment": "Créer moteur, exceptions, code de sortie et diagnostics."
+        },
+        "M8": {
+          "level": "customization",
+          "comment": "Relier contrats, routes et tests ciblés aux identifiants. Un appel du worker au store ne crée aucune obligation de compiler le store avant le worker."
+        },
+        "M9": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les imports directs, dédupliqués et ramenés à des couples non orientés. Le graphe des tâches perd cette information."
+        },
+        "M10": {
+          "level": "customization",
+          "comment": "Calcul commun à écrire sur les arcs orientés de production, avec le périmètre et les dénominateurs. Isoler les appels réseau."
+        },
+        "M11": {
+          "level": "customization",
+          "comment": "Comparer les fichiers attendus, les unités du catalogue et le relevé des extracteurs. Une absence de lien peut provenir d’une donnée manquante."
+        },
+        "M12": {
+          "level": "customization",
+          "comment": "Créer le planificateur, l’ordonnancement et l’arrêt sur erreur."
+        },
+        "M13": {
+          "level": "customization",
+          "comment": "Prévoir composition, isolation des chemins et contrôle sur extraction indépendante."
+        },
+        "M14": {
+          "level": "customization",
+          "comment": "Créer le calcul des entrées, les règles de nettoyage et les tests de restitution."
+        },
+        "M15": {
+          "level": "customization",
+          "comment": "Reprendre la vérification et prouver qu’un état périmé échoue."
+        },
+        "S1": {
+          "level": "customization",
+          "comment": "Concevoir les commandes, l’aide et les explications d’erreur."
+        },
+        "S2": {
+          "level": "customization",
+          "comment": "Un générateur doit joindre descriptions, observations, attentes et révision. Le plan ArchDia de la première étude montre le rendu envisageable."
+        },
+        "S3": {
+          "level": "customization",
+          "comment": "Développer requêtes et navigation."
+        },
+        "S4": {
+          "level": "customization",
+          "comment": "Des lecteurs spécifiques restent à qualifier pour les trois écosystèmes. La réussite du réacteur Maven ne prouve aucune analyse des imports JVM ou Dart."
+        },
+        "S5": {
+          "level": "customization",
+          "comment": "Raccorder les inventaires existants et contrôler les correspondances. Le catalogue des plugins doit aussi fournir les liens d’assemblage."
+        },
+        "S6": {
+          "level": "customization",
+          "comment": "Programmer le parcours inverse et la sélection des tâches."
+        },
+        "C1": {
+          "level": "customization",
+          "comment": "Implémenter la convention de métadonnées et sa restitution."
+        }
+      }
+    }
+  ],
+  "requirements": {
+    "label": "KIAO · besoin intégré",
+    "description": "Priorités du besoin étendu. Un score élevé ne dispense d’aucun indispensable.",
+    "levels": {
+      "M1": "must",
+      "M2": "must",
+      "M3": "must",
+      "M4": "must",
+      "M5": "must",
+      "M6g": "must",
+      "M6t": "must",
+      "M7": "must",
+      "M8": "must",
+      "M9": "must",
+      "M10": "must",
+      "M11": "must",
+      "M12": "must",
+      "M13": "must",
+      "M14": "must",
+      "M15": "must",
+      "S1": "should",
+      "S2": "should",
+      "S3": "should",
+      "S4": "should",
+      "S5": "should",
+      "S6": "should",
+      "C1": "could",
+      "C2": "could"
+    }
+  }
+}

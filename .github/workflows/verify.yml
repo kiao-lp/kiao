@@ -1,0 +1,81 @@
+name: Verify published KIAO
+on:
+  workflow_dispatch:
+    inputs:
+      public_sha:
+        description: Full commit ID on main
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.sha == inputs.public_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.group == 'metrics' && 225 || 150 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [metrics, build, security]
+    env:
+      NX_DAEMON: 'false'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: operation/worker/go.mod
+          cache: false
+      - name: Ensure PlantUML can render Graphviz diagrams
+        if: matrix.group == 'build'
+        run: |
+          if ! command -v dot >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends graphviz
+          fi
+      - name: Run checks and record individual outcomes
+        run: python3 -B bin/ci/verify.py "$GROUP"
+        env:
+          GROUP: ${{ matrix.group }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: kiao-${{ matrix.group }}
+          path: |
+            dist/nightly/checks.json
+            dist/nightly/report.json
+            dist/nightly/plan.md
+            dist/nightly/security.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload Playwright failures and retry traces
+        if: always() && matrix.group == 'metrics'
+        id: playwright
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kiao-playwright
+          path: e2e/playwright-report/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Show first Playwright failures
+        if: always() && matrix.group == 'metrics' && hashFiles('log/e2e-results.json') != ''
+        env:
+          REPORT_URL: ${{ steps.playwright.outputs.artifact-url }}
+        run: |
+          {
+            echo '### Playwright · first failures'
+            if [ -n "$REPORT_URL" ]; then
+              printf '[Download the HTML report and retry traces](%s)\n' "$REPORT_URL"
+            fi
+            echo
+            node e2e/bin/summarise-run.mjs log/e2e-results.json | sed 's/^/    /'
+          } >> "$GITHUB_STEP_SUMMARY"

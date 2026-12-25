@@ -1,0 +1,18 @@
+{
+  "id": "da10e3cb-5e40-45d2-8dcd-828615e5ebe4",
+  "name": "Developer",
+  "harnesses": [
+    "claude",
+    "codex",
+    "muse",
+    "pi",
+    "vibe"
+  ],
+  "supersedes": [
+    "34f20372-59c0-475c-858f-3f4208c61f7d",
+    "51dbead8-068b-4f16-b3b7-38dfa0966ad5"
+  ],
+  "createdAt": "2026-12-11T18:01:43.59787Z",
+  "updatedAt": "2026-12-25T11:05:53.968170408Z",
+  "revision": 18
+}

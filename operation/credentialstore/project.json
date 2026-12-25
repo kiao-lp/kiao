@@ -1,0 +1,10 @@
+{
+  "name": "credentialstore",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "command": "./bin/build-native.sh credentialstore",
+      "cache": false
+    }
+  }
+}

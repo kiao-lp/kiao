@@ -1,0 +1,27 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "azure-key-vault",
+      "operation": "azure_key_vault.release.prepare",
+      "resource": {
+        "type": "preparation",
+        "id": "release"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "azure-key-vault",
+      "operation": "azure_key_vault.services.prepare",
+      "resource": {
+        "type": "preparation",
+        "id": "services"
+      },
+      "parameters": {}
+    }
+  ]
+}

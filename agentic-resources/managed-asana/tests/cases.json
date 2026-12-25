@@ -1,0 +1,57 @@
+[
+  {
+    "integration": "asana",
+    "operation": "asana.task.get",
+    "resource": {
+      "type": "task",
+      "gid": "12001"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "task",
+      "gid": "12002"
+    },
+    "method": "GET",
+    "path": "/api/1.0/tasks/12001",
+    "query": {
+      "opt_fields": "gid,name,completed"
+    },
+    "requestBody": null,
+    "connection": "recette-asana",
+    "token": true,
+    "gateway": false,
+    "description": "Lire une tâche Asana par GID exactement accordé.",
+    "expected": {
+      "gid": "12001",
+      "name": "Export",
+      "completed": false
+    },
+    "provider": {
+      "data": {
+        "gid": "12001",
+        "name": "Export",
+        "completed": false,
+        "memberships": [
+          {
+            "project": {
+              "gid": "900"
+            }
+          },
+          {
+            "project": {
+              "gid": "901"
+            }
+          }
+        ],
+        "notes": "diagnostic-prive-de-recette"
+      }
+    },
+    "wrongProvider": {
+      "data": {
+        "gid": "12002",
+        "name": "Export",
+        "completed": false
+      }
+    }
+  }
+]

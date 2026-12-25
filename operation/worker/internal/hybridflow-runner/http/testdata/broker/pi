@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+if [ "$1" != --version ]; then /bin/sh /workspace/out/probe pi >/dev/null; fi
+exec node /opt/test/fake-pi.mjs "$@"

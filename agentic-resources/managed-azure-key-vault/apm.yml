@@ -1,0 +1,9 @@
+{
+  "name": "managed-azure-key-vault",
+  "version": "1.0.0",
+  "description": "Azure Key Vault · accès contrôlé. Client du courtier HTTP pour azure_key_vault.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

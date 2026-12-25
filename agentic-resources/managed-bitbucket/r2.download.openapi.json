@@ -1,0 +1,187 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier bitbucket",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "bitbucketBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bitbucketBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/diff": {
+      "get": {
+        "operationId": "bitbucket.pr.diff_download",
+        "responses": {
+          "302": {
+            "description": "Redirection privée",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Flux complet borné",
+            "content": {
+              "text/x-diff": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "binary",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "false"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_. /-]{0,119}$"
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pipelines/{run}/steps/{step}/log": {
+      "get": {
+        "operationId": "bitbucket.pipeline.log_download",
+        "responses": {
+          "307": {
+            "description": "Redirection privée",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Flux complet borné",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          },
+          {
+            "name": "step",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

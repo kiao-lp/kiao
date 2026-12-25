@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "integration": "playwright",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "playwright.page.render": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/page_renderResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "playwright",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "title": "/title",
+            "text": "/text"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/page_renderPublic"
+        }
+      }
+    }
+  }
+}

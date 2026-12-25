@@ -1,0 +1,29 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "google-downloads",
+      "operation": "google_downloads.go_archive.read",
+      "resource": {
+        "type": "distribution",
+        "id": "go1.27.4.linux-amd64.tar.gz",
+        "sha256": "972514b1d1f17c95bf421a8dd7cec16cf8411a083caae9b7c795a51c8c43d5ce"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "google-downloads",
+      "operation": "google_downloads.android_archive.read",
+      "resource": {
+        "type": "distribution",
+        "id": "commandlinetools-linux-11076708_latest.zip",
+        "sha256": "3f7374247120f2cd6f13b8a4069bfeedf36304c28a9610eb0dbb8fcb97a5e9b9"
+      },
+      "parameters": {}
+    }
+  ]
+}

@@ -1,0 +1,1751 @@
+{
+  "authentication": {
+    "scheme": "bitbucketBearer",
+    "mode": "bearer",
+    "connectionType": "bitbucket-cloud"
+  },
+  "cases": {
+    "bitbucket.workspace.get": {
+      "legacy": "workspace get",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.workspace.get",
+        "resource": {
+          "type": "workspace",
+          "workspace": "team"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/workspaces/team",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/workspaces/team",
+        "query": {
+          "fields": "slug,name,uuid,links.html.href"
+        }
+      },
+      "provider": {
+        "slug": "team",
+        "name": "Team",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "slug": "team",
+        "name": "Team"
+      },
+      "legacyProjection": {
+        "slug": "/slug",
+        "name": "/name"
+      }
+    },
+    "bitbucket.workspace.members": {
+      "legacy": "workspace members",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.workspace.members",
+        "resource": {
+          "type": "workspace",
+          "workspace": "team"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/workspaces/team/members",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/workspaces/team/members",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.user.display_name,values.user.uuid,values.user.account_id"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "user": {
+              "display_name": "Camille",
+              "uuid": "{22222222-2222-2222-2222-222222222222}",
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "user": {
+              "display_name": "Camille",
+              "uuid": "{22222222-2222-2222-2222-222222222222}"
+            }
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.workspace.projects": {
+      "legacy": "workspace projects",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.workspace.projects",
+        "resource": {
+          "type": "workspace",
+          "workspace": "team"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/workspaces/team/projects",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/workspaces/team/projects",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.key,values.name,values.uuid,values.links.html.href"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "key": "APP",
+            "name": "Application",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "APP",
+            "name": "Application"
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.repo.get": {
+      "legacy": "repo get",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.repo.get",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app",
+        "query": {
+          "fields": "full_name,mainbranch.name,project.key,is_private,links.html.href"
+        }
+      },
+      "provider": {
+        "full_name": "team/app",
+        "mainbranch": {
+          "name": "main",
+          "providerPrivate": "private-field-witness"
+        },
+        "project": {
+          "key": "APP",
+          "providerPrivate": "private-field-witness"
+        },
+        "is_private": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "full_name": "team/app",
+        "mainbranch": {
+          "name": "main"
+        },
+        "project": {
+          "key": "APP"
+        },
+        "is_private": true
+      },
+      "legacyProjection": {
+        "full_name": "/full_name",
+        "mainbranch": "/mainbranch",
+        "project": "/project",
+        "is_private": "/is_private"
+      }
+    },
+    "bitbucket.repo.list": {
+      "legacy": "repo list",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.repo.list",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {
+          "q": "slug = \"app\""
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team",
+        "query": {
+          "pagelen": 10,
+          "q": "slug = \"app\""
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team",
+        "query": {
+          "pagelen": 10,
+          "q": "slug = \"app\"",
+          "fields": "next,values.full_name,values.mainbranch.name,values.project.key,values.is_private,values.links.html.href"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "full_name": "team/app",
+            "mainbranch": {
+              "name": "main",
+              "providerPrivate": "private-field-witness"
+            },
+            "project": {
+              "key": "APP",
+              "providerPrivate": "private-field-witness"
+            },
+            "is_private": true,
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "full_name": "team/app",
+            "mainbranch": {
+              "name": "main"
+            },
+            "project": {
+              "key": "APP"
+            },
+            "is_private": true
+          }
+        ]
+      },
+      "pagination": "page",
+      "badParameters": {
+        "q": "slug = \"other\""
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.branch.get": {
+      "legacy": "branch get",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.branch.get",
+        "resource": {
+          "type": "branch",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "ref": "main"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/branches/main",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/branches/main",
+        "query": {
+          "fields": "name,target.hash,target.date"
+        }
+      },
+      "provider": {
+        "name": "main",
+        "target": {
+          "hash": "1111111111111111111111111111111111111111",
+          "date": "2026-12-08T07:00:00Z",
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "name": "main",
+        "target": {
+          "hash": "1111111111111111111111111111111111111111",
+          "date": "2026-12-08T07:00:00Z"
+        }
+      },
+      "legacyProjection": {
+        "name": "/name",
+        "target": "/target"
+      }
+    },
+    "bitbucket.branch.list": {
+      "legacy": "branch list",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.branch.list",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/branches",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/branches",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.name,values.target.hash,values.target.date"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "name": "main",
+            "target": {
+              "hash": "1111111111111111111111111111111111111111",
+              "date": "2026-12-08T07:00:00Z",
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "name": "main",
+            "target": {
+              "hash": "1111111111111111111111111111111111111111",
+              "date": "2026-12-08T07:00:00Z"
+            }
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.tag.get": {
+      "legacy": "tag get",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.tag.get",
+        "resource": {
+          "type": "tag",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "ref": "v1.0"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/tags/v1.0",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/tags/v1.0",
+        "query": {
+          "fields": "name,target.hash,target.date"
+        }
+      },
+      "provider": {
+        "name": "v1.0",
+        "target": {
+          "hash": "1111111111111111111111111111111111111111",
+          "date": "2026-12-08T07:00:00Z",
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "name": "v1.0",
+        "target": {
+          "hash": "1111111111111111111111111111111111111111",
+          "date": "2026-12-08T07:00:00Z"
+        }
+      },
+      "legacyProjection": {
+        "name": "/name",
+        "target": "/target"
+      }
+    },
+    "bitbucket.tag.list": {
+      "legacy": "tag list",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.tag.list",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/tags",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/refs/tags",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.name,values.target.hash,values.target.date"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "name": "v1.0",
+            "target": {
+              "hash": "1111111111111111111111111111111111111111",
+              "date": "2026-12-08T07:00:00Z",
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "name": "v1.0",
+            "target": {
+              "hash": "1111111111111111111111111111111111111111",
+              "date": "2026-12-08T07:00:00Z"
+            }
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.commit.list": {
+      "legacy": "commit list",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.commit.list",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/commits",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/commits",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.hash,values.summary.raw,values.date,values.author.user.display_name,values.links.html.href"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "hash": "1111111111111111111111111111111111111111",
+            "summary": {
+              "raw": "Fix export",
+              "providerPrivate": "private-field-witness"
+            },
+            "date": "2026-12-08T07:00:00Z",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "hash": "1111111111111111111111111111111111111111",
+            "summary": {
+              "raw": "Fix export"
+            },
+            "date": "2026-12-08T07:00:00Z"
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.commit.get": {
+      "legacy": "commit get",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.commit.get",
+        "resource": {
+          "type": "commit",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "commit": "1111111111111111111111111111111111111111"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/commit/1111111111111111111111111111111111111111",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/commit/1111111111111111111111111111111111111111",
+        "query": {
+          "fields": "hash,summary.raw,date,author.user.display_name,links.html.href,message"
+        }
+      },
+      "provider": {
+        "hash": "1111111111111111111111111111111111111111",
+        "summary": {
+          "raw": "Fix export",
+          "providerPrivate": "private-field-witness"
+        },
+        "date": "2026-12-08T07:00:00Z",
+        "message": "Fix export",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "hash": "1111111111111111111111111111111111111111",
+        "summary": {
+          "raw": "Fix export"
+        },
+        "date": "2026-12-08T07:00:00Z",
+        "message": "Fix export"
+      },
+      "legacyProjection": {
+        "hash": "/hash",
+        "summary": "/summary",
+        "date": "/date",
+        "message": "/message"
+      }
+    },
+    "bitbucket.commit.statuses": {
+      "legacy": "commit statuses",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.commit.statuses",
+        "resource": {
+          "type": "commit",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "commit": "1111111111111111111111111111111111111111"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/commit/1111111111111111111111111111111111111111/statuses",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/commit/1111111111111111111111111111111111111111/statuses",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.key,values.name,values.state,values.url,values.updated_on"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "key": "ci",
+            "name": "Build",
+            "state": "SUCCESSFUL",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "ci",
+            "name": "Build",
+            "state": "SUCCESSFUL"
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.pr.list": {
+      "legacy": "pr list",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.list",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests",
+        "query": {
+          "pagelen": 10,
+          "sort": "-updated_on",
+          "state": "OPEN"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests",
+        "query": {
+          "pagelen": 10,
+          "sort": "-updated_on",
+          "state": "OPEN",
+          "fields": "next,values.id,values.title,values.state,values.draft,values.source.branch.name,values.destination.branch.name,values.author.display_name,values.links.html.href,values.updated_on"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": 21,
+            "title": "Export CSV",
+            "state": "OPEN",
+            "draft": false,
+            "source": {
+              "branch": {
+                "name": "feature/export",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "destination": {
+              "branch": {
+                "name": "main",
+                "providerPrivate": "private-field-witness"
+              },
+              "repository": {
+                "full_name": "team/app",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": 21,
+            "title": "Export CSV",
+            "state": "OPEN",
+            "draft": false,
+            "source": {
+              "branch": {
+                "name": "feature/export"
+              }
+            },
+            "destination": {
+              "branch": {
+                "name": "main"
+              }
+            }
+          }
+        ]
+      },
+      "pagination": "page",
+      "foreign": {
+        "values": [
+          {
+            "id": 21,
+            "title": "Export CSV",
+            "state": "OPEN",
+            "draft": false,
+            "source": {
+              "branch": {
+                "name": "feature/export",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "destination": {
+              "branch": {
+                "name": "main",
+                "providerPrivate": "private-field-witness"
+              },
+              "repository": {
+                "full_name": "team/other",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.pr.get": {
+      "legacy": "pr get",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.get",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21",
+        "query": {
+          "fields": "id,title,state,draft,source.branch.name,destination.branch.name,author.display_name,links.html.href,updated_on"
+        }
+      },
+      "provider": {
+        "id": 21,
+        "title": "Export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "destination": {
+          "branch": {
+            "name": "main",
+            "providerPrivate": "private-field-witness"
+          },
+          "repository": {
+            "full_name": "team/app",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": 21,
+        "title": "Export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export"
+          }
+        },
+        "destination": {
+          "branch": {
+            "name": "main"
+          }
+        }
+      },
+      "foreign": {
+        "id": 66,
+        "title": "Export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "destination": {
+          "branch": {
+            "name": "main",
+            "providerPrivate": "private-field-witness"
+          },
+          "repository": {
+            "full_name": "team/app",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "title": "/title",
+        "state": "/state",
+        "draft": "/draft",
+        "source": "/source",
+        "destination": "/destination"
+      }
+    },
+    "bitbucket.pr.state": {
+      "legacy": "carte Bitbucket PR Status / bitbucket-status GET pullrequests/{id}",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.state",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21",
+        "query": {}
+      },
+      "provider": {
+        "id": 21,
+        "title": "Export CSV",
+        "state": "MERGED",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "destination": {
+          "branch": {
+            "name": "main",
+            "providerPrivate": "private-field-witness"
+          },
+          "repository": {
+            "full_name": "team/app",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "state": "MERGED"
+      },
+      "legacyProjection": {
+        "state": "/state"
+      }
+    },
+    "bitbucket.pr.create": {
+      "legacy": "pr create",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.create",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {
+          "title": "Corriger export CSV",
+          "source": "feature/export",
+          "destination": "main"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests",
+        "query": {},
+        "body": {
+          "title": "Corriger export CSV",
+          "source": {
+            "branch": {
+              "name": "feature/export"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests",
+        "query": {
+          "fields": "id,title,state,draft,source.branch.name,destination.branch.name,author.display_name,links.html.href,updated_on"
+        },
+        "body": {
+          "title": "Corriger export CSV",
+          "source": {
+            "branch": {
+              "name": "feature/export"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          }
+        }
+      },
+      "provider": {
+        "id": 21,
+        "title": "Corriger export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "destination": {
+          "branch": {
+            "name": "main",
+            "providerPrivate": "private-field-witness"
+          },
+          "repository": {
+            "full_name": "team/app",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "id": 21,
+        "title": "Corriger export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export"
+          }
+        },
+        "destination": {
+          "branch": {
+            "name": "main"
+          }
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "title": "Corriger export CSV",
+        "source": "feature/other",
+        "destination": "main"
+      },
+      "verifyState": {
+        "/source/branch/name": "feature/export",
+        "/destination/branch/name": "main"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "title": "/title",
+        "state": "/state",
+        "draft": "/draft",
+        "source": "/source",
+        "destination": "/destination"
+      }
+    },
+    "bitbucket.pr.update": {
+      "legacy": "pr update",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.update",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {
+          "title": "Corriger export CSV"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/2.0/repositories/team/app/pullrequests/21",
+        "query": {},
+        "body": {
+          "title": "Corriger export CSV"
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/2.0/repositories/team/app/pullrequests/21",
+        "query": {
+          "fields": "id,title,state,draft,source.branch.name,destination.branch.name,author.display_name,links.html.href,updated_on"
+        },
+        "body": {
+          "title": "Corriger export CSV"
+        }
+      },
+      "provider": {
+        "id": 21,
+        "title": "Corriger export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "destination": {
+          "branch": {
+            "name": "main",
+            "providerPrivate": "private-field-witness"
+          },
+          "repository": {
+            "full_name": "team/app",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": 21,
+        "title": "Corriger export CSV",
+        "state": "OPEN",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export"
+          }
+        },
+        "destination": {
+          "branch": {
+            "name": "main"
+          }
+        }
+      },
+      "mutation": true,
+      "verifyState": {
+        "/title": "Corriger export CSV"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "title": "/title",
+        "state": "/state",
+        "draft": "/draft",
+        "source": "/source",
+        "destination": "/destination"
+      }
+    },
+    "bitbucket.pr.statuses": {
+      "legacy": "pr statuses",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.statuses",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21/statuses",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21/statuses",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.key,values.name,values.state,values.url,values.updated_on"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "key": "ci",
+            "name": "Build",
+            "state": "SUCCESSFUL",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "ci",
+            "name": "Build",
+            "state": "SUCCESSFUL"
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.pr.comments": {
+      "legacy": "pr comments",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.comments",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21/comments",
+        "query": {
+          "pagelen": 10
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pullrequests/21/comments",
+        "query": {
+          "pagelen": 10,
+          "fields": "next,values.id,values.content.raw,values.user.display_name,values.created_on,values.parent.id,values.inline.path,values.inline.from,values.inline.to"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": 65,
+            "content": {
+              "raw": "Confirmé sur la recette",
+              "providerPrivate": "private-field-witness"
+            },
+            "user": {
+              "display_name": "Camille",
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": 65,
+            "content": {
+              "raw": "Confirmé sur la recette"
+            },
+            "user": {
+              "display_name": "Camille"
+            }
+          }
+        ]
+      },
+      "pagination": "page",
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.pr.comment": {
+      "legacy": "pr comment",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.comment",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {
+          "text": "Confirmé sur la recette"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/comments",
+        "query": {},
+        "body": {
+          "content": {
+            "raw": "Confirmé sur la recette"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/comments",
+        "query": {
+          "fields": "id,content.raw,user.display_name,created_on,parent.id,inline.path,inline.from,inline.to"
+        },
+        "body": {
+          "content": {
+            "raw": "Confirmé sur la recette"
+          }
+        }
+      },
+      "provider": {
+        "id": 65,
+        "content": {
+          "raw": "Confirmé sur la recette",
+          "providerPrivate": "private-field-witness"
+        },
+        "user": {
+          "display_name": "Camille",
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "id": 65,
+        "content": {
+          "raw": "Confirmé sur la recette"
+        },
+        "user": {
+          "display_name": "Camille"
+        }
+      },
+      "mutation": true,
+      "verifyState": {
+        "/content/raw": "Confirmé sur la recette"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "content": "/content",
+        "user": "/user"
+      }
+    },
+    "bitbucket.pr.approve": {
+      "legacy": "pr approve",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.approve",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/approve",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/approve",
+        "query": {
+          "fields": "user.display_name,role,approved,state"
+        }
+      },
+      "provider": {
+        "user": {
+          "display_name": "Camille",
+          "providerPrivate": "private-field-witness"
+        },
+        "role": "REVIEWER",
+        "approved": true,
+        "state": "approved",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "user": {
+          "display_name": "Camille"
+        },
+        "role": "REVIEWER",
+        "approved": true,
+        "state": "approved"
+      },
+      "mutation": true,
+      "bodylessMutation": true,
+      "legacyProjection": {
+        "user": "/user",
+        "role": "/role",
+        "approved": "/approved",
+        "state": "/state"
+      }
+    },
+    "bitbucket.pr.request_changes": {
+      "legacy": "pr request-changes",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.request_changes",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/request-changes",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/request-changes",
+        "query": {
+          "fields": "user.display_name,role,approved,state"
+        }
+      },
+      "provider": {
+        "user": {
+          "display_name": "Camille",
+          "providerPrivate": "private-field-witness"
+        },
+        "role": "REVIEWER",
+        "approved": false,
+        "state": "changes_requested",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "user": {
+          "display_name": "Camille"
+        },
+        "role": "REVIEWER",
+        "approved": false,
+        "state": "changes_requested"
+      },
+      "mutation": true,
+      "bodylessMutation": true,
+      "legacyProjection": {
+        "user": "/user",
+        "role": "/role",
+        "approved": "/approved",
+        "state": "/state"
+      }
+    },
+    "bitbucket.pr.decline": {
+      "legacy": "pr decline",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pr.decline",
+        "resource": {
+          "type": "pull-request",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "pr": 21
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/decline",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pullrequests/21/decline",
+        "query": {
+          "fields": "id,title,state,draft,source.branch.name,destination.branch.name,author.display_name,links.html.href,updated_on"
+        }
+      },
+      "provider": {
+        "id": 21,
+        "title": "Export CSV",
+        "state": "DECLINED",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "destination": {
+          "branch": {
+            "name": "main",
+            "providerPrivate": "private-field-witness"
+          },
+          "repository": {
+            "full_name": "team/app",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": 21,
+        "title": "Export CSV",
+        "state": "DECLINED",
+        "draft": false,
+        "source": {
+          "branch": {
+            "name": "feature/export"
+          }
+        },
+        "destination": {
+          "branch": {
+            "name": "main"
+          }
+        }
+      },
+      "mutation": true,
+      "bodylessMutation": true,
+      "legacyProjection": {
+        "id": "/id",
+        "title": "/title",
+        "state": "/state",
+        "draft": "/draft",
+        "source": "/source",
+        "destination": "/destination"
+      }
+    },
+    "bitbucket.pipeline.list": {
+      "legacy": "pipeline list",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pipeline.list",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app",
+          "branch": "main"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pipelines",
+        "query": {
+          "pagelen": 10,
+          "sort": "-created_on",
+          "target.ref_name": "main"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/2.0/repositories/team/app/pipelines",
+        "query": {
+          "pagelen": 10,
+          "sort": "-created_on",
+          "target.ref_name": "main",
+          "fields": "next,values.uuid,values.build_number,values.state.name,values.state.result.name,values.target.ref_name,values.target.commit.hash,values.created_on"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "uuid": "{11111111-1111-1111-1111-111111111111}",
+            "build_number": 17,
+            "state": {
+              "name": "COMPLETED",
+              "result": {
+                "name": "SUCCESSFUL",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "target": {
+              "ref_name": "main",
+              "commit": {
+                "hash": "1111111111111111111111111111111111111111",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "uuid": "{11111111-1111-1111-1111-111111111111}",
+            "build_number": 17,
+            "state": {
+              "name": "COMPLETED",
+              "result": {
+                "name": "SUCCESSFUL"
+              }
+            },
+            "target": {
+              "ref_name": "main",
+              "commit": {
+                "hash": "1111111111111111111111111111111111111111"
+              }
+            }
+          }
+        ]
+      },
+      "pagination": "page",
+      "foreign": {
+        "values": [
+          {
+            "uuid": "{11111111-1111-1111-1111-111111111111}",
+            "build_number": 17,
+            "state": {
+              "name": "COMPLETED",
+              "result": {
+                "name": "SUCCESSFUL",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "target": {
+              "ref_name": "foreign",
+              "commit": {
+                "hash": "1111111111111111111111111111111111111111",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "bitbucket.pipeline.run": {
+      "legacy": "pipeline run",
+      "call": {
+        "integration": "bitbucket",
+        "operation": "bitbucket.pipeline.run",
+        "resource": {
+          "type": "repository",
+          "workspace": "team",
+          "repo": "app",
+          "fullName": "team/app"
+        },
+        "parameters": {
+          "branch": "main"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pipelines",
+        "query": {},
+        "body": {
+          "target": {
+            "type": "pipeline_ref_target",
+            "ref_type": "branch",
+            "ref_name": "main"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/2.0/repositories/team/app/pipelines",
+        "query": {
+          "fields": "uuid,build_number,state.name,state.result.name,target.ref_name,target.commit.hash,created_on"
+        },
+        "body": {
+          "target": {
+            "type": "pipeline_ref_target",
+            "ref_type": "branch",
+            "ref_name": "main"
+          }
+        }
+      },
+      "provider": {
+        "uuid": "{11111111-1111-1111-1111-111111111111}",
+        "build_number": 18,
+        "state": {
+          "name": "PENDING",
+          "providerPrivate": "private-field-witness"
+        },
+        "target": {
+          "ref_name": "main",
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "uuid": "{11111111-1111-1111-1111-111111111111}",
+        "build_number": 18,
+        "state": {
+          "name": "PENDING"
+        },
+        "target": {
+          "ref_name": "main"
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "branch": "foreign"
+      },
+      "verifyState": {
+        "/target/ref_name": "main"
+      },
+      "legacyProjection": {
+        "uuid": "/uuid",
+        "build_number": "/build_number",
+        "state": "/state",
+        "target": "/target"
+      }
+    }
+  },
+  "blocked": {
+    "bitbucket.workspace.list": "La liste personnelle n’est pas filtrable par espace. Une vérification de lignes par M3 refuserait toute réponse mixte.",
+    "bitbucket.pr.diffstat": "Le endpoint redirige vers le dépôt et sa révision. M3 bloque les redirections.",
+    "bitbucket.pr.diff": "M3 exige une réponse JSON et interdit les redirections.",
+    "bitbucket.pr.diff_download": "M3 exige une réponse JSON et interdit les redirections.",
+    "bitbucket.pr.unapprove": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "bitbucket.pr.clear_request_changes": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "bitbucket.pr.merge": "La fusion peut accepter la mutation et rendre 202 avec Location hors projection M3.",
+    "bitbucket.pr.merge_status": "Le lien du traitement asynchrone doit être rattaché à une fusion admise et rester privé.",
+    "bitbucket.pipeline.get": "M3 refuse les accolades dans un segment dynamique. Bitbucket utilise des UUID avec accolades pour les exécutions.",
+    "bitbucket.pipeline.steps": "M3 refuse les accolades dans un segment dynamique. Bitbucket utilise des UUID avec accolades pour les exécutions.",
+    "bitbucket.pipeline.log": "M3 refuse les accolades dans un segment dynamique. Bitbucket utilise des UUID avec accolades pour les exécutions. M3 exige une réponse JSON et interdit les redirections.",
+    "bitbucket.pipeline.log_download": "M3 refuse les accolades dans un segment dynamique. Bitbucket utilise des UUID avec accolades pour les exécutions. M3 exige une réponse JSON et interdit les redirections.",
+    "bitbucket.pipeline.stop": "M3 refuse les accolades dans un segment dynamique. Bitbucket utilise des UUID avec accolades pour les exécutions. Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "bitbucket.commit.build_state": "M3 peut projeter les statuts, mais ne calcule pas une valeur agrégée avec la priorité du canal existant."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "integration": "jira",
+  "operation": "jira.issue.get",
+  "resource": {
+    "type": "issue",
+    "key": "ABC-1"
+  },
+  "parameters": {}
+}

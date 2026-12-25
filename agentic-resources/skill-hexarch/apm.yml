@@ -1,0 +1,9 @@
+{
+  "name": "hexarch",
+  "version": "1.0.0",
+  "description": "KIAO development hexarch",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "managed-azure-speech",
+  "version": "1.0.0",
+  "description": "Azure Speech · accès contrôlé. Client du courtier HTTP pour azure_speech.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

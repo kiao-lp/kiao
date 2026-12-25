@@ -1,0 +1,12 @@
+dependencies:
+  apm:
+  - path: ../skill-hybridflow
+  - path: ../mcp-hybridflow
+  - path: ../skill-beautiful-prose
+  - path: ../skill-mindmap
+description: Planner-Analyst
+name: agent-planner-analyst
+targets:
+- codex
+- claude
+version: 1.0.0

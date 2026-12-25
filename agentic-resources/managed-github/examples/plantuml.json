@@ -1,0 +1,13 @@
+{
+  "integration": "github",
+  "operation": "github.release_asset.download",
+  "resource": {
+    "type": "release-asset",
+    "owner": "plantuml",
+    "repo": "plantuml",
+    "tag": "v1.2026.10",
+    "name": "plantuml-1.2026.10.jar",
+    "sha256": "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686"
+  },
+  "parameters": {}
+}

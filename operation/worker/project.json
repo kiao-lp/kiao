@@ -1,0 +1,16 @@
+{
+  "name": "worker",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "command": "./operation/worker/build.sh",
+      "cache": false,
+      "outputs": ["{projectRoot}/worker"]
+    },
+    "native": {
+      "command": "./bin/build-native.sh worker",
+      "cache": false,
+      "outputs": ["{workspaceRoot}/dist/kiao-executable/bin/worker"]
+    }
+  }
+}

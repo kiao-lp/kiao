@@ -1,0 +1,1330 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier jira",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "jiraBasic": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "jiraBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "paths": {
+    "/rest/api/3/issue/{key}": {
+      "get": {
+        "operationId": "jira.scope.issue",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "project": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "key": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "project"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fields"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "project"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/{key}/assignee": {
+      "put": {
+        "operationId": "jira.issue.assign",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "accountId": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "accountId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/transitions": {
+      "post": {
+        "operationId": "jira.issue.transition",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "transition": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "transition"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/watchers": {
+      "post": {
+        "operationId": "jira.watcher.add",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issueLink": {
+      "post": {
+        "operationId": "jira.issue.link",
+        "responses": {
+          "201": {
+            "description": "Acquittement"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "inwardIssue": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  },
+                  "outwardIssue": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  },
+                  "type": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,14}$"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    },
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "required": [
+                          "id"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "inwardIssue",
+                  "outwardIssue",
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/agile/1.0/board/{board}/configuration": {
+      "get": {
+        "operationId": "jira.scope.board",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "filter": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filter"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      }
+    },
+    "/rest/agile/1.0/sprint/{sprint}": {
+      "get": {
+        "operationId": "jira.scope.sprint",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "originBoardId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "originBoardId"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sprint",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      }
+    },
+    "/rest/agile/1.0/sprint/{sprint}/issue": {
+      "post": {
+        "operationId": "jira.sprint.move",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "sprint",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "maxItems": 60
+                  }
+                },
+                "required": [
+                  "issues"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/agile/1.0/backlog/issue": {
+      "post": {
+        "operationId": "jira.sprint.backlog",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "maxItems": 60
+                  }
+                },
+                "required": [
+                  "issues"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/attachments": {
+      "post": {
+        "operationId": "jira.attachment.upload",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "filename": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "size": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "filename",
+                      "size"
+                    ]
+                  },
+                  "maxItems": 60
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "X-Atlassian-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "no-check"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/attachment/content/{attachment}": {
+      "get": {
+        "operationId": "jira.attachment.download",
+        "responses": {
+          "200": {
+            "description": "Flux complet borné",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "303": {
+            "description": "Redirection privée",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "attachment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "redirect",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "false"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/{key}/comment": {
+      "get": {
+        "operationId": "jira.comment.list",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "comments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "body": {
+                            "type": "object"
+                          },
+                          "visibility": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "enum": [
+                                  "role",
+                                  "group"
+                                ]
+                              },
+                              "value": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 96
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "body"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "comments"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 2
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/{key}/worklog": {
+      "get": {
+        "operationId": "jira.worklog.list",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "worklogs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "author": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "accountId": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "accountId"
+                            ]
+                          },
+                          "started": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "timeSpentSeconds": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "visibility": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "enum": [
+                                  "role",
+                                  "group"
+                                ]
+                              },
+                              "value": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 96
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "author",
+                          "started",
+                          "timeSpentSeconds"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "worklogs"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 2
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/{key}/changelog": {
+      "get": {
+        "operationId": "jira.issue.changelog",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "created": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": true,
+                              "properties": {
+                                "field": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "fromString": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "toString": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "field",
+                                "fromString",
+                                "toString"
+                              ]
+                            },
+                            "maxItems": 60
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "created",
+                          "items"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 2
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/filter/search": {
+      "get": {
+        "operationId": "jira.filter.list",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "jql": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "jql"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 1
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    },
+    "/rest/agile/1.0/board": {
+      "get": {
+        "operationId": "jira.board.list",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "location": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "projectKey": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "projectKey"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "type",
+                          "location"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 1
+            }
+          },
+          {
+            "name": "projectKeyOrId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/priorityscheme/{scheme}/projects": {
+      "get": {
+        "operationId": "jira.scope.priority_scheme",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "scheme",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 2
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/priorityscheme/{scheme}/priorities": {
+      "get": {
+        "operationId": "jira.priority.search",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "startAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      },
+                      "maxItems": 60
+                    }
+                  },
+                  "required": [
+                    "startAt",
+                    "total",
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "scheme",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 1
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ]
+      }
+    }
+  }
+}

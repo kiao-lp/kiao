@@ -1,0 +1,38 @@
+name: agent-developer
+version: 1.0.0
+description: Designs, implements, and verifies code changes and maintains repository
+  documentation.
+targets:
+- codex
+- claude
+dependencies:
+  apm:
+  - path: ../mcp-fetch
+  - path: ../mcp-hybridflow
+  - path: ../mcp-markitdown
+  - path: ../mcp-playwright
+  - alias: archdia
+    path: ../skill-archdia
+  - alias: beautiful-prose
+    path: ../skill-beautiful-prose
+  - alias: hybridflow
+    path: ../skill-hybridflow
+  - alias: code-adjacent-architecture
+    path: ../skill-code-adjacent-architecture
+  - alias: cropt
+    path: ../skill-cropt
+  - alias: markdown-anchors
+    path: ../skill-markdown-anchors
+  - alias: markdown-metadata
+    path: ../skill-markdown-metadata
+  - alias: markdown-passage-link
+    path: ../skill-markdown-passage-link
+  - alias: mindmap
+    path: ../skill-mindmap
+  - alias: template-lang
+    path: ../skill-template-lang
+  - path: ./.apm/resources/coder-guidance
+  - path: ../mcp-files
+  - path: ./.apm/resources/repository-documentation-guidance
+  - alias: kiao-agentic-resources
+    path: ../skill-kiao-agentic-resources

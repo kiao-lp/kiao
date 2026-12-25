@@ -1,0 +1,33 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "github",
+      "operation": "github.issue.get",
+      "resource": {
+        "type": "issue",
+        "owner": "team",
+        "repo": "app",
+        "number": 42
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "github",
+      "operation": "github.release_asset.download",
+      "resource": {
+        "type": "release-asset",
+        "owner": "plantuml",
+        "repo": "plantuml",
+        "tag": "v1.2026.10",
+        "name": "plantuml-1.2026.10.jar",
+        "sha256": "a12d0656fd72d69ba91731a5995f7896b451925789286c83b193d1f2e5e3006b"
+      },
+      "parameters": {}
+    }
+  ]
+}

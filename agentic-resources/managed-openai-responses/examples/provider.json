@@ -1,0 +1,10 @@
+{
+  "routes": {
+    "POST /v1/turn/stream/recette": {
+      "id": "recette",
+      "action": "stream",
+      "model": "gpt-5",
+      "input": "Réponds en une phrase de recette."
+    }
+  }
+}

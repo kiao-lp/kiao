@@ -1,0 +1,9 @@
+{
+  "name": "managed-asana",
+  "version": "1.0.0",
+  "description": "Asana · accès contrôlé. Client du courtier HTTP pour asana.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

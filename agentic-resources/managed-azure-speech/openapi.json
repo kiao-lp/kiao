@@ -1,0 +1,123 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "courtier-azure-speech",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/speech/synthesize/{id}": {
+      "post": {
+        "operationId": "azure_speech.speech.synthesize",
+        "description": "Synthétiser un texte accordé avec une voix fixée.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "audio": {
+                      "type": "string",
+                      "maxLength": 220000
+                    },
+                    "format": {
+                      "type": "string",
+                      "maxLength": 32768
+                    },
+                    "voice": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "audio",
+                    "format",
+                    "voice"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "speech_synthesizeResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "utterance"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "speech_synthesizePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "audio": {
+            "type": "string",
+            "maxLength": 220000
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "voice": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "audio",
+          "format",
+          "voice"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

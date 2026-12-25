@@ -1,0 +1,146 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Jira · lecture de ticket (fixture M1)",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/rest/api/3/issue/{issueKey}": {
+      "get": {
+        "operationId": "jira.issue.get",
+        "security": [
+          {
+            "jiraBasic": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "issueKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]{0,15}$",
+              "maxLength": 49
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "summary,status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ticket renvoyé par Jira",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderIssue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "jiraBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    },
+    "schemas": {
+      "IssueResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "issue"
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]{0,15}$",
+            "maxLength": 49
+          }
+        },
+        "required": [
+          "type",
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "ProviderIssue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]{0,15}$",
+            "maxLength": 49
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "summary",
+              "status"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "key",
+          "fields"
+        ],
+        "additionalProperties": true
+      },
+      "PublicIssue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]{0,15}$",
+            "maxLength": 49
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "key",
+          "summary",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "kiao",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "./bin/build-all.sh",
+    "build:reference": "./bin/build-reference.sh",
+    "conformance": "./bin/nx.sh conformance:check",
+    "coverage": "node bin/architecture/coverage/cli.cjs",
+    "coverage:e2e": "node bin/architecture/coverage/browser-run.cjs",
+    "metrics": "node bin/architecture/coverage/cli.cjs --metrics",
+    "test:architecture": "node --test bin/architecture/architecture.test.cjs bin/architecture/coverage/*.test.cjs",
+    "plan": "node bin/architecture/plan.cjs dist/architecture/report.json dist/architecture/plan.md",
+    "security": "python3 -B bin/security",
+    "nx": "./bin/nx.sh"
+  },
+  "devDependencies": {
+    "@jridgewell/sourcemap-codec": "1.6.0",
+    "@nx/conformance": "24.1.1",
+    "@nx/js": "24.1.1",
+    "ajv": "8.20.0",
+    "estree-walker": "2.0.2",
+    "magic-string": "1.4.5",
+    "nx": "24.1.1",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "minimatch": "11.0.22"
+  },
+  "nx": {
+    "includedScripts": []
+  }
+}

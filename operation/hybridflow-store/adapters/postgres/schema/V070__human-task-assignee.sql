@@ -1,0 +1,1 @@
+ALTER TABLE task ADD COLUMN assignee text NOT NULL DEFAULT '';

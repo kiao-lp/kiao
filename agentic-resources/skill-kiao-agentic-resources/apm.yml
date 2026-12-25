@@ -1,0 +1,4 @@
+name: kiao-agentic-resources
+version: 1.0.0
+description: Manage and publish KIAO agentic resources with Git and Microsoft APM.
+targets: [codex, claude]

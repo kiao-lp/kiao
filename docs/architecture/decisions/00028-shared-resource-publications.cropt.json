@@ -1,0 +1,93 @@
+{
+  "criteria": [
+    {
+      "id": "package_identity",
+      "label": "Identify a published package",
+      "description": "Select two agents with the same version and Git commit by their distinct IDs and catalogue paths."
+    },
+    {
+      "id": "locked_graph",
+      "label": "Reproduce the selected dependencies",
+      "description": "Install every published agent offline from the selected tree. Reject a changed dependency under a frozen lock."
+    },
+    {
+      "id": "standalone",
+      "label": "Install from a one-commit export",
+      "description": "Prepare the published versions from the standalone checkout without access to the original Git repositories."
+    },
+    {
+      "id": "ordinary_export",
+      "label": "Publish from an ordinary shallow checkout",
+      "description": "Export the selected tree without fetching extra references or translating release information."
+    },
+    {
+      "id": "draft_control",
+      "label": "Hold back a committed draft",
+      "description": "Allow an author to commit an unfinished package without publishing it when delivering another package."
+    }
+  ],
+  "requirements": {
+    "label": "Shared resource publication",
+    "levels": {
+      "package_identity": "must",
+      "locked_graph": "must",
+      "standalone": "must",
+      "ordinary_export": "should",
+      "draft_control": "could"
+    }
+  },
+  "options": [
+    {
+      "id": "A",
+      "label": "A · Validated commit",
+      "assessments": {
+        "package_identity": {
+          "level": "customization",
+          "comment": "The manager already keys packages by agent ID and commit. It must look up each manifest and definition under the configured path."
+        },
+        "locked_graph": {
+          "level": "configuration",
+          "comment": "Relative APM paths and direct declarations of inherited packages passed frozen installation for all five agents after export. The same commit supplies every selected directory."
+        },
+        "standalone": {
+          "level": "ootb",
+          "comment": "The exported tree contains the versions, sources and locks. Git supplies the destination commit ID. A second checkout reproduced the same deployed bytes in the offline trial."
+        },
+        "ordinary_export": {
+          "level": "ootb",
+          "comment": "Git archive preserves the relative paths. No original commit ID or release tag is needed inside the exported files."
+        },
+        "draft_control": {
+          "level": "not-supported",
+          "comment": "Selecting a commit for delivery selects the validated packages in that tree. A committed draft must stay outside that revision."
+        }
+      }
+    },
+    {
+      "id": "B",
+      "label": "B · Qualified Git tags",
+      "assessments": {
+        "package_identity": {
+          "level": "customization",
+          "comment": "The current reader queries refs/tags/v*. It must filter by package name and read its path at the selected tag."
+        },
+        "locked_graph": {
+          "level": "customization",
+          "comment": "Git can archive each tagged tree. The exporter must verify that the same dependency directory satisfies every selected agent lock before combining revisions."
+        },
+        "standalone": {
+          "level": "customization",
+          "comment": "A Git tree omits source refs. The exporter must record the approved package versions in the destination snapshot and the manager must read that selection."
+        },
+        "ordinary_export": {
+          "level": "not-supported",
+          "comment": "A shallow clone made with --no-tags lacks the release evidence. The export job must obtain it separately."
+        },
+        "draft_control": {
+          "level": "ootb",
+          "comment": "A tag continues to identify the approved commit while the branch contains subsequent work."
+        }
+      }
+    }
+  ]
+}

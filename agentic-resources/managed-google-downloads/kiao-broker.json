@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "integration": "google-downloads",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "google_downloads.go_archive.read": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/go_archive_readResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        },
+        "path.sha256": {
+          "fromResource": "/sha256"
+        }
+      },
+      "authentication": {
+        "connectionType": "google-downloads",
+        "scheme": "bearer"
+      },
+      "artifact": {
+        "mediaType": "application/octet-stream",
+        "maxBytes": 268435456,
+        "sha256FromResource": "/sha256"
+      }
+    },
+    "google_downloads.android_archive.read": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/android_archive_readResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        },
+        "path.sha256": {
+          "fromResource": "/sha256"
+        }
+      },
+      "authentication": {
+        "connectionType": "google-downloads",
+        "scheme": "bearer"
+      },
+      "artifact": {
+        "mediaType": "application/octet-stream",
+        "maxBytes": 268435456,
+        "sha256FromResource": "/sha256"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+name: managed-confluence
+version: 1.0.0
+description: Confluence · accès contrôlé. Exécuter les opérations Confluence approuvées sur le socket privé du courtier HTTP KIAO.
+targets: [codex, claude]

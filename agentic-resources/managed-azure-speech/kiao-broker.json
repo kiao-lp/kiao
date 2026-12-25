@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "integration": "azure-speech",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "azure_speech.speech.synthesize": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/speech_synthesizeResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "azure-speech",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "audio": "/audio",
+            "format": "/format",
+            "voice": "/voice"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/speech_synthesizePublic"
+        }
+      }
+    }
+  }
+}

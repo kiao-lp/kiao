@@ -1,0 +1,23 @@
+{
+  "name": "mcp-searxng",
+  "version": "1.0.0",
+  "description": "searxng MCP configuration, 2.1.0",
+  "targets": [
+    "codex",
+    "claude"
+  ],
+  "dependencies": {
+    "mcp": [
+      {
+        "name": "searxng",
+        "registry": false,
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "--yes",
+          "mcp-searxng@2.1.0"
+        ]
+      }
+    ]
+  }
+}

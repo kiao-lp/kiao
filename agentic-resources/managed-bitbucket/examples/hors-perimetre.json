@@ -1,0 +1,12 @@
+{
+  "integration": "bitbucket",
+  "operation": "bitbucket.pr.get",
+  "resource": {
+    "type": "pull-request",
+    "workspace": "team",
+    "repo": "other",
+    "fullName": "team/other",
+    "pr": 21
+  },
+  "parameters": {}
+}

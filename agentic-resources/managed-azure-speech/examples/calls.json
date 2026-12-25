@@ -1,0 +1,18 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "azure-speech",
+      "operation": "azure_speech.speech.synthesize",
+      "resource": {
+        "type": "utterance",
+        "id": "export-fr"
+      },
+      "parameters": {}
+    }
+  ]
+}

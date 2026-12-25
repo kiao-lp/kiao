@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "integration": "github",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "github.issue.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/issue_getResource",
+      "bindings": {
+        "path.owner": {
+          "fromResource": "/owner"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.number": {
+          "fromResource": "/number"
+        }
+      },
+      "authentication": {
+        "connectionType": "github",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "number": "/number",
+            "title": "/title",
+            "state": "/state"
+          },
+          "requireEqual": [
+            {
+              "body": "/number",
+              "resource": "/number"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/issue_getPublic"
+        }
+      }
+    },
+    "github.release_asset.download": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/release_asset_downloadResource",
+      "bindings": {
+        "path.owner": {
+          "fromResource": "/owner"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.tag": {
+          "fromResource": "/tag"
+        },
+        "path.name": {
+          "fromResource": "/name"
+        },
+        "path.sha256": {
+          "fromResource": "/sha256"
+        }
+      },
+      "authentication": {
+        "connectionType": "github-passerelle",
+        "scheme": "bearer"
+      },
+      "artifact": {
+        "mediaType": "application/octet-stream",
+        "maxBytes": 67108864,
+        "sha256FromResource": "/sha256"
+      }
+    }
+  }
+}

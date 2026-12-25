@@ -1,0 +1,82 @@
+[
+  {
+    "integration": "azure-key-vault",
+    "operation": "azure_key_vault.release.prepare",
+    "resource": {
+      "type": "preparation",
+      "id": "release"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "preparation",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/release/prepare/release",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-azure-key-vault",
+    "token": true,
+    "gateway": true,
+    "description": "Préparer les services à partir des références prévues côté exploitation.",
+    "expected": {
+      "id": "release",
+      "version": "1.2.3",
+      "state": "prepared"
+    },
+    "provider": {
+      "id": "release",
+      "version": "1.2.3",
+      "state": "prepared",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "version": "1.2.3",
+      "state": "prepared",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "azure-key-vault",
+    "operation": "azure_key_vault.services.prepare",
+    "resource": {
+      "type": "preparation",
+      "id": "services"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "preparation",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/services/prepare/services",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-azure-key-vault",
+    "token": true,
+    "gateway": true,
+    "description": "Préparer les services à partir des références prévues côté exploitation.",
+    "expected": {
+      "id": "services",
+      "version": "1.2.3",
+      "state": "prepared"
+    },
+    "provider": {
+      "id": "services",
+      "version": "1.2.3",
+      "state": "prepared",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "version": "1.2.3",
+      "state": "prepared",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

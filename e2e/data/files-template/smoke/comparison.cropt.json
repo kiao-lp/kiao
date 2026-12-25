@@ -1,0 +1,14 @@
+{
+  "criteria": [
+    { "id": "c1", "label": "Criterion One", "description": "First capability" },
+    { "id": "c2", "label": "Criterion Two", "description": "Second capability" }
+  ],
+  "options": [
+    { "id": "o1", "label": "Option A", "assessments": { "c1": "ootb", "c2": "not-supported" } },
+    { "id": "o2", "label": "Option B", "assessments": { "c1": "customization", "c2": "ootb" } }
+  ],
+  "requirements": {
+    "label": "Team needs",
+    "levels": { "c1": "must" }
+  }
+}

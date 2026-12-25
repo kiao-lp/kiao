@@ -1,0 +1,10 @@
+{
+  "name": "shared-imports",
+  "private": true,
+  "type": "module",
+  "kiaoPlugin": {
+    "id": "shared-imports",
+    "title": "Shared imports",
+    "description": "Exercises shared modules from an external plugin."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "routes": {
+    "GET /v1/go_archive/read/go1.27.4.linux-amd64.tar.gz/0000000000000000000000000000000000000000000000000000000000000000": {
+      "artifact": "/srv/courtier/go1.27.4.linux-amd64.tar.gz",
+      "mediaType": "application/octet-stream"
+    },
+    "GET /v1/android_archive/read/commandlinetools-linux-11076708_latest.zip/0000000000000000000000000000000000000000000000000000000000000000": {
+      "artifact": "/srv/courtier/commandlinetools-linux-11076708_latest.zip",
+      "mediaType": "application/octet-stream"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+# kiao-security — checks the staged diff only. Control failures do not stop a commit.
+import json
+import subprocess
+import sys
+
+BLOCK = {
+    "private-key", "gcp-service-account", "github-pat", "github-fine-grained-pat",
+    "github-oauth", "github-app-token", "github-refresh-token", "gitlab-pat",
+    "openai-api-key", "anthropic-api-key", "slack-bot-token", "slack-user-token",
+    "azure-ad-client-secret", "stripe-access-token", "npm-access-token",
+}
+
+
+def check():
+    result = subprocess.run(["gitleaks", "git", "--pre-commit", "--staged", "--exit-code=42",
+                             "--redact=100", "--no-banner", "--no-color", "--log-level=error",
+                             "--report-format=json", "--report-path=-"],
+                            capture_output=True, timeout=12)
+    if result.returncode == 0:
+        return 0
+    if result.returncode != 42:
+        raise RuntimeError()
+    blocked = False
+    for match in json.loads(result.stdout):
+        rule = match["RuleID"]
+        blocked |= rule in BLOCK
+        print(f"Gitleaks · {rule} · {match['File']!r}, ligne {int(match['StartLine'])}", file=sys.stderr)
+    if blocked:
+        print("Secret probable. Retirez-le de l’index avant de refaire le commit.", file=sys.stderr)
+    else:
+        print("Valeur à vérifier. Le commit reste autorisé.", file=sys.stderr)
+    return int(blocked)
+
+
+try:
+    sys.exit(check())
+except Exception:
+    if "--check" in sys.argv:
+        print("Gitleaks indisponible.", file=sys.stderr)
+        sys.exit(2)
+    print("Gitleaks indisponible. Le commit reste autorisé sans contrôle.", file=sys.stderr)

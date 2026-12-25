@@ -1,0 +1,35 @@
+{
+  "name": "dashboard",
+  "projectType": "application",
+  "targets": {
+    "install": {
+      "dependsOn": ["kiao-style:build", "kiao-worker:build"],
+      "command": "npm install --no-save --no-audit --no-fund",
+      "options": { "cwd": "exchange/dashboard" }
+    },
+    "build": {
+      "dependsOn": ["install"],
+      "command": "npm run build",
+      "options": { "cwd": "exchange/dashboard" },
+      "cache": false,
+      "outputs": ["{projectRoot}/build"],
+      "configurations": {
+        "image": {
+          "env": {
+            "VITE_NO_SECURITY": "true",
+            "VITE_NO_SERVICE_WORKER": "false",
+            "VITE_PLANTUML_SERVER_URL": "/plantuml",
+            "VITE_PLUGIN_PATHS": ""
+          }
+        },
+        "executable": {
+          "env": {
+            "VITE_NO_SECURITY": "true",
+            "VITE_NO_SERVICE_WORKER": "true",
+            "VITE_PLANTUML_SERVER_URL": "/plantuml"
+          }
+        }
+      }
+    }
+  }
+}

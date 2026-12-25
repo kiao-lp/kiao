@@ -1,0 +1,19 @@
+{
+  "name": "kiao-mcp",
+  "sourceRoot": "reference/kiao-mcp",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "dependsOn": ["kiao-worker:build"],
+      "command": "npm install --no-save --no-audit --no-fund && npm run build",
+      "options": { "cwd": "reference/kiao-mcp" },
+      "cache": false
+    },
+    "stage": {
+      "dependsOn": ["build"],
+      "command": "./bin/stage-kiao-mcp.sh dist/kiao-mcp --from-build",
+      "cache": false,
+      "outputs": ["{workspaceRoot}/dist/kiao-mcp"]
+    }
+  }
+}

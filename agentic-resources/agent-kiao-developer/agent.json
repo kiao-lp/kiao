@@ -1,0 +1,18 @@
+{
+  "id": "d5067808-410b-4ee8-b5ba-e8ff14037448",
+  "name": "KIAO Developer",
+  "harnesses": [
+    "claude",
+    "codex",
+    "muse",
+    "pi",
+    "vibe"
+  ],
+  "supersedes": [
+    "fb743ab0-923e-4719-be8e-a555a9713f98",
+    "51dbead8-068b-4f16-b3b7-38dfa0966ad5"
+  ],
+  "createdAt": "2026-12-11T18:01:43.639811Z",
+  "updatedAt": "2026-12-25T11:07:26.404579999Z",
+  "revision": 40
+}

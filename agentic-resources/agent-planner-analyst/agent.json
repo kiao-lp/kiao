@@ -1,0 +1,14 @@
+{
+  "id": "54c2d812-d803-425d-9a17-4fa7e585a715",
+  "name": "Planner-Analyst",
+  "harnesses": [
+    "claude",
+    "codex",
+    "muse",
+    "pi",
+    "vibe"
+  ],
+  "createdAt": "2026-12-13T08:22:03.547708963Z",
+  "updatedAt": "2026-12-22T12:41:46.215338322Z",
+  "revision": 11
+}

@@ -1,0 +1,18 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "markitdown",
+      "operation": "markitdown.document.read_for_conversion",
+      "resource": {
+        "type": "document",
+        "id": "export-docx"
+      },
+      "parameters": {}
+    }
+  ]
+}

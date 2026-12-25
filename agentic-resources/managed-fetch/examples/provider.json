@@ -1,0 +1,18 @@
+{
+  "routes": {
+    "GET /v1/document/read/export-0": {
+      "id": "export-0",
+      "action": "read",
+      "url": "https://example.org/export",
+      "offset": 0,
+      "limit": 8000
+    },
+    "GET /v1/document/read/export-8000": {
+      "id": "export-8000",
+      "action": "read",
+      "url": "https://example.org/export",
+      "offset": 8000,
+      "limit": 8000
+    }
+  }
+}

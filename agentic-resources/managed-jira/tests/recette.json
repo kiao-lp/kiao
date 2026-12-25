@@ -1,0 +1,2348 @@
+{
+  "authentication": {
+    "scheme": "jiraBasic",
+    "mode": "basic",
+    "connectionType": "atlassian-jira"
+  },
+  "cases": {
+    "jira.issue.get": {
+      "legacy": "issue get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.get",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "fields": "summary,status"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "fields": "summary,status"
+        }
+      },
+      "provider": {
+        "key": "ABC-1",
+        "fields": {
+          "summary": "Export CSV",
+          "status": {
+            "name": "Done",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "key": "ABC-1",
+        "summary": "Export CSV",
+        "status": "Done"
+      },
+      "foreign": {
+        "key": "DEF-1",
+        "fields": {
+          "summary": "Export CSV",
+          "status": {
+            "name": "Done",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "key": "/key",
+        "summary": "/fields/summary",
+        "status": "/fields/status/name"
+      }
+    },
+    "jira.issue.details": {
+      "legacy": "issue get --fields <champs métier approuvés>",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.details",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "provider": {
+        "key": "ABC-1",
+        "fields": {
+          "summary": "Export CSV",
+          "status": {
+            "name": "Done",
+            "providerPrivate": "private-field-witness"
+          },
+          "labels": [
+            "export"
+          ],
+          "priority": {
+            "name": "Major",
+            "providerPrivate": "private-field-witness"
+          },
+          "project": {
+            "key": "ABC",
+            "providerPrivate": "private-field-witness"
+          },
+          "issuetype": {
+            "name": "Task",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "key": "ABC-1",
+        "fields": {
+          "summary": "Export CSV",
+          "status": {
+            "name": "Done"
+          },
+          "labels": [
+            "export"
+          ],
+          "priority": {
+            "name": "Major"
+          },
+          "project": {
+            "key": "ABC"
+          },
+          "issuetype": {
+            "name": "Task"
+          }
+        }
+      },
+      "legacyProjection": {
+        "key": "/key",
+        "fields": "/fields"
+      }
+    },
+    "jira.issue.search": {
+      "legacy": "issue search",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.search",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {
+          "jql": "project = ABC ORDER BY updated DESC"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/api/3/search/jql",
+        "query": {},
+        "body": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "fields": [
+            "summary",
+            "status",
+            "labels",
+            "priority",
+            "project",
+            "issuetype"
+          ],
+          "maxResults": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/api/3/search/jql",
+        "query": {},
+        "body": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "fields": [
+            "summary",
+            "status",
+            "labels",
+            "priority",
+            "project",
+            "issuetype"
+          ],
+          "maxResults": 20
+        }
+      },
+      "provider": {
+        "issues": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done",
+                "providerPrivate": "private-field-witness"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major",
+                "providerPrivate": "private-field-witness"
+              },
+              "project": {
+                "key": "ABC",
+                "providerPrivate": "private-field-witness"
+              },
+              "issuetype": {
+                "name": "Task",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major"
+              },
+              "project": {
+                "key": "ABC"
+              },
+              "issuetype": {
+                "name": "Task"
+              }
+            }
+          }
+        ]
+      },
+      "mutation": false,
+      "foreign": {
+        "issues": [
+          {
+            "key": "DEF-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done",
+                "providerPrivate": "private-field-witness"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major",
+                "providerPrivate": "private-field-witness"
+              },
+              "project": {
+                "key": "DEF",
+                "providerPrivate": "private-field-witness"
+              },
+              "issuetype": {
+                "name": "Task",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "badParameters": {
+        "jql": "project = DEF ORDER BY updated DESC"
+      },
+      "providerFailure": {
+        "issues": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major"
+              },
+              "project": {
+                "key": "ABC"
+              },
+              "issuetype": {
+                "name": "Task"
+              }
+            }
+          }
+        ],
+        "isLast": false,
+        "nextPageToken": "witness"
+      },
+      "legacyProjection": {
+        "items": "/issues"
+      }
+    },
+    "jira.issue.create": {
+      "legacy": "issue create",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.create",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {
+          "kind": "Sub-task",
+          "summary": "Créer export",
+          "parent": "ABC-2"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/api/3/issue",
+        "query": {},
+        "body": {
+          "fields": {
+            "project": {
+              "key": "ABC"
+            },
+            "issuetype": {
+              "name": "Sub-task"
+            },
+            "summary": "Créer export",
+            "parent": {
+              "key": "ABC-2"
+            }
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/api/3/issue",
+        "query": {},
+        "body": {
+          "fields": {
+            "project": {
+              "key": "ABC"
+            },
+            "issuetype": {
+              "name": "Sub-task"
+            },
+            "summary": "Créer export",
+            "parent": {
+              "key": "ABC-2"
+            }
+          }
+        }
+      },
+      "provider": {
+        "key": "ABC-33",
+        "id": "10033",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "key": "ABC-33",
+        "id": "10033"
+      },
+      "mutation": true,
+      "badParameters": {
+        "kind": "Sub-task",
+        "summary": "Créer export",
+        "parent": "DEF-2"
+      },
+      "verifyState": {
+        "/fields/project/key": "ABC",
+        "/fields/parent/key": "ABC-2",
+        "/fields/summary": "Créer export"
+      },
+      "legacyProjection": {
+        "key": "/key",
+        "id": "/id"
+      }
+    },
+    "jira.issue.edit": {
+      "legacy": "issue edit",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.edit",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {
+          "summary": "Export corrigé"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "returnIssue": "true"
+        },
+        "body": {
+          "fields": {
+            "summary": "Export corrigé"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {},
+        "body": {
+          "fields": {
+            "summary": "Export corrigé"
+          }
+        }
+      },
+      "provider": {
+        "key": "ABC-1",
+        "fields": {
+          "summary": "Export corrigé",
+          "status": {
+            "name": "Done",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 204,
+      "status": 200,
+      "expected": {
+        "key": "ABC-1",
+        "summary": "Export corrigé",
+        "status": "Done"
+      },
+      "mutation": true,
+      "verifyState": {
+        "/fields/summary": "Export corrigé"
+      },
+      "legacyProjection": {
+        "key": "/key",
+        "summary": "/fields/summary",
+        "status": "/fields/status/name"
+      }
+    },
+    "jira.issue.transitions": {
+      "legacy": "issue transitions",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.transitions",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/transitions",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/transitions",
+        "query": {}
+      },
+      "provider": {
+        "transitions": [
+          {
+            "id": "31",
+            "name": "Close",
+            "to": {
+              "name": "Done",
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "31",
+            "name": "Close",
+            "to": {
+              "name": "Done"
+            }
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/transitions"
+      }
+    },
+    "jira.issue.edit_field": {
+      "legacy": "issue edit-field",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.edit_field",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/editmeta",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/editmeta",
+        "query": {}
+      },
+      "provider": {
+        "fields": {
+          "summary": {
+            "required": true,
+            "name": "Summary",
+            "schema": {
+              "type": "string",
+              "providerPrivate": "private-field-witness"
+            },
+            "operations": [
+              "set"
+            ],
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "summary": {
+          "required": true,
+          "name": "Summary",
+          "schema": {
+            "type": "string"
+          },
+          "operations": [
+            "set"
+          ]
+        }
+      },
+      "legacyProjection": {
+        "summary": "/fields/summary"
+      }
+    },
+    "jira.issue.link_types": {
+      "legacy": "issue link-types",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.issue.link_types",
+        "resource": {
+          "type": "catalogue"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issueLinkType",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issueLinkType",
+        "query": {}
+      },
+      "provider": {
+        "issueLinkTypes": [
+          {
+            "id": "1",
+            "name": "Blocks",
+            "inward": "is blocked by",
+            "outward": "blocks",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "1",
+            "name": "Blocks",
+            "inward": "is blocked by",
+            "outward": "blocks"
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/issueLinkTypes"
+      }
+    },
+    "jira.comment.get": {
+      "legacy": "comment get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.comment.get",
+        "resource": {
+          "type": "issue-comment",
+          "key": "ABC-1",
+          "comment": "10001"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/comment/10001",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/comment/10001",
+        "query": {}
+      },
+      "provider": {
+        "id": "10001",
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié.",
+                  "providerPrivate": "private-field-witness"
+                }
+              ],
+              "providerPrivate": "private-field-witness"
+            }
+          ],
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "10001",
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "body": "/body"
+      }
+    },
+    "jira.comment.create": {
+      "legacy": "comment create",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.comment.create",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Vérifié."
+                  }
+                ]
+              }
+            ]
+          },
+          "visibility": {
+            "type": "role",
+            "value": "Developers"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/api/3/issue/ABC-1/comment",
+        "query": {},
+        "body": {
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Vérifié."
+                  }
+                ]
+              }
+            ]
+          },
+          "visibility": {
+            "type": "role",
+            "value": "Developers"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/api/3/issue/ABC-1/comment",
+        "query": {},
+        "body": {
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Vérifié."
+                  }
+                ]
+              }
+            ]
+          },
+          "visibility": {
+            "type": "role",
+            "value": "Developers"
+          }
+        }
+      },
+      "provider": {
+        "id": "10001",
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié.",
+                  "providerPrivate": "private-field-witness"
+                }
+              ],
+              "providerPrivate": "private-field-witness"
+            }
+          ],
+          "providerPrivate": "private-field-witness"
+        },
+        "visibility": {
+          "type": "role",
+          "value": "Developers",
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "id": "10001",
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié."
+                }
+              ]
+            }
+          ]
+        },
+        "visibility": {
+          "type": "role",
+          "value": "Developers"
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié."
+                }
+              ]
+            }
+          ]
+        },
+        "visibility": {
+          "type": "role",
+          "value": "External"
+        }
+      },
+      "verifyState": {
+        "/visibility/value": "Developers",
+        "/body/content/0/content/0/text": "Vérifié."
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "body": "/body",
+        "visibility": "/visibility"
+      }
+    },
+    "jira.comment.edit": {
+      "legacy": "comment edit",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.comment.edit",
+        "resource": {
+          "type": "issue-comment",
+          "key": "ABC-1",
+          "comment": "10001"
+        },
+        "parameters": {
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Vérifié."
+                  }
+                ]
+              }
+            ]
+          },
+          "visibility": {
+            "type": "role",
+            "value": "Developers"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/rest/api/3/issue/ABC-1/comment/10001",
+        "query": {},
+        "body": {
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Vérifié."
+                  }
+                ]
+              }
+            ]
+          },
+          "visibility": {
+            "type": "role",
+            "value": "Developers"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/rest/api/3/issue/ABC-1/comment/10001",
+        "query": {},
+        "body": {
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Vérifié."
+                  }
+                ]
+              }
+            ]
+          },
+          "visibility": {
+            "type": "role",
+            "value": "Developers"
+          }
+        }
+      },
+      "provider": {
+        "id": "10001",
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié.",
+                  "providerPrivate": "private-field-witness"
+                }
+              ],
+              "providerPrivate": "private-field-witness"
+            }
+          ],
+          "providerPrivate": "private-field-witness"
+        },
+        "visibility": {
+          "type": "role",
+          "value": "Developers",
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "10001",
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié."
+                }
+              ]
+            }
+          ]
+        },
+        "visibility": {
+          "type": "role",
+          "value": "Developers"
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vérifié."
+                }
+              ]
+            }
+          ]
+        },
+        "visibility": {
+          "type": "role",
+          "value": "External"
+        }
+      },
+      "verifyState": {
+        "/visibility/value": "Developers",
+        "/body/content/0/content/0/text": "Vérifié."
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "body": "/body",
+        "visibility": "/visibility"
+      }
+    },
+    "jira.project.get": {
+      "legacy": "project get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.project.get",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/project/ABC",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/project/ABC",
+        "query": {}
+      },
+      "provider": {
+        "id": "10000",
+        "key": "ABC",
+        "name": "Exports",
+        "projectTypeKey": "software",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "10000",
+        "key": "ABC",
+        "name": "Exports",
+        "projectTypeKey": "software"
+      },
+      "foreign": {
+        "id": "10000",
+        "key": "DEF",
+        "name": "Exports",
+        "projectTypeKey": "software",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "key": "/key",
+        "name": "/name",
+        "projectTypeKey": "/projectTypeKey"
+      }
+    },
+    "jira.project.list": {
+      "legacy": "project list",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.project.list",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/project/search",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20,
+          "keys": "ABC"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/project/search",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20,
+          "query": "ABC"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": "10000",
+            "key": "ABC",
+            "name": "Exports",
+            "projectTypeKey": "software",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "10000",
+            "key": "ABC",
+            "name": "Exports",
+            "projectTypeKey": "software"
+          }
+        ]
+      },
+      "foreign": {
+        "values": [
+          {
+            "id": "10000",
+            "key": "DEF",
+            "name": "Exports",
+            "projectTypeKey": "software",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "jira.project.types": {
+      "legacy": "project types",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.project.types",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/createmeta/ABC/issuetypes",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/createmeta/ABC/issuetypes",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "provider": {
+        "issueTypes": [
+          {
+            "id": "10001",
+            "name": "Task",
+            "subtask": false,
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "total": 1,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "10001",
+            "name": "Task",
+            "subtask": false
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/issueTypes"
+      }
+    },
+    "jira.project.create_fields": {
+      "legacy": "project create-fields",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.project.create_fields",
+        "resource": {
+          "type": "project-issue-type",
+          "project": "ABC",
+          "issueType": "10001"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/createmeta/ABC/issuetypes/10001",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/createmeta/ABC/issuetypes/10001",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "provider": {
+        "fields": [
+          {
+            "fieldId": "summary",
+            "name": "Summary",
+            "required": true,
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "total": 1,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "fieldId": "summary",
+            "name": "Summary",
+            "required": true
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/fields"
+      }
+    },
+    "jira.project.components": {
+      "legacy": "project components",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.project.components",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/project/ABC/component",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/project/ABC/component",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": "10001",
+            "name": "Export CSV",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "total": 1,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "10001",
+            "name": "Export CSV"
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "jira.project.versions": {
+      "legacy": "project versions",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.project.versions",
+        "resource": {
+          "type": "project",
+          "project": "ABC"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/project/ABC/version",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/project/ABC/version",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": "10001",
+            "name": "1.0",
+            "released": true,
+            "archived": false,
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "total": 1,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "10001",
+            "name": "1.0",
+            "released": true,
+            "archived": false
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "jira.field.search": {
+      "legacy": "field search",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.field.search",
+        "resource": {
+          "type": "field-catalogue"
+        },
+        "parameters": {
+          "name": "Summary"
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/field/search",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20,
+          "query": "Summary"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/field/search",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20,
+          "query": "Summary"
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": "summary",
+            "name": "Summary",
+            "schema": {
+              "type": "string",
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "summary",
+            "name": "Summary",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "jira.user.me": {
+      "legacy": "user me",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.user.me",
+        "resource": {
+          "type": "self"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/myself",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/myself",
+        "query": {}
+      },
+      "provider": {
+        "accountId": "fixture-account",
+        "displayName": "Camille",
+        "active": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "accountId": "fixture-account",
+        "displayName": "Camille",
+        "active": true
+      },
+      "legacyProjection": {
+        "accountId": "/accountId",
+        "displayName": "/displayName",
+        "active": "/active"
+      }
+    },
+    "jira.user.search": {
+      "legacy": "user search",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.user.search",
+        "resource": {
+          "type": "directory-user",
+          "account": "fixture-account"
+        },
+        "parameters": {
+          "query": "Camille"
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/user/search",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20,
+          "query": "Camille"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/user/search",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20,
+          "query": "Camille"
+        }
+      },
+      "provider": [
+        {
+          "accountId": "fixture-account",
+          "displayName": "Camille",
+          "active": true,
+          "providerPrivate": "private-field-witness"
+        }
+      ],
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "accountId": "fixture-account",
+            "displayName": "Camille",
+            "active": true
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": ""
+      }
+    },
+    "jira.filter.get": {
+      "legacy": "filter get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.filter.get",
+        "resource": {
+          "type": "project-filter",
+          "filter": "10001",
+          "jql": "project = ABC ORDER BY updated DESC"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/filter/10001",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/filter/10001",
+        "query": {}
+      },
+      "provider": {
+        "id": "10001",
+        "name": "Exports",
+        "jql": "project = ABC ORDER BY updated DESC",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "10001",
+        "name": "Exports"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "name": "/name"
+      }
+    },
+    "jira.board.get": {
+      "legacy": "board get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.board.get",
+        "resource": {
+          "type": "board",
+          "board": 42
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/agile/1.0/board/42",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/agile/1.0/board/42",
+        "query": {}
+      },
+      "provider": {
+        "id": 42,
+        "name": "Exports",
+        "type": "scrum",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": 42,
+        "name": "Exports",
+        "type": "scrum"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "name": "/name",
+        "type": "/type"
+      }
+    },
+    "jira.board.issues": {
+      "legacy": "board issues",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.board.issues",
+        "resource": {
+          "type": "board-project",
+          "board": 42,
+          "project": "ABC"
+        },
+        "parameters": {
+          "jql": "project = ABC ORDER BY updated DESC"
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/software/1.0/board/42/issue",
+        "query": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "maxResults": 20,
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/software/1.0/board/42/issue",
+        "query": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "maxResults": 20,
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "provider": {
+        "issues": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done",
+                "providerPrivate": "private-field-witness"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major",
+                "providerPrivate": "private-field-witness"
+              },
+              "project": {
+                "key": "ABC",
+                "providerPrivate": "private-field-witness"
+              },
+              "issuetype": {
+                "name": "Task",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major"
+              },
+              "project": {
+                "key": "ABC"
+              },
+              "issuetype": {
+                "name": "Task"
+              }
+            }
+          }
+        ]
+      },
+      "badParameters": {
+        "jql": "project = DEF ORDER BY updated DESC"
+      },
+      "legacyProjection": {
+        "items": "/issues"
+      }
+    },
+    "jira.board.backlog": {
+      "legacy": "board backlog",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.board.backlog",
+        "resource": {
+          "type": "board-project",
+          "board": 42,
+          "project": "ABC"
+        },
+        "parameters": {
+          "jql": "project = ABC ORDER BY updated DESC"
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/software/1.0/board/42/backlog",
+        "query": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "maxResults": 20,
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/software/1.0/board/42/backlog",
+        "query": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "maxResults": 20,
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "provider": {
+        "issues": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done",
+                "providerPrivate": "private-field-witness"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major",
+                "providerPrivate": "private-field-witness"
+              },
+              "project": {
+                "key": "ABC",
+                "providerPrivate": "private-field-witness"
+              },
+              "issuetype": {
+                "name": "Task",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major"
+              },
+              "project": {
+                "key": "ABC"
+              },
+              "issuetype": {
+                "name": "Task"
+              }
+            }
+          }
+        ]
+      },
+      "badParameters": {
+        "jql": "project = DEF ORDER BY updated DESC"
+      },
+      "legacyProjection": {
+        "items": "/issues"
+      }
+    },
+    "jira.sprint.issues": {
+      "legacy": "sprint issues",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.sprint.issues",
+        "resource": {
+          "type": "sprint-project",
+          "sprint": 13,
+          "project": "ABC"
+        },
+        "parameters": {
+          "jql": "project = ABC ORDER BY updated DESC"
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/software/1.0/sprint/13/issue",
+        "query": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "maxResults": 20,
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/software/1.0/sprint/13/issue",
+        "query": {
+          "jql": "project = ABC ORDER BY updated DESC",
+          "maxResults": 20,
+          "fields": "summary,status,labels,priority,project,issuetype"
+        }
+      },
+      "provider": {
+        "issues": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done",
+                "providerPrivate": "private-field-witness"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major",
+                "providerPrivate": "private-field-witness"
+              },
+              "project": {
+                "key": "ABC",
+                "providerPrivate": "private-field-witness"
+              },
+              "issuetype": {
+                "name": "Task",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "key": "ABC-1",
+            "fields": {
+              "summary": "Export CSV",
+              "status": {
+                "name": "Done"
+              },
+              "labels": [
+                "export"
+              ],
+              "priority": {
+                "name": "Major"
+              },
+              "project": {
+                "key": "ABC"
+              },
+              "issuetype": {
+                "name": "Task"
+              }
+            }
+          }
+        ]
+      },
+      "badParameters": {
+        "jql": "project = DEF ORDER BY updated DESC"
+      },
+      "legacyProjection": {
+        "items": "/issues"
+      }
+    },
+    "jira.sprint.list": {
+      "legacy": "sprint list",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.sprint.list",
+        "resource": {
+          "type": "board",
+          "board": 42
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/agile/1.0/board/42/sprint",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/agile/1.0/board/42/sprint",
+        "query": {
+          "startAt": 0,
+          "maxResults": 20
+        }
+      },
+      "provider": {
+        "values": [
+          {
+            "id": 13,
+            "name": "Iteration 1",
+            "state": "active",
+            "originBoardId": 42,
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "isLast": true,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": 13,
+            "name": "Iteration 1",
+            "state": "active",
+            "originBoardId": 42
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/values"
+      }
+    },
+    "jira.sprint.get": {
+      "legacy": "sprint get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.sprint.get",
+        "resource": {
+          "type": "sprint",
+          "sprint": 13,
+          "board": 42
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/agile/1.0/sprint/13",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/agile/1.0/sprint/13",
+        "query": {}
+      },
+      "provider": {
+        "id": 13,
+        "name": "Iteration 1",
+        "state": "active",
+        "originBoardId": 42,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": 13,
+        "name": "Iteration 1",
+        "state": "active",
+        "originBoardId": 42
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "name": "/name",
+        "state": "/state",
+        "originBoardId": "/originBoardId"
+      }
+    },
+    "jira.sprint.create": {
+      "legacy": "sprint create",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.sprint.create",
+        "resource": {
+          "type": "board",
+          "board": 42
+        },
+        "parameters": {
+          "name": "Iteration 1"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/agile/1.0/sprint",
+        "query": {},
+        "body": {
+          "name": "Iteration 1",
+          "originBoardId": 42
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/agile/1.0/sprint",
+        "query": {},
+        "body": {
+          "name": "Iteration 1",
+          "originBoardId": 42
+        }
+      },
+      "provider": {
+        "id": 13,
+        "name": "Iteration 1",
+        "state": "future",
+        "originBoardId": 42,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "id": 13,
+        "name": "Iteration 1",
+        "state": "future",
+        "originBoardId": 42
+      },
+      "mutation": true,
+      "verifyState": {
+        "/name": "Iteration 1",
+        "/originBoardId": 42
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "name": "/name",
+        "state": "/state",
+        "originBoardId": "/originBoardId"
+      }
+    },
+    "jira.sprint.edit": {
+      "legacy": "sprint edit",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.sprint.edit",
+        "resource": {
+          "type": "sprint",
+          "sprint": 13
+        },
+        "parameters": {
+          "name": "Iteration revue"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/agile/1.0/sprint/13",
+        "query": {},
+        "body": {
+          "name": "Iteration revue"
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/agile/1.0/sprint/13",
+        "query": {},
+        "body": {
+          "name": "Iteration revue"
+        }
+      },
+      "provider": {
+        "id": 13,
+        "name": "Iteration revue",
+        "state": "active",
+        "originBoardId": 42,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": 13,
+        "name": "Iteration revue",
+        "state": "active",
+        "originBoardId": 42
+      },
+      "mutation": true,
+      "verifyState": {
+        "/name": "Iteration revue"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "name": "/name",
+        "state": "/state",
+        "originBoardId": "/originBoardId"
+      }
+    },
+    "jira.worklog.get": {
+      "legacy": "worklog get",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.worklog.get",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1",
+          "issueId": "10010",
+          "worklog": "10002"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/worklog/10002",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1/worklog/10002",
+        "query": {}
+      },
+      "provider": {
+        "id": "10002",
+        "issueId": "10010",
+        "started": "2026-12-08T09:00:00.000+0000",
+        "timeSpentSeconds": 1200,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "10002",
+        "issueId": "10010",
+        "started": "2026-12-08T09:00:00.000+0000",
+        "timeSpentSeconds": 1200
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "issueId": "/issueId",
+        "started": "/started",
+        "timeSpentSeconds": "/timeSpentSeconds"
+      }
+    },
+    "jira.worklog.add": {
+      "legacy": "worklog add",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.worklog.add",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1",
+          "issueId": "10010"
+        },
+        "parameters": {
+          "started": "2026-12-08T09:00:00.000+0000",
+          "timeSpentSeconds": 1200
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/api/3/issue/ABC-1/worklog",
+        "query": {},
+        "body": {
+          "started": "2026-12-08T09:00:00.000+0000",
+          "timeSpentSeconds": 1200
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/api/3/issue/ABC-1/worklog",
+        "query": {},
+        "body": {
+          "started": "2026-12-08T09:00:00.000+0000",
+          "timeSpentSeconds": 1200
+        }
+      },
+      "provider": {
+        "id": "10002",
+        "issueId": "10010",
+        "started": "2026-12-08T09:00:00.000+0000",
+        "timeSpentSeconds": 1200,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "id": "10002",
+        "issueId": "10010",
+        "started": "2026-12-08T09:00:00.000+0000",
+        "timeSpentSeconds": 1200
+      },
+      "mutation": true,
+      "verifyState": {
+        "/timeSpentSeconds": 1200
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "issueId": "/issueId",
+        "started": "/started",
+        "timeSpentSeconds": "/timeSpentSeconds"
+      }
+    },
+    "jira.attachment.list": {
+      "legacy": "attachment list",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.attachment.list",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "fields": "attachment"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/rest/api/3/issue/ABC-1",
+        "query": {
+          "fields": "attachment"
+        }
+      },
+      "provider": {
+        "key": "ABC-1",
+        "fields": {
+          "attachment": [
+            {
+              "id": "10003",
+              "filename": "export.csv",
+              "size": 312,
+              "providerPrivate": "private-field-witness"
+            }
+          ],
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "10003",
+            "filename": "export.csv",
+            "size": 312
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/fields/attachment"
+      }
+    },
+    "jira.request.comment.create": {
+      "legacy": "commentaire de demande Service Management, public ou interne",
+      "call": {
+        "integration": "jira",
+        "operation": "jira.request.comment.create",
+        "resource": {
+          "type": "issue",
+          "key": "ABC-1"
+        },
+        "parameters": {
+          "body": "Vérifié",
+          "public": false
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/rest/servicedeskapi/request/ABC-1/comment",
+        "query": {},
+        "body": {
+          "body": "Vérifié",
+          "public": false
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/rest/servicedeskapi/request/ABC-1/comment",
+        "query": {},
+        "body": {
+          "body": "Vérifié",
+          "public": false
+        }
+      },
+      "provider": {
+        "id": "10035",
+        "body": "Vérifié",
+        "public": false,
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 201,
+      "status": 201,
+      "expected": {
+        "id": "10035",
+        "body": "Vérifié",
+        "public": false
+      },
+      "mutation": true,
+      "badParameters": {
+        "body": "Vérifié",
+        "public": true
+      },
+      "verifyState": {
+        "/public": false,
+        "/body": "Vérifié"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "body": "/body",
+        "public": "/public"
+      }
+    }
+  },
+  "blocked": {
+    "jira.issue.assign": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "jira.issue.transition": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "jira.issue.link": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "jira.watcher.add": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "jira.sprint.move": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "jira.sprint.backlog": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "jira.attachment.upload": "M3 émet des corps JSON. Jira demande multipart/form-data et X-Atlassian-Token.",
+    "jira.attachment.download": "M3 exige une réponse JSON et interdit les redirections. Le téléchargement exige un droit sur la pièce et son ticket.",
+    "jira.comment.list": "Les métadonnées du fournisseur exigent un calcul ou un jeton distinct d’un lien HTTPS absolu de M3.",
+    "jira.worklog.list": "Les métadonnées du fournisseur exigent un calcul ou un jeton distinct d’un lien HTTPS absolu de M3.",
+    "jira.issue.changelog": "Les métadonnées du fournisseur exigent un calcul ou un jeton distinct d’un lien HTTPS absolu de M3.",
+    "jira.issue.description": "Le DAF Jira complet exige une projection sûre des nœuds et attributs imbriqués, y compris les liens.",
+    "jira.issue.links": "M3 ne peut vérifier à la fois le ticket entrant et le ticket sortant pour chaque lien.",
+    "jira.filter.list": "Cette collection de site peut mêler des filtres de projets différents. M3 ne calcule pas leur périmètre JQL.",
+    "jira.board.list": "Un filtre de liste peut cibler le projet mais la réponse ne prouve pas le rattachement de chaque board.",
+    "jira.priority.search": "Le périmètre projet est exprimé par des associations de schémas de priorité, qui exigent un contrôle métier."
+  }
+}

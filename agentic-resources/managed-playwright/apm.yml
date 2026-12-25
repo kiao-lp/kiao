@@ -1,0 +1,9 @@
+{
+  "name": "managed-playwright",
+  "version": "1.0.0",
+  "description": "Playwright · accès contrôlé. Client du courtier HTTP pour playwright.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "apmVersion": "0.39.1",
+  "resources": [
+    {
+      "name": "skill-actlog",
+      "kind": "skill",
+      "skill": "actlog",
+      "path": "agentic-resources/skill-actlog"
+    },
+    {
+      "name": "skill-archdia",
+      "kind": "skill",
+      "skill": "archdia",
+      "path": "agentic-resources/skill-archdia"
+    },
+    {
+      "name": "skill-beautiful-prose",
+      "kind": "skill",
+      "skill": "beautiful-prose",
+      "path": "agentic-resources/skill-beautiful-prose"
+    },
+    {
+      "name": "skill-code-adjacent-architecture",
+      "kind": "skill",
+      "skill": "code-adjacent-architecture",
+      "path": "agentic-resources/skill-code-adjacent-architecture"
+    },
+    {
+      "name": "skill-cropt",
+      "kind": "skill",
+      "skill": "cropt",
+      "path": "agentic-resources/skill-cropt"
+    },
+    {
+      "name": "skill-graph",
+      "kind": "skill",
+      "skill": "graph",
+      "path": "agentic-resources/skill-graph"
+    },
+    {
+      "name": "skill-hybridflow",
+      "kind": "skill",
+      "skill": "hybridflow",
+      "path": "agentic-resources/skill-hybridflow"
+    },
+    {
+      "name": "skill-kiao-agentic-resources",
+      "kind": "skill",
+      "skill": "kiao-agentic-resources",
+      "path": "agentic-resources/skill-kiao-agentic-resources"
+    },
+    {
+      "name": "skill-markdown-anchors",
+      "kind": "skill",
+      "skill": "markdown-anchors",
+      "path": "agentic-resources/skill-markdown-anchors"
+    },
+    {
+      "name": "skill-markdown-metadata",
+      "kind": "skill",
+      "skill": "markdown-metadata",
+      "path": "agentic-resources/skill-markdown-metadata"
+    },
+    {
+      "name": "skill-markdown-passage-link",
+      "kind": "skill",
+      "skill": "markdown-passage-link",
+      "path": "agentic-resources/skill-markdown-passage-link"
+    },
+    {
+      "name": "skill-mindmap",
+      "kind": "skill",
+      "skill": "mindmap",
+      "path": "agentic-resources/skill-mindmap"
+    },
+    {
+      "name": "skill-sharepoint",
+      "kind": "skill",
+      "skill": "sharepoint",
+      "path": "agentic-resources/skill-sharepoint"
+    },
+    {
+      "name": "skill-strategy",
+      "kind": "skill",
+      "skill": "strategy",
+      "path": "agentic-resources/skill-strategy"
+    },
+    {
+      "name": "skill-template-lang",
+      "kind": "skill",
+      "skill": "template-lang",
+      "path": "agentic-resources/skill-template-lang"
+    },
+    {
+      "name": "mcp-kiao",
+      "kind": "mcp",
+      "path": "agentic-resources/mcp-kiao"
+    },
+    {
+      "name": "mcp-files",
+      "kind": "mcp",
+      "path": "agentic-resources/mcp-files"
+    },
+    {
+      "name": "mcp-hybridflow",
+      "kind": "mcp",
+      "path": "agentic-resources/mcp-hybridflow"
+    },
+    {
+      "name": "skill-hexarch",
+      "kind": "skill",
+      "skill": "hexarch",
+      "delivery": "development",
+      "path": "agentic-resources/skill-hexarch"
+    },
+    {
+      "name": "skill-dashboard-plugin",
+      "kind": "skill",
+      "skill": "dashboard-plugin",
+      "delivery": "development",
+      "path": "agentic-resources/skill-dashboard-plugin"
+    },
+    {
+      "name": "mcp-fetch",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-fetch"
+    },
+    {
+      "name": "mcp-duckduckgo",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-duckduckgo"
+    },
+    {
+      "name": "mcp-markitdown",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-markitdown"
+    },
+    {
+      "name": "mcp-papers",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-papers"
+    },
+    {
+      "name": "mcp-playwright",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-playwright"
+    },
+    {
+      "name": "mcp-searxng",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-searxng"
+    },
+    {
+      "name": "mcp-git",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-git"
+    },
+    {
+      "name": "mcp-github",
+      "kind": "mcp",
+      "default": false,
+      "path": "agentic-resources/mcp-github"
+    },
+    {
+      "name": "agent-developer",
+      "kind": "agent",
+      "id": "da10e3cb-5e40-45d2-8dcd-828615e5ebe4",
+      "path": "agentic-resources/agent-developer"
+    },
+    {
+      "name": "agent-equiped-developer",
+      "kind": "agent",
+      "id": "971df7a2-56d9-4257-b5ba-aa6ec5b74f2e",
+      "path": "agentic-resources/agent-equiped-developer"
+    },
+    {
+      "name": "agent-kiao-developer",
+      "kind": "agent",
+      "id": "d5067808-410b-4ee8-b5ba-e8ff14037448",
+      "path": "agentic-resources/agent-kiao-developer"
+    },
+    {
+      "name": "agent-planner-analyst",
+      "kind": "agent",
+      "id": "54c2d812-d803-425d-9a17-4fa7e585a715",
+      "path": "agentic-resources/agent-planner-analyst"
+    },
+    {
+      "name": "managed-asana",
+      "kind": "skill",
+      "skill": "managed-asana",
+      "path": "agentic-resources/managed-asana"
+    },
+    {
+      "name": "managed-azure-key-vault",
+      "kind": "skill",
+      "skill": "managed-azure-key-vault",
+      "path": "agentic-resources/managed-azure-key-vault"
+    },
+    {
+      "name": "managed-azure-speech",
+      "kind": "skill",
+      "skill": "managed-azure-speech",
+      "path": "agentic-resources/managed-azure-speech"
+    },
+    {
+      "name": "managed-bitbucket",
+      "kind": "skill",
+      "skill": "managed-bitbucket",
+      "path": "agentic-resources/managed-bitbucket"
+    },
+    {
+      "name": "managed-confluence",
+      "kind": "skill",
+      "skill": "managed-confluence",
+      "path": "agentic-resources/managed-confluence"
+    },
+    {
+      "name": "managed-duckduckgo",
+      "kind": "skill",
+      "skill": "managed-duckduckgo",
+      "path": "agentic-resources/managed-duckduckgo"
+    },
+    {
+      "name": "managed-fetch",
+      "kind": "skill",
+      "skill": "managed-fetch",
+      "path": "agentic-resources/managed-fetch"
+    },
+    {
+      "name": "managed-ghcr",
+      "kind": "skill",
+      "skill": "managed-ghcr",
+      "path": "agentic-resources/managed-ghcr"
+    },
+    {
+      "name": "managed-git-ssh",
+      "kind": "skill",
+      "skill": "managed-git-ssh",
+      "path": "agentic-resources/managed-git-ssh"
+    },
+    {
+      "name": "managed-github",
+      "kind": "skill",
+      "skill": "managed-github",
+      "path": "agentic-resources/managed-github"
+    },
+    {
+      "name": "managed-google-downloads",
+      "kind": "skill",
+      "skill": "managed-google-downloads",
+      "path": "agentic-resources/managed-google-downloads"
+    },
+    {
+      "name": "managed-google-speech",
+      "kind": "skill",
+      "skill": "managed-google-speech",
+      "path": "agentic-resources/managed-google-speech"
+    },
+    {
+      "name": "managed-jira",
+      "kind": "skill",
+      "skill": "managed-jira",
+      "path": "agentic-resources/managed-jira"
+    },
+    {
+      "name": "managed-markitdown",
+      "kind": "skill",
+      "skill": "managed-markitdown",
+      "path": "agentic-resources/managed-markitdown"
+    },
+    {
+      "name": "managed-openai-responses",
+      "kind": "skill",
+      "skill": "managed-openai-responses",
+      "path": "agentic-resources/managed-openai-responses"
+    },
+    {
+      "name": "managed-papers",
+      "kind": "skill",
+      "skill": "managed-papers",
+      "path": "agentic-resources/managed-papers"
+    },
+    {
+      "name": "managed-playwright",
+      "kind": "skill",
+      "skill": "managed-playwright",
+      "path": "agentic-resources/managed-playwright"
+    },
+    {
+      "name": "managed-searxng",
+      "kind": "skill",
+      "skill": "managed-searxng",
+      "path": "agentic-resources/managed-searxng"
+    },
+    {
+      "name": "managed-sharepoint",
+      "kind": "skill",
+      "skill": "managed-sharepoint",
+      "path": "agentic-resources/managed-sharepoint"
+    },
+    {
+      "name": "managed-vps-deploy",
+      "kind": "skill",
+      "skill": "managed-vps-deploy",
+      "path": "agentic-resources/managed-vps-deploy"
+    },
+    {
+      "name": "managed-xray",
+      "kind": "skill",
+      "skill": "managed-xray",
+      "path": "agentic-resources/managed-xray"
+    },
+    {
+      "name": "agent-managed-pilote",
+      "kind": "agent",
+      "id": "25c581c2-7870-5631-94d8-c2545ffb0062",
+      "path": "agentic-resources/agent-managed-pilote"
+    }
+  ]
+}

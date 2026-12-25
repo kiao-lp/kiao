@@ -1,0 +1,43 @@
+# Local Semgrep CE rules. No source, findings or metrics are sent to the registry.
+rules:
+  - id: go-tls-verification-disabled
+    languages: [go]
+    severity: ERROR
+    message: Vérifier la validation du certificat du serveur.
+    pattern-either:
+      - pattern: "tls.Config{..., InsecureSkipVerify: true, ...}"
+      - pattern: $CFG.InsecureSkipVerify = true
+  - id: go-shell-concatenation
+    languages: [go]
+    severity: ERROR
+    message: Vérifier les données concaténées dans une commande shell.
+    patterns:
+      - pattern-either:
+          - pattern: exec.Command($SH, "-c", $X + $Y, ...)
+          - pattern: exec.CommandContext($CTX, $SH, "-c", $X + $Y, ...)
+      - metavariable-regex:
+          metavariable: $SH
+          regex: '.*(ba)?sh"'
+  - id: node-tls-verification-disabled
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Vérifier la validation des certificats TLS.
+    pattern-either:
+      - pattern: "({..., rejectUnauthorized: false, ...})"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+  - id: browser-executable-input
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Vérifier le passage de données du navigateur à un interpréteur ou au DOM.
+    mode: taint
+    pattern-sources:
+      - pattern: window.location.search
+      - pattern: window.location.hash
+      - pattern: document.URL
+      - pattern: document.cookie
+    pattern-sinks:
+      - pattern: eval(...)
+      - pattern: $EL.innerHTML = $VALUE
+      - pattern: document.write(...)
+    pattern-sanitizers:
+      - pattern: DOMPurify.sanitize(...)

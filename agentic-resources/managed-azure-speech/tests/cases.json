@@ -1,0 +1,45 @@
+[
+  {
+    "integration": "azure-speech",
+    "operation": "azure_speech.speech.synthesize",
+    "resource": {
+      "type": "utterance",
+      "id": "export-fr"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "utterance",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/speech/synthesize/export-fr",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-azure-speech",
+    "token": true,
+    "gateway": true,
+    "description": "Synthétiser un texte accordé avec une voix fixée.",
+    "expected": {
+      "id": "export-fr",
+      "audio": "cmVjZXR0ZQ==",
+      "format": "mp3",
+      "voice": "fr-FR-DeniseNeural"
+    },
+    "provider": {
+      "id": "export-fr",
+      "audio": "cmVjZXR0ZQ==",
+      "format": "mp3",
+      "voice": "fr-FR-DeniseNeural",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "audio": "cmVjZXR0ZQ==",
+      "format": "mp3",
+      "voice": "fr-FR-DeniseNeural",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

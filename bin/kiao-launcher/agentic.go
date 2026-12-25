@@ -1,0 +1,4 @@
+package main
+
+const agenticURLEnv = "KIAO_AGENTIC_RESOURCE_MANAGER_URL"
+const agenticTokenEnv = "KIAO_AGENTIC_RESOURCE_MANAGER_SERVICE_TOKEN"

@@ -1,0 +1,39 @@
+[
+  {
+    "integration": "ghcr",
+    "operation": "ghcr.image.push",
+    "resource": {
+      "type": "image",
+      "id": "team-app-v1.2.3"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "image",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/image/push/team-app-v1.2.3",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-ghcr",
+    "token": true,
+    "gateway": true,
+    "description": "Publier l’image préparée et le tag accordé.",
+    "expected": {
+      "id": "team-app-v1.2.3",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "provider": {
+      "id": "team-app-v1.2.3",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

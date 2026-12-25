@@ -1,0 +1,18 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "openai-responses",
+      "operation": "openai_responses.turn.stream",
+      "resource": {
+        "type": "turn",
+        "id": "recette"
+      },
+      "parameters": {}
+    }
+  ]
+}

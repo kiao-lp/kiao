@@ -1,0 +1,17 @@
+{
+  "routes": {
+    "GET /v1/read/team-app": {
+      "id": "team-app",
+      "action": "read",
+      "remote": "ssh://git@git.example.org/team/app.git"
+    },
+    "POST /v1/write/team-app-release": {
+      "id": "team-app-release",
+      "action": "write",
+      "remote": "ssh://git@git.example.org/team/app.git",
+      "commit": "1111111111111111111111111111111111111111",
+      "ref": "refs/tags/v1.2.3",
+      "checkout": "/srv/courtier/app"
+    }
+  }
+}

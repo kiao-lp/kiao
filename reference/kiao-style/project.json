@@ -1,0 +1,18 @@
+{
+  "name": "kiao-style",
+  "projectType": "library",
+  "targets": {
+    "install": {
+      "command": "npm install --no-audit --no-fund",
+      "options": { "cwd": "reference/kiao-style" }
+    },
+    "build": {
+      "dependsOn": ["install"],
+      "command": "npm run build",
+      "options": { "cwd": "reference/kiao-style" },
+      "cache": true,
+      "inputs": ["referenceBuild"],
+      "outputs": ["{projectRoot}/dist"]
+    }
+  }
+}

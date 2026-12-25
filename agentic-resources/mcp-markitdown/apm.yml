@@ -1,0 +1,26 @@
+{
+  "name": "mcp-markitdown",
+  "version": "1.0.0",
+  "description": "markitdown MCP configuration, 0.0.1a8",
+  "targets": [
+    "codex",
+    "claude"
+  ],
+  "dependencies": {
+    "mcp": [
+      {
+        "name": "markitdown",
+        "registry": false,
+        "transport": "stdio",
+        "command": "uvx",
+        "args": [
+          "--with",
+          "azure-ai-contentunderstanding>=1.2.0b1",
+          "--from",
+          "markitdown-mcp==0.0.1a8",
+          "markitdown-mcp"
+        ]
+      }
+    ]
+  }
+}
