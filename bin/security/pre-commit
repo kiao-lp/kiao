@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+# kiao-security — checks staged file sizes and scans staged diffs for secrets.
+import json
+import os
+from pathlib import PurePosixPath
+import subprocess
+import sys
+
+BLOCK = {
+    "private-key", "gcp-service-account", "github-pat", "github-fine-grained-pat",
+    "github-oauth", "github-app-token", "github-refresh-token", "gitlab-pat",
+    "openai-api-key", "anthropic-api-key", "slack-bot-token", "slack-user-token",
+    "azure-ad-client-secret", "stripe-access-token", "npm-access-token",
+}
+
+SOURCE_EXTENSIONS = {
+    ".go", ".ts", ".tsx", ".js", ".cjs", ".py", ".sh", ".css", ".sql",
+    ".graphql", ".html", ".zsh", ".ps1",
+}
+BYTES_PER_KIB = 1024
+SOURCE_LIMIT = 50 * BYTES_PER_KIB
+TEST_LIMIT = 90 * BYTES_PER_KIB
+
+
+def size_limit(path):
+    file = PurePosixPath(path)
+    if file.suffix not in SOURCE_EXTENSIONS:
+        return None
+    name = file.name
+    directories = file.parts[:-1]
+    if (name.endswith("_test.go") or ".test." in name or ".spec." in name
+            or (name.startswith("test_") and file.suffix == ".py")
+            or "tests" in directories or "testdata" in directories):
+        return TEST_LIMIT
+    return SOURCE_LIMIT
+
+
+def check_staged_sizes():
+    # Treat renames as additions at the destination and deletions at the source.
+    diff = subprocess.run(
+        ["git", "diff", "--cached", "--raw", "-z", "--no-abbrev", "--no-renames",
+         "--no-relative", "--diff-filter=AMT"],
+        capture_output=True, check=True, timeout=12,
+    )
+    fields = diff.stdout.split(b"\0")[:-1]
+    files = []
+    for metadata, raw_path in zip(fields[::2], fields[1::2], strict=True):
+        _, mode, _, object_id, _ = metadata.split()
+        if mode == b"160000":  # Submodule
+            continue
+        path = os.fsdecode(raw_path)
+        limit = size_limit(path)
+        if limit is not None:
+            files.append((path, object_id, limit))
+    if not files:
+        return
+
+    sizes = subprocess.run(
+        ["git", "cat-file", "--batch-check=%(objectsize)"],
+        input=b"\n".join(object_id for _, object_id, _ in files) + b"\n",
+        capture_output=True, check=True, timeout=12,
+    )
+    for (path, _, limit), object_size in zip(files, sizes.stdout.splitlines(), strict=True):
+        size = int(object_size)
+        if size > limit:
+            print(f"Avertissement de taille · {path!r} · {size} octets "
+                  f"(seuil de {limit // BYTES_PER_KIB} Ko).",
+                  file=sys.stderr)
+
+
+def check():
+    result = subprocess.run(["gitleaks", "git", "--pre-commit", "--staged", "--exit-code=42",
+                             "--redact=100", "--no-banner", "--no-color", "--log-level=error",
+                             "--report-format=json", "--report-path=-"],
+                            capture_output=True, timeout=12)
+    if result.returncode == 0:
+        return 0
+    if result.returncode != 42:
+        raise RuntimeError()
+    blocked = False
+    for match in json.loads(result.stdout):
+        rule = match["RuleID"]
+        blocked |= rule in BLOCK
+        print(f"Gitleaks · {rule} · {match['File']!r}, ligne {int(match['StartLine'])}", file=sys.stderr)
+    if blocked:
+        print("Secret probable. Retirez-le de l’index avant de refaire le commit.", file=sys.stderr)
+    else:
+        print("Valeur à vérifier. Le commit reste autorisé.", file=sys.stderr)
+    return int(blocked)
+
+
+try:
+    check_staged_sizes()
+except (OSError, subprocess.SubprocessError, ValueError):
+    print("Contrôle de taille indisponible.", file=sys.stderr)
+
+try:
+    sys.exit(check())
+except Exception:
+    if "--check" in sys.argv:
+        print("Gitleaks indisponible.", file=sys.stderr)
+        sys.exit(2)
+    print("Gitleaks indisponible. Le commit reste autorisé sans contrôle.", file=sys.stderr)

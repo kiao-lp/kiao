@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "TaskResource": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "task"
+        },
+        "gid": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        }
+      },
+      "required": [
+        "type",
+        "gid"
+      ],
+      "additionalProperties": false
+    },
+    "PublicTask": {
+      "type": "object",
+      "properties": {
+        "gid": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "gid",
+        "name",
+        "completed"
+      ],
+      "additionalProperties": false
+    },
+    "ProviderResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "gid": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "completed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "gid",
+            "name",
+            "completed"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

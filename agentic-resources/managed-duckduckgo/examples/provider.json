@@ -1,0 +1,16 @@
+{
+  "routes": {
+    "GET /v1/search/documentation": {
+      "id": "documentation",
+      "action": "search",
+      "query": "documentation",
+      "region": "fr-fr",
+      "limit": 10
+    },
+    "GET /v1/result/read/documentation-a": {
+      "id": "documentation-a",
+      "action": "read",
+      "url": "https://example.org/docs"
+    }
+  }
+}

@@ -1,0 +1,6343 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "courtier-papers",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/search_papers/{id}": {
+      "get": {
+        "operationId": "papers.search_papers",
+        "description": "search papers",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_arxiv/{id}": {
+      "get": {
+        "operationId": "papers.search_arxiv",
+        "description": "search arxiv",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_pubmed/{id}": {
+      "get": {
+        "operationId": "papers.search_pubmed",
+        "description": "search pubmed",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_biorxiv/{id}": {
+      "get": {
+        "operationId": "papers.search_biorxiv",
+        "description": "search biorxiv",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_medrxiv/{id}": {
+      "get": {
+        "operationId": "papers.search_medrxiv",
+        "description": "search medrxiv",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_google_scholar/{id}": {
+      "get": {
+        "operationId": "papers.search_google_scholar",
+        "description": "search google scholar",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_iacr/{id}": {
+      "get": {
+        "operationId": "papers.search_iacr",
+        "description": "search iacr",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_semantic/{id}": {
+      "get": {
+        "operationId": "papers.search_semantic",
+        "description": "search semantic",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_crossref/{id}": {
+      "get": {
+        "operationId": "papers.search_crossref",
+        "description": "search crossref",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_openalex/{id}": {
+      "get": {
+        "operationId": "papers.search_openalex",
+        "description": "search openalex",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_pmc/{id}": {
+      "get": {
+        "operationId": "papers.search_pmc",
+        "description": "search pmc",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_core/{id}": {
+      "get": {
+        "operationId": "papers.search_core",
+        "description": "search core",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_europepmc/{id}": {
+      "get": {
+        "operationId": "papers.search_europepmc",
+        "description": "search europepmc",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_dblp/{id}": {
+      "get": {
+        "operationId": "papers.search_dblp",
+        "description": "search dblp",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_openaire/{id}": {
+      "get": {
+        "operationId": "papers.search_openaire",
+        "description": "search openaire",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_citeseerx/{id}": {
+      "get": {
+        "operationId": "papers.search_citeseerx",
+        "description": "search citeseerx",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_doaj/{id}": {
+      "get": {
+        "operationId": "papers.search_doaj",
+        "description": "search doaj",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_base/{id}": {
+      "get": {
+        "operationId": "papers.search_base",
+        "description": "search base",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_zenodo/{id}": {
+      "get": {
+        "operationId": "papers.search_zenodo",
+        "description": "search zenodo",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_hal/{id}": {
+      "get": {
+        "operationId": "papers.search_hal",
+        "description": "search hal",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_ssrn/{id}": {
+      "get": {
+        "operationId": "papers.search_ssrn",
+        "description": "search ssrn",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_unpaywall/{id}": {
+      "get": {
+        "operationId": "papers.search_unpaywall",
+        "description": "search unpaywall",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/get_crossref_paper_by_doi/{id}": {
+      "get": {
+        "operationId": "papers.get_crossref_paper_by_doi",
+        "description": "get crossref paper by doi",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "paper": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string",
+                          "maxLength": 32768
+                        },
+                        "id": {
+                          "type": "string",
+                          "maxLength": 32768
+                        },
+                        "title": {
+                          "type": "string",
+                          "maxLength": 32768
+                        },
+                        "doi": {
+                          "type": "string",
+                          "maxLength": 32768
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "id",
+                        "title",
+                        "doi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "paper"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_arxiv_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_arxiv_paper",
+        "description": "read arxiv paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_pubmed_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_pubmed_paper",
+        "description": "read pubmed paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_biorxiv_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_biorxiv_paper",
+        "description": "read biorxiv paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_medrxiv_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_medrxiv_paper",
+        "description": "read medrxiv paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_iacr_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_iacr_paper",
+        "description": "read iacr paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_semantic_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_semantic_paper",
+        "description": "read semantic paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_crossref_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_crossref_paper",
+        "description": "read crossref paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_dblp_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_dblp_paper",
+        "description": "read dblp paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_openaire_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_openaire_paper",
+        "description": "read openaire paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_citeseerx_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_citeseerx_paper",
+        "description": "read citeseerx paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_doaj_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_doaj_paper",
+        "description": "read doaj paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_base_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_base_paper",
+        "description": "read base paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_zenodo_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_zenodo_paper",
+        "description": "read zenodo paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_hal_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_hal_paper",
+        "description": "read hal paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_ssrn_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_ssrn_paper",
+        "description": "read ssrn paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_openalex_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_openalex_paper",
+        "description": "read openalex paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_arxiv/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_arxiv",
+        "description": "download arxiv",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_pubmed/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_pubmed",
+        "description": "download pubmed",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_biorxiv/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_biorxiv",
+        "description": "download biorxiv",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_medrxiv/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_medrxiv",
+        "description": "download medrxiv",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_iacr/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_iacr",
+        "description": "download iacr",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_semantic/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_semantic",
+        "description": "download semantic",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_crossref/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_crossref",
+        "description": "download crossref",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_scihub/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_scihub",
+        "description": "download scihub",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_with_fallback/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_with_fallback",
+        "description": "download with fallback",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_dblp/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_dblp",
+        "description": "download dblp",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_openaire/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_openaire",
+        "description": "download openaire",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_citeseerx/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_citeseerx",
+        "description": "download citeseerx",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_doaj/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_doaj",
+        "description": "download doaj",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_base/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_base",
+        "description": "download base",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_zenodo/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_zenodo",
+        "description": "download zenodo",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_hal/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_hal",
+        "description": "download hal",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_ssrn/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_ssrn",
+        "description": "download ssrn",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_openalex/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_openalex",
+        "description": "download openalex",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_ieee/{id}": {
+      "get": {
+        "operationId": "papers.search_ieee",
+        "description": "search ieee",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_ieee/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_ieee",
+        "description": "download ieee",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_ieee_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_ieee_paper",
+        "description": "read ieee paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search_acm/{id}": {
+      "get": {
+        "operationId": "papers.search_acm",
+        "description": "search acm",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "papers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "id": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 32768
+                          },
+                          "doi": {
+                            "type": "string",
+                            "maxLength": 32768
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id",
+                          "title",
+                          "doi"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "papers"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/download_acm/{id}/{sha256}": {
+      "get": {
+        "operationId": "papers.download_acm",
+        "description": "download acm",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/read_acm_paper/{id}": {
+      "get": {
+        "operationId": "papers.read_acm_paper",
+        "description": "read acm paper",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "search_papersResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_papersPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_arxivResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_arxivPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_pubmedResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_pubmedPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_biorxivResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_biorxivPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_medrxivResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_medrxivPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_google_scholarResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_google_scholarPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_iacrResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_iacrPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_semanticResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_semanticPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_crossrefResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_crossrefPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_openalexResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_openalexPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_pmcResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_pmcPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_coreResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_corePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_europepmcResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_europepmcPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_dblpResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_dblpPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_openaireResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_openairePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_citeseerxResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_citeseerxPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_doajResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_doajPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_baseResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_basePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_zenodoResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_zenodoPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_halResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_halPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_ssrnResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_ssrnPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "search_unpaywallResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_unpaywallPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "get_crossref_paper_by_doiResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "get_crossref_paper_by_doiPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "paper": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "maxLength": 32768
+              },
+              "id": {
+                "type": "string",
+                "maxLength": 32768
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 32768
+              },
+              "doi": {
+                "type": "string",
+                "maxLength": 32768
+              }
+            },
+            "required": [
+              "source",
+              "id",
+              "title",
+              "doi"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "paper"
+        ],
+        "additionalProperties": false
+      },
+      "read_arxiv_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_arxiv_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_pubmed_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_pubmed_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_biorxiv_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_biorxiv_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_medrxiv_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_medrxiv_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_iacr_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_iacr_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_semantic_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_semantic_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_crossref_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_crossref_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_dblp_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_dblp_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_openaire_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_openaire_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_citeseerx_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_citeseerx_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_doaj_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_doaj_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_base_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_base_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_zenodo_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_zenodo_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_hal_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_hal_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_ssrn_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_ssrn_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "read_openalex_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_openalex_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "download_arxivResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_pubmedResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_biorxivResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_medrxivResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_iacrResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_semanticResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_crossrefResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_scihubResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_with_fallbackResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_dblpResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_openaireResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_citeseerxResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_doajResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_baseResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_zenodoResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_halResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_ssrnResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "download_openalexResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "search_ieeeResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_ieeePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "download_ieeeResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "read_ieee_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_ieee_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "search_acmResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "search"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "search_acmPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 32768
+                },
+                "doi": {
+                  "type": "string",
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "doi"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "id",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "download_acmResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "read_acm_paperResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "paper"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "read_acm_paperPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

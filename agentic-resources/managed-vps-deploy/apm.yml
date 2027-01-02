@@ -1,0 +1,9 @@
+{
+  "name": "managed-vps-deploy",
+  "version": "1.0.0",
+  "description": "VPS Deploy · accès contrôlé. Client du courtier HTTP pour vps_deploy.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

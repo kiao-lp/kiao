@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "integration": "vps-deploy",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "vps_deploy.database.backup": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/database_backupResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "vps-deploy",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "version": "/version",
+            "state": "/state"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/database_backupPublic"
+        }
+      }
+    },
+    "vps_deploy.release.stage": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/release_stageResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "vps-deploy",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "version": "/version",
+            "state": "/state"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/release_stagePublic"
+        }
+      }
+    },
+    "vps_deploy.release.install": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/release_installResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "vps-deploy",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "version": "/version",
+            "state": "/state"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/release_installPublic"
+        }
+      }
+    }
+  }
+}

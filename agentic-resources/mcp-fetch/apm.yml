@@ -1,0 +1,1 @@
+{"name": "mcp-fetch", "version": "1.0.1", "description": "fetch MCP configuration, 2026.12.25", "targets": ["codex", "claude"], "dependencies": {"mcp": [{"name": "fetch", "registry": false, "transport": "stdio", "command": "uvx", "args": ["--from", "mcp-server-fetch==2026.12.25", "mcp-server-fetch"]}]}}

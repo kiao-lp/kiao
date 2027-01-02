@@ -1,0 +1,58 @@
+.kiao-compact-form {
+    --kiao-form-gap: var(--kiao-compact-gap);
+    --kiao-form-control-height: var(--kiao-compact-control-height);
+    --kiao-form-line-height: var(--kiao-compact-line-height);
+    --kiao-form-padding-inline: var(--kiao-compact-padding-inline);
+}
+
+.kiao-compact-form :is(.kiao-form-stack, .kiao-form-row) {
+    display: flex;
+    gap: var(--kiao-form-gap);
+    min-inline-size: 0;
+}
+
+.kiao-compact-form .kiao-form-stack {
+    flex-direction: column;
+}
+
+.kiao-compact-form .kiao-form-row {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* For inputs with a prefix or suffix, size the visible border box. */
+.kiao-compact-form :is(
+    input.ant-input:not(.ant-input-affix-wrapper > input),
+    .ant-input-affix-wrapper:has(> input.ant-input),
+    .kiao-form-control
+) {
+    box-sizing: border-box;
+    block-size: var(--kiao-form-control-height);
+    padding-block: 0;
+    padding-inline: var(--kiao-form-padding-inline);
+    line-height: var(--kiao-form-line-height);
+}
+
+/* Ant Design v6 uses these variables for the trigger's box and text alignment. */
+.kiao-compact-form .ant-select {
+    --ant-select-height: var(--kiao-form-control-height);
+    --ant-select-line-height: var(--kiao-form-line-height);
+    --ant-select-font-height: var(--kiao-form-line-height);
+    --ant-select-padding-horizontal: var(--kiao-form-padding-inline);
+    min-block-size: var(--ant-select-height);
+}
+
+.kiao-compact-form .ant-select-single {
+    block-size: var(--ant-select-height);
+}
+
+.kiao-compact-form .ant-select-suffix {
+    font-size: 9px;
+}
+
+.kiao-compact-form textarea.kiao-form-autosize {
+    min-block-size: var(--kiao-form-control-height);
+    padding-block: calc((var(--kiao-form-control-height) - var(--kiao-form-line-height) - 2px) / 2);
+    padding-inline: var(--kiao-form-padding-inline);
+    line-height: var(--kiao-form-line-height);
+}

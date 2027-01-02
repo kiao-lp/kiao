@@ -1,0 +1,19 @@
+{
+  "name": "kiao",
+  "targets": {
+    "security": {
+      "command": "python3 -B bin/security",
+      "cache": false
+    },
+    "shared": {
+      "executor": "nx:noop",
+      "dependsOn": [
+        "worker:build",
+        "hybridflow-store:build",
+        "agentic-resource-manager:build",
+        "kiao-mcp:stage",
+        "dashboard:install"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+name: agent-equiped-developer
+version: 1.0.3
+description: Develops software and maintains repository documentation with KIAO service
+  integrations.
+targets:
+- codex
+- claude
+dependencies:
+  apm:
+  - path: ../agent-developer
+  - path: ../agent-kiao-developer/.apm/skills/kiao-documentation
+  - path: ../agent-kiao-developer/.apm/skills/kiao-hybridflow-development
+  - alias: managed-jira
+    path: ../managed-jira
+  - alias: managed-confluence
+    path: ../managed-confluence
+  - alias: managed-xray
+    path: ../managed-xray
+  - alias: managed-asana
+    path: ../managed-asana
+  - alias: managed-sharepoint
+    path: ../managed-sharepoint
+  - alias: managed-bitbucket
+    path: ../managed-bitbucket

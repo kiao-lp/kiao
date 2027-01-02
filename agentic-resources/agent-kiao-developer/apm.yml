@@ -1,0 +1,10 @@
+dependencies:
+  apm:
+  - path: ../agent-developer
+description: Develops KIAO and maintains its repository documentation and agentic
+  resources.
+name: agent-kiao-developer
+targets:
+- codex
+- claude
+version: 1.0.9

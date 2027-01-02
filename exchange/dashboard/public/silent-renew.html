@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Renewing session</title>
+</head>
+<body>
+    <script>
+        // A dedicated prompt=none callback avoids booting a second Dashboard in the iframe,
+        // where it would share the tab's sessionStorage.
+        // Relay the full URL using the same-origin AbstractChildWindow protocol in oidc-client-ts.
+        // The parent checks the source marker and validates state.
+        try {
+            window.parent.postMessage(
+                { source: 'oidc-client', url: window.location.href, keepOpen: false },
+                window.location.origin,
+            );
+        } catch (e) {
+        }
+    </script>
+</body>
+</html>

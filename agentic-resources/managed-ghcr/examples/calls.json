@@ -1,0 +1,18 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "ghcr",
+      "operation": "ghcr.image.push",
+      "resource": {
+        "type": "image",
+        "id": "team-app-v1.2.3"
+      },
+      "parameters": {}
+    }
+  ]
+}

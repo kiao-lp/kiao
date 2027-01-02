@@ -1,0 +1,122 @@
+[
+  {
+    "integration": "vps-deploy",
+    "operation": "vps_deploy.database.backup",
+    "resource": {
+      "type": "deployment",
+      "id": "recette-v1.2.3"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "deployment",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/database/backup/recette-v1.2.3",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-vps-deploy",
+    "token": true,
+    "gateway": true,
+    "description": "Exécuter l’étape nommée sur le lot de livraison accordé.",
+    "expected": {
+      "id": "recette-v1.2.3",
+      "version": "1.2.3",
+      "state": "saved"
+    },
+    "provider": {
+      "id": "recette-v1.2.3",
+      "version": "1.2.3",
+      "state": "saved",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "version": "1.2.3",
+      "state": "saved",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "vps-deploy",
+    "operation": "vps_deploy.release.stage",
+    "resource": {
+      "type": "deployment",
+      "id": "recette-v1.2.3"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "deployment",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/release/stage/recette-v1.2.3",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-vps-deploy",
+    "token": true,
+    "gateway": true,
+    "description": "Exécuter l’étape nommée sur le lot de livraison accordé.",
+    "expected": {
+      "id": "recette-v1.2.3",
+      "version": "1.2.3",
+      "state": "staged"
+    },
+    "provider": {
+      "id": "recette-v1.2.3",
+      "version": "1.2.3",
+      "state": "staged",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "version": "1.2.3",
+      "state": "staged",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "vps-deploy",
+    "operation": "vps_deploy.release.install",
+    "resource": {
+      "type": "deployment",
+      "id": "recette-v1.2.3"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "deployment",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/release/install/recette-v1.2.3",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-vps-deploy",
+    "token": true,
+    "gateway": true,
+    "description": "Exécuter l’étape nommée sur le lot de livraison accordé.",
+    "expected": {
+      "id": "recette-v1.2.3",
+      "version": "1.2.3",
+      "state": "installed"
+    },
+    "provider": {
+      "id": "recette-v1.2.3",
+      "version": "1.2.3",
+      "state": "installed",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "version": "1.2.3",
+      "state": "installed",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

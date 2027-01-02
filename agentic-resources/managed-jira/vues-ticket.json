@@ -1,0 +1,156 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier jira",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "jiraBasic": []
+    }
+  ],
+  "paths": {
+    "/rest/api/3/issue/{key}": {
+      "get": {
+        "operationId": "jira.issue.details",
+        "summary": "issue get --fields <champs métier approuvés>",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "status": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "labels": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "maxItems": 20
+                        },
+                        "priority": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "project": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "key": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "key"
+                          ]
+                        },
+                        "issuetype": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "status",
+                        "labels",
+                        "priority",
+                        "project",
+                        "issuetype"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fields"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "summary,status,labels,priority,project,issuetype"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "jiraBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}

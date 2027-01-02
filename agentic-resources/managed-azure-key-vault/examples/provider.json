@@ -1,0 +1,28 @@
+{
+  "routes": {
+    "POST /v1/release/prepare/release": {
+      "id": "release",
+      "action": "prepare",
+      "vault": "vault-recette",
+      "version": "1.2.3",
+      "references": {
+        "SERVICE_SECRET": "service-secret"
+      },
+      "argv": [
+        "/srv/courtier/bin/prepare-release"
+      ]
+    },
+    "POST /v1/services/prepare/services": {
+      "id": "services",
+      "action": "prepare",
+      "vault": "vault-recette",
+      "version": "1.2.3",
+      "references": {
+        "SERVICE_SECRET": "service-secret"
+      },
+      "argv": [
+        "/srv/courtier/bin/prepare-services"
+      ]
+    }
+  }
+}

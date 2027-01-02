@@ -1,0 +1,16 @@
+{
+  "name": "hybridflow-store",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "command": "./operation/hybridflow-store/build.sh",
+      "cache": false,
+      "outputs": ["{projectRoot}/hybridflow-store"]
+    },
+    "native": {
+      "command": "./bin/build-native.sh hybridflow-store",
+      "cache": false,
+      "outputs": ["{workspaceRoot}/dist/kiao-executable/bin/hybridflow-store"]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "managed-duckduckgo",
+  "version": "1.0.0",
+  "description": "DuckDuckGo · accès contrôlé. Client du courtier HTTP pour duckduckgo.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "asana",
+      "operation": "asana.task.get",
+      "resource": {
+        "type": "task",
+        "gid": "12001"
+      },
+      "parameters": {}
+    }
+  ]
+}

@@ -1,0 +1,1669 @@
+{
+  "schemaVersion": 1,
+  "integration": "bitbucket",
+  "contracts": [
+    "openapi.json",
+    "etat-pr.json",
+    "r2.openapi.json",
+    "r2.revision.openapi.json",
+    "r2.download.openapi.json",
+    "r2.merge.openapi.json",
+    "r2.aggregate.openapi.json"
+  ],
+  "operations": {
+    "bitbucket.workspace.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/workspace_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "slug": "/slug",
+            "name": "/name"
+          },
+          "publicSchema": "schemas.json#/$defs/workspace_get_result",
+          "requireEqual": [
+            {
+              "body": "/slug",
+              "resource": "/workspace"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.workspace.members": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/workspace_members_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/workspace_members_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.workspace.projects": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/workspace_projects_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/workspace_projects_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.repo.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/repo_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "full_name": "/full_name",
+            "mainbranch": "/mainbranch",
+            "project": "/project",
+            "is_private": "/is_private"
+          },
+          "publicSchema": "schemas.json#/$defs/repo_get_result",
+          "requireEqual": [
+            {
+              "body": "/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.repo.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/repo_list_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "query.pagelen": {
+          "const": 10
+        },
+        "query.q": {
+          "fromParameters": "/q"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/repo_list_result",
+          "requireEachEqual": [
+            {
+              "items": "/values",
+              "field": "/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.branch.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/branch_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.ref": {
+          "fromResource": "/ref"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "name": "/name",
+            "target": "/target"
+          },
+          "publicSchema": "schemas.json#/$defs/branch_get_result",
+          "requireEqual": [
+            {
+              "body": "/name",
+              "resource": "/ref"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.branch.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/branch_list_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/branch_list_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.tag.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/tag_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.ref": {
+          "fromResource": "/ref"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "name": "/name",
+            "target": "/target"
+          },
+          "publicSchema": "schemas.json#/$defs/tag_get_result",
+          "requireEqual": [
+            {
+              "body": "/name",
+              "resource": "/ref"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.tag.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/tag_list_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/tag_list_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.commit.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/commit_list_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/commit_list_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.commit.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/commit_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.commit": {
+          "fromResource": "/commit"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "hash": "/hash",
+            "summary": "/summary",
+            "date": "/date",
+            "message": "/message"
+          },
+          "publicSchema": "schemas.json#/$defs/commit_get_result",
+          "requireEqual": [
+            {
+              "body": "/hash",
+              "resource": "/commit"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.commit.statuses": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/commit_statuses_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.commit": {
+          "fromResource": "/commit"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/commit_statuses_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.pr.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_list_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "query.pagelen": {
+          "const": 10
+        },
+        "query.sort": {
+          "const": "-updated_on"
+        },
+        "query.state": {
+          "const": "OPEN"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_list_result",
+          "requireEachEqual": [
+            {
+              "items": "/values",
+              "field": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.pr.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "title": "/title",
+            "state": "/state",
+            "draft": "/draft",
+            "source": "/source",
+            "destination": "/destination"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_get_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pr.state": {
+      "contract": "etat-pr.json",
+      "resourceSchema": "schemas.json#/$defs/pr_state_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "state": "/state"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_state_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pr.create": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_create_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "body#/title": {
+          "fromParameters": "/title"
+        },
+        "body#/source/branch/name": {
+          "fromParameters": "/source"
+        },
+        "body#/destination/branch/name": {
+          "fromParameters": "/destination"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "id": "/id",
+            "title": "/title",
+            "state": "/state",
+            "draft": "/draft",
+            "source": "/source",
+            "destination": "/destination"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_create_result",
+          "requireEqual": [
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pr.update": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_update_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        },
+        "body#/title": {
+          "fromParameters": "/title"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "title": "/title",
+            "state": "/state",
+            "draft": "/draft",
+            "source": "/source",
+            "destination": "/destination"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_update_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pr.statuses": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_statuses_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_statuses_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.pr.comments": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_comments_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_comments_result"
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.pr.comment": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_comment_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        },
+        "body#/content/raw": {
+          "fromParameters": "/text"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "id": "/id",
+            "content": "/content",
+            "user": "/user"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_comment_result"
+        }
+      }
+    },
+    "bitbucket.pr.approve": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_approve_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "user": "/user",
+            "role": "/role",
+            "approved": "/approved",
+            "state": "/state"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_approve_result"
+        }
+      }
+    },
+    "bitbucket.pr.request_changes": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_request_changes_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "user": "/user",
+            "role": "/role",
+            "approved": "/approved",
+            "state": "/state"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_request_changes_result"
+        }
+      }
+    },
+    "bitbucket.pr.decline": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_decline_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "title": "/title",
+            "state": "/state",
+            "draft": "/draft",
+            "source": "/source",
+            "destination": "/destination"
+          },
+          "publicSchema": "schemas.json#/$defs/pr_decline_result",
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pipeline.list": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_list_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "query.pagelen": {
+          "const": 10
+        },
+        "query.sort": {
+          "const": "-created_on"
+        },
+        "query.target.ref_name": {
+          "fromResource": "/branch"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "items": "/values"
+          },
+          "publicSchema": "schemas.json#/$defs/pipeline_list_result",
+          "requireEachEqual": [
+            {
+              "items": "/values",
+              "field": "/target/ref_name",
+              "resource": "/branch"
+            }
+          ]
+        }
+      },
+      "pagination": {
+        "next": "/next",
+        "query": "page",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.pipeline.run": {
+      "contract": "openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_run_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "body#/target/type": {
+          "const": "pipeline_ref_target"
+        },
+        "body#/target/ref_type": {
+          "const": "branch"
+        },
+        "body#/target/ref_name": {
+          "fromParameters": "/branch"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "201": {
+          "select": {
+            "uuid": "/uuid",
+            "build_number": "/build_number",
+            "state": "/state",
+            "target": "/target"
+          },
+          "publicSchema": "schemas.json#/$defs/pipeline_run_result"
+        }
+      }
+    },
+    "bitbucket.scope.pr": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_pr_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_pr_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.scope.revision": {
+      "contract": "r2.revision.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_revision_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_revision_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            },
+            {
+              "body": "/source/commit/hash",
+              "resource": "/head"
+            },
+            {
+              "body": "/destination/commit/hash",
+              "resource": "/base"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.workspace.list": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/workspace_list_resource",
+      "bindings": {
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/workspace_list_r2_public",
+          "select": {
+            "items": "/values"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/allowed",
+              "fields": {
+                "/workspace/slug": "/slug",
+                "/workspace/uuid": "/uuid"
+              }
+            }
+          }
+        }
+      },
+      "pagination": {
+        "query": "page",
+        "next": "/next",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.pr.diffstat": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_diffstat_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/revision/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/revision/repo"
+        },
+        "path.pr": {
+          "fromResource": "/revision/pr"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/pr_diffstat_r2_public",
+          "select": {
+            "items": "/values"
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.revision",
+          "resource": "/revision"
+        }
+      ],
+      "pagination": {
+        "query": "page",
+        "next": "/next",
+        "items": "items",
+        "maxPages": 3
+      },
+      "maxRedirects": 1
+    },
+    "bitbucket.pr.diff": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_diff_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/revision/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/revision/repo"
+        },
+        "path.pr": {
+          "fromResource": "/revision/pr"
+        },
+        "query.binary": {
+          "const": "false"
+        },
+        "query.path": {
+          "fromResource": "/path"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "bytes": {
+            "mediaType": "text/x-diff",
+            "maxBytes": 65536
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.revision",
+          "resource": "/revision"
+        }
+      ],
+      "maxRedirects": 1
+    },
+    "bitbucket.pr.diff_download": {
+      "contract": "r2.download.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_diff_download_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/revision/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/revision/repo"
+        },
+        "path.pr": {
+          "fromResource": "/revision/pr"
+        },
+        "query.binary": {
+          "const": "false"
+        },
+        "query.path": {
+          "fromResource": "/path"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "bytes": {
+            "mediaType": "text/x-diff",
+            "maxBytes": 65536
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.revision",
+          "resource": "/revision"
+        }
+      ],
+      "maxRedirects": 1
+    },
+    "bitbucket.scope.reviewer": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_reviewer_resource",
+      "bindings": {},
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_reviewer_r2_public",
+          "select": {
+            "uuid": "/uuid"
+          },
+          "requireEqual": [
+            {
+              "body": "/uuid",
+              "resource": "/uuid"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pr.unapprove": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_unapprove_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/pull/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/pull/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pull/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.pr",
+          "resource": "/pull"
+        },
+        {
+          "operationId": "bitbucket.scope.reviewer",
+          "resource": "/reviewer"
+        }
+      ]
+    },
+    "bitbucket.pr.clear_request_changes": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_clear_request_changes_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/pull/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/pull/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pull/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.pr",
+          "resource": "/pull"
+        },
+        {
+          "operationId": "bitbucket.scope.reviewer",
+          "resource": "/reviewer"
+        }
+      ]
+    },
+    "bitbucket.scope.merge_pr": {
+      "contract": "r2.merge.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_merge_pr_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_merge_pr_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pr.merge": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_merge_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        },
+        "body#/type": {
+          "const": "pullrequest_merge_parameters"
+        },
+        "body#/merge_strategy": {
+          "fromParameters": "/strategy"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/pr_merge_r2_public",
+          "select": {
+            "id": "/id",
+            "state": "/state",
+            "hash": "/merge_commit/hash"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/pr"
+            },
+            {
+              "body": "/destination/repository/full_name",
+              "resource": "/fullName"
+            },
+            {
+              "body": "/merge_commit/hash",
+              "resource": "/hash"
+            }
+          ]
+        },
+        "202": {
+          "followUp": "bitbucket.pr.merge_status"
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.merge_pr"
+        }
+      ]
+    },
+    "bitbucket.pr.merge_status": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pr_merge_status_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.pr": {
+          "fromResource": "/pr"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/pr_merge_status_r2_public",
+          "select": {
+            "state": "/task_status",
+            "hash": "/merge_result/merge_commit/hash"
+          },
+          "requireEqual": [
+            {
+              "body": "/merge_result/id",
+              "resource": "/pr",
+              "when": {
+                "body": "/task_status",
+                "value": "SUCCESS"
+              }
+            },
+            {
+              "body": "/merge_result/merge_commit/hash",
+              "resource": "/hash",
+              "when": {
+                "body": "/task_status",
+                "value": "SUCCESS"
+              }
+            },
+            {
+              "body": "/merge_result/destination/repository/full_name",
+              "resource": "/fullName",
+              "when": {
+                "body": "/task_status",
+                "value": "SUCCESS"
+              }
+            }
+          ]
+        }
+      },
+      "poll": {
+        "fromOperation": "bitbucket.pr.merge",
+        "pathParameter": "task",
+        "maxAttempts": 3
+      }
+    },
+    "bitbucket.pipeline.get": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_get_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.run": {
+          "fromResource": "/run"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/pipeline_get_r2_public",
+          "select": {
+            "uuid": "/uuid",
+            "build_number": "/build_number",
+            "state": "/state",
+            "target": "/target"
+          },
+          "requireEqual": [
+            {
+              "body": "/uuid",
+              "resource": "/run"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pipeline.steps": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_steps_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.run": {
+          "fromResource": "/run"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/pipeline_steps_r2_public",
+          "select": {
+            "items": "/values"
+          }
+        }
+      },
+      "pagination": {
+        "query": "page",
+        "next": "/next",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "bitbucket.scope.pipeline_step": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_pipeline_step_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.run": {
+          "fromResource": "/run"
+        },
+        "path.step": {
+          "fromResource": "/step"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_pipeline_step_r2_public",
+          "select": {
+            "uuid": "/uuid"
+          },
+          "requireEqual": [
+            {
+              "body": "/uuid",
+              "resource": "/step"
+            }
+          ]
+        }
+      }
+    },
+    "bitbucket.pipeline.log": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_log_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.run": {
+          "fromResource": "/run"
+        },
+        "path.step": {
+          "fromResource": "/step"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "bytes": {
+            "mediaType": "text/plain",
+            "maxBytes": 65536
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.pipeline_step"
+        }
+      ],
+      "maxRedirects": 1
+    },
+    "bitbucket.pipeline.log_download": {
+      "contract": "r2.download.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_log_download_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.run": {
+          "fromResource": "/run"
+        },
+        "path.step": {
+          "fromResource": "/step"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "bytes": {
+            "mediaType": "text/plain",
+            "maxBytes": 65536
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.scope.pipeline_step"
+        }
+      ],
+      "maxRedirects": 1
+    },
+    "bitbucket.pipeline.stop": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/pipeline_stop_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.run": {
+          "fromResource": "/run"
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "bitbucket.pipeline.get"
+        }
+      ]
+    },
+    "bitbucket.commit.build_state": {
+      "contract": "r2.aggregate.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/commit_build_state_resource",
+      "bindings": {
+        "path.workspace": {
+          "fromResource": "/workspace"
+        },
+        "path.repo": {
+          "fromResource": "/repo"
+        },
+        "path.commit": {
+          "fromResource": "/commit"
+        },
+        "query.pagelen": {
+          "const": 10
+        }
+      },
+      "authentication": {
+        "scheme": "bitbucketBearer",
+        "connectionType": "bitbucket-cloud"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/commit_build_state_r2_public",
+          "select": {
+            "items": "/values"
+          },
+          "requireEachEqual": [
+            {
+              "items": "/values",
+              "field": "/commit/hash",
+              "resource": "/commit"
+            }
+          ]
+        }
+      },
+      "pagination": {
+        "query": "page",
+        "next": "/next",
+        "items": "items",
+        "maxPages": 3
+      },
+      "aggregate": {
+        "items": "items",
+        "field": "/state",
+        "order": [
+          "FAILED",
+          "INPROGRESS",
+          "STOPPED",
+          "SUCCESSFUL"
+        ],
+        "maskOnUnknown": [
+          "SUCCESSFUL"
+        ],
+        "result": "state",
+        "publicSchema": "schemas.json#/$defs/BuildState"
+      }
+    }
+  }
+}

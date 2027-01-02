@@ -1,0 +1,39 @@
+[
+  {
+    "integration": "markitdown",
+    "operation": "markitdown.document.read_for_conversion",
+    "resource": {
+      "type": "document",
+      "id": "export-docx"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "document",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/document/read_for_conversion/export-docx",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-markitdown",
+    "token": true,
+    "gateway": true,
+    "description": "Convertir le document distant accordé.",
+    "expected": {
+      "id": "export-docx",
+      "markdown": "# Export\n\nContenu de recette"
+    },
+    "provider": {
+      "id": "export-docx",
+      "markdown": "# Export\n\nContenu de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "markdown": "# Export\n\nContenu de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

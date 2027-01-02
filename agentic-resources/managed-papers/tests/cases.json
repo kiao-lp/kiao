@@ -1,0 +1,2652 @@
+[
+  {
+    "integration": "papers",
+    "operation": "papers.search_papers",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_papers/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search papers",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "papers",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "papers",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "papers",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_arxiv",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_arxiv/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search arxiv",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "arxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "arxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "arxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_pubmed",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_pubmed/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search pubmed",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "pubmed",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "pubmed",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "pubmed",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_biorxiv",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_biorxiv/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search biorxiv",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "biorxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "biorxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "biorxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_medrxiv",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_medrxiv/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search medrxiv",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "medrxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "medrxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "medrxiv",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_google_scholar",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_google_scholar/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search google scholar",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "google_scholar",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "google_scholar",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "google_scholar",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_iacr",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_iacr/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search iacr",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "iacr",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "iacr",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "iacr",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_semantic",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_semantic/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search semantic",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "semantic",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "semantic",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "semantic",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_crossref",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_crossref/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search crossref",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "crossref",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "crossref",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "crossref",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_openalex",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_openalex/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search openalex",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "openalex",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "openalex",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "openalex",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_pmc",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_pmc/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search pmc",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "pmc",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "pmc",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "pmc",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_core",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_core/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search core",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "core",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "core",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "core",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_europepmc",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_europepmc/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search europepmc",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "europepmc",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "europepmc",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "europepmc",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_dblp",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_dblp/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search dblp",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "dblp",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "dblp",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "dblp",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_openaire",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_openaire/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search openaire",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "openaire",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "openaire",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "openaire",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_citeseerx",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_citeseerx/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search citeseerx",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "citeseerx",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "citeseerx",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "citeseerx",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_doaj",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_doaj/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search doaj",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "doaj",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "doaj",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "doaj",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_base",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_base/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search base",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "base",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "base",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "base",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_zenodo",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_zenodo/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search zenodo",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "zenodo",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "zenodo",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "zenodo",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_hal",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_hal/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search hal",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "hal",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "hal",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "hal",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_ssrn",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_ssrn/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search ssrn",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "ssrn",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "ssrn",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "ssrn",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_unpaywall",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_unpaywall/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search unpaywall",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "unpaywall",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "unpaywall",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "unpaywall",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.get_crossref_paper_by_doi",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/get_crossref_paper_by_doi/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "get crossref paper by doi",
+    "expected": {
+      "id": "article",
+      "paper": {
+        "source": "crossref",
+        "id": "2401.00001",
+        "title": "Article de recette",
+        "doi": "10.1000/recipe"
+      }
+    },
+    "provider": {
+      "id": "article",
+      "paper": {
+        "source": "crossref",
+        "id": "2401.00001",
+        "title": "Article de recette",
+        "doi": "10.1000/recipe"
+      },
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "paper": {
+        "source": "crossref",
+        "id": "2401.00001",
+        "title": "Article de recette",
+        "doi": "10.1000/recipe"
+      },
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_arxiv_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_arxiv_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read arxiv paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_pubmed_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_pubmed_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read pubmed paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_biorxiv_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_biorxiv_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read biorxiv paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_medrxiv_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_medrxiv_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read medrxiv paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_iacr_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_iacr_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read iacr paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_semantic_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_semantic_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read semantic paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_crossref_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_crossref_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read crossref paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_dblp_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_dblp_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read dblp paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_openaire_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_openaire_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read openaire paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_citeseerx_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_citeseerx_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read citeseerx paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_doaj_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_doaj_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read doaj paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_base_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_base_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read base paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_zenodo_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_zenodo_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read zenodo paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_hal_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_hal_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read hal paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_ssrn_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_ssrn_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read ssrn paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_openalex_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_openalex_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read openalex paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_arxiv",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_arxiv/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download arxiv",
+    "artifact": {
+      "file": "tests/fixtures/download_arxiv.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_pubmed",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_pubmed/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download pubmed",
+    "artifact": {
+      "file": "tests/fixtures/download_pubmed.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_biorxiv",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_biorxiv/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download biorxiv",
+    "artifact": {
+      "file": "tests/fixtures/download_biorxiv.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_medrxiv",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_medrxiv/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download medrxiv",
+    "artifact": {
+      "file": "tests/fixtures/download_medrxiv.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_iacr",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_iacr/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download iacr",
+    "artifact": {
+      "file": "tests/fixtures/download_iacr.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_semantic",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_semantic/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download semantic",
+    "artifact": {
+      "file": "tests/fixtures/download_semantic.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_crossref",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_crossref/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download crossref",
+    "artifact": {
+      "file": "tests/fixtures/download_crossref.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_scihub",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_scihub/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download scihub",
+    "artifact": {
+      "file": "tests/fixtures/download_scihub.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_with_fallback",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_with_fallback/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download with fallback",
+    "artifact": {
+      "file": "tests/fixtures/download_with_fallback.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_dblp",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_dblp/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download dblp",
+    "artifact": {
+      "file": "tests/fixtures/download_dblp.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_openaire",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_openaire/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download openaire",
+    "artifact": {
+      "file": "tests/fixtures/download_openaire.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_citeseerx",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_citeseerx/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download citeseerx",
+    "artifact": {
+      "file": "tests/fixtures/download_citeseerx.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_doaj",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_doaj/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download doaj",
+    "artifact": {
+      "file": "tests/fixtures/download_doaj.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_base",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_base/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download base",
+    "artifact": {
+      "file": "tests/fixtures/download_base.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_zenodo",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_zenodo/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download zenodo",
+    "artifact": {
+      "file": "tests/fixtures/download_zenodo.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_hal",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_hal/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download hal",
+    "artifact": {
+      "file": "tests/fixtures/download_hal.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_ssrn",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_ssrn/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download ssrn",
+    "artifact": {
+      "file": "tests/fixtures/download_ssrn.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_openalex",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_openalex/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download openalex",
+    "artifact": {
+      "file": "tests/fixtures/download_openalex.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_ieee",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_ieee/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search ieee",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "ieee",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "ieee",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "ieee",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_ieee",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_ieee/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download ieee",
+    "artifact": {
+      "file": "tests/fixtures/download_ieee.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_ieee_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_ieee_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read ieee paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.search_acm",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search_acm/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "search acm",
+    "expected": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "acm",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "papers": [
+        {
+          "source": "acm",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "papers": [
+        {
+          "source": "acm",
+          "id": "2401.00001",
+          "title": "Article de recette",
+          "doi": "10.1000/recipe"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.download_acm",
+    "resource": {
+      "type": "paper",
+      "id": "article",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit",
+      "sha256": "897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e"
+    },
+    "method": "GET",
+    "path": "/v1/download_acm/article/897bc4b829ceee8bb2ee9a598000d5c01a4013f00779599a46232cbf4fb1d31e",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "download acm",
+    "artifact": {
+      "file": "tests/fixtures/download_acm.bin",
+      "mediaType": "application/pdf"
+    }
+  },
+  {
+    "integration": "papers",
+    "operation": "papers.read_acm_paper",
+    "resource": {
+      "type": "paper",
+      "id": "article"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "paper",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/read_acm_paper/article",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-papers",
+    "token": true,
+    "gateway": true,
+    "description": "read acm paper",
+    "expected": {
+      "id": "article",
+      "text": "Passage de recette"
+    },
+    "provider": {
+      "id": "article",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Passage de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "managed-git-ssh",
+  "version": "1.0.0",
+  "description": "Git SSH · accès contrôlé. Client du courtier HTTP pour git_ssh.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

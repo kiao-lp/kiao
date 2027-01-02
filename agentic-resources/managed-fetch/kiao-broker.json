@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "integration": "fetch",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "fetch.document.read": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/document_readResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "fetch",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "markdown": "/markdown",
+            "nextOffset": "/nextOffset"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/document_readPublic"
+        }
+      }
+    }
+  }
+}

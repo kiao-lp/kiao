@@ -1,0 +1,39 @@
+[
+  {
+    "integration": "openai-responses",
+    "operation": "openai_responses.turn.stream",
+    "resource": {
+      "type": "turn",
+      "id": "recette"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "turn",
+      "id": "hors-droit"
+    },
+    "method": "POST",
+    "path": "/v1/turn/stream/recette",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-openai-responses",
+    "token": true,
+    "gateway": true,
+    "description": "Exécuter un tour accordé et restituer le texte borné.",
+    "expected": {
+      "id": "recette",
+      "text": "Réponse de recette"
+    },
+    "provider": {
+      "id": "recette",
+      "text": "Réponse de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "text": "Réponse de recette",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

@@ -1,0 +1,1415 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier bitbucket",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "bitbucketBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bitbucketBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}": {
+      "get": {
+        "operationId": "bitbucket.scope.pr",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "source": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "commit": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "hash": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "hash"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "commit"
+                      ]
+                    },
+                    "destination": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "commit": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "hash": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "hash"
+                          ]
+                        },
+                        "repository": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "full_name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "full_name"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "commit",
+                        "repository"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "state",
+                    "source",
+                    "destination"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/user/workspaces": {
+      "get": {
+        "operationId": "bitbucket.workspace.list",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "workspace": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "slug": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "uuid": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "uuid"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "workspace"
+                        ]
+                      },
+                      "maxItems": 60
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 8192
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagelen",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/diffstat": {
+      "get": {
+        "operationId": "bitbucket.pr.diffstat",
+        "responses": {
+          "302": {
+            "description": "Redirection privée",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "old": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "path"
+                            ]
+                          },
+                          "new": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "path"
+                            ]
+                          },
+                          "lines_added": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "lines_removed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "status",
+                          "old",
+                          "new",
+                          "lines_added",
+                          "lines_removed"
+                        ]
+                      },
+                      "maxItems": 60
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 8192
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "pagelen",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/diff": {
+      "get": {
+        "operationId": "bitbucket.pr.diff",
+        "responses": {
+          "302": {
+            "description": "Redirection privée",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Flux complet borné",
+            "content": {
+              "text/x-diff": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "binary",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "false"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_. /-]{0,119}$"
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/user": {
+      "get": {
+        "operationId": "bitbucket.scope.reviewer",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "uuid": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "uuid"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/approve": {
+      "delete": {
+        "operationId": "bitbucket.pr.unapprove",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/request-changes": {
+      "delete": {
+        "operationId": "bitbucket.pr.clear_request_changes",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/merge": {
+      "post": {
+        "operationId": "bitbucket.pr.merge",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "source": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "commit": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "hash": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "hash"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "commit"
+                      ]
+                    },
+                    "destination": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "commit": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "hash": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "hash"
+                          ]
+                        },
+                        "repository": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "full_name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "full_name"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "commit",
+                        "repository"
+                      ]
+                    },
+                    "merge_commit": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "hash": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "hash"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "state",
+                    "source",
+                    "destination",
+                    "merge_commit"
+                  ]
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Acquittement",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "const": "pullrequest_merge_parameters"
+                  },
+                  "merge_strategy": {
+                    "enum": [
+                      "merge_commit",
+                      "squash",
+                      "fast_forward"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "merge_strategy"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pullrequests/{pr}/merge/task-status/{task}": {
+      "get": {
+        "operationId": "bitbucket.pr.merge_status",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "task_status": {
+                      "enum": [
+                        "PENDING",
+                        "FAILED",
+                        "SUCCESS"
+                      ]
+                    },
+                    "merge_result": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "title": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "state": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "source": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "commit": {
+                              "type": "object",
+                              "additionalProperties": true,
+                              "properties": {
+                                "hash": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "hash"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "commit"
+                          ]
+                        },
+                        "destination": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "commit": {
+                              "type": "object",
+                              "additionalProperties": true,
+                              "properties": {
+                                "hash": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "hash"
+                              ]
+                            },
+                            "repository": {
+                              "type": "object",
+                              "additionalProperties": true,
+                              "properties": {
+                                "full_name": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "full_name"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "commit",
+                            "repository"
+                          ]
+                        },
+                        "merge_commit": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "hash": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "hash"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "state",
+                        "source",
+                        "destination",
+                        "merge_commit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "task_status"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "pr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pipelines/{run}": {
+      "get": {
+        "operationId": "bitbucket.pipeline.get",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "uuid": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "build_number": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "state": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "ref_name": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "commit": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "hash": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "hash"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "ref_name",
+                        "commit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "uuid",
+                    "build_number",
+                    "state",
+                    "target"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pipelines/{run}/steps": {
+      "get": {
+        "operationId": "bitbucket.pipeline.steps",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "uuid": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "state": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "result": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "result"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "uuid",
+                          "name",
+                          "state"
+                        ]
+                      },
+                      "maxItems": 60
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 8192
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          },
+          {
+            "name": "pagelen",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pipelines/{run}/steps/{step}": {
+      "get": {
+        "operationId": "bitbucket.scope.pipeline_step",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "uuid": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "state": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "result": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "result"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "uuid",
+                    "name",
+                    "state"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          },
+          {
+            "name": "step",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pipelines/{run}/steps/{step}/log": {
+      "get": {
+        "operationId": "bitbucket.pipeline.log",
+        "responses": {
+          "307": {
+            "description": "Redirection privée",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Flux complet borné",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          },
+          {
+            "name": "step",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          }
+        ]
+      }
+    },
+    "/2.0/repositories/{workspace}/{repo}/pipelines/{run}/stopPipeline": {
+      "post": {
+        "operationId": "bitbucket.pipeline.stop",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[a-z0-9_][a-z0-9_.-]{0,61}$"
+            }
+          },
+          {
+            "name": "run",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^\\{[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}\\}$"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

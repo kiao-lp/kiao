@@ -1,0 +1,9 @@
+{
+  "name": "managed-openai-responses",
+  "version": "1.0.0",
+  "description": "OpenAI Responses · accès contrôlé. Client du courtier HTTP pour openai_responses.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

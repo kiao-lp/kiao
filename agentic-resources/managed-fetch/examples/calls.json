@@ -1,0 +1,27 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "fetch",
+      "operation": "fetch.document.read",
+      "resource": {
+        "type": "document-segment",
+        "id": "export-0"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "fetch",
+      "operation": "fetch.document.read",
+      "resource": {
+        "type": "document-segment",
+        "id": "export-8"
+      },
+      "parameters": {}
+    }
+  ]
+}

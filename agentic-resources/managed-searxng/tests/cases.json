@@ -1,0 +1,70 @@
+[
+  {
+    "integration": "searxng",
+    "operation": "searxng.search",
+    "resource": {
+      "type": "recherche",
+      "q": "documentation",
+      "language": "fr",
+      "engines": "wikipedia",
+      "page": 1
+    },
+    "parameters": {},
+    "refused": {
+      "type": "recherche",
+      "q": "documentation",
+      "language": "fr",
+      "engines": "wikipedia",
+      "page": 2
+    },
+    "method": "GET",
+    "path": "/search",
+    "query": {
+      "q": "documentation",
+      "language": "fr",
+      "engines": "wikipedia",
+      "pageno": "1",
+      "format": "json",
+      "safesearch": "1"
+    },
+    "requestBody": null,
+    "connection": "recette-searxng",
+    "token": false,
+    "gateway": false,
+    "description": "Rechercher sur une instance SearXNG accordée.",
+    "expected": {
+      "results": [
+        {
+          "title": "Page A",
+          "url": "https://example.org/a",
+          "content": "Extrait A"
+        },
+        {
+          "title": "Page B",
+          "url": "https://example.org/b",
+          "content": "Extrait B"
+        }
+      ]
+    },
+    "provider": {
+      "results": [
+        {
+          "title": "Page A",
+          "url": "https://example.org/a",
+          "content": "Extrait A",
+          "unsafe": "not public",
+          "private": "diagnostic-prive-de-recette"
+        },
+        {
+          "title": "Page B",
+          "url": "https://example.org/b",
+          "content": "Extrait B",
+          "unsafe": "not public",
+          "private": "diagnostic-prive-de-recette"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

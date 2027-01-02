@@ -1,0 +1,23 @@
+.ui-error-boundary {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--accent-bg);
+    color: var(--text);
+}
+
+.ui-error-boundary h3 {
+    margin: 0 0 0.5em;
+    font-size: 1.2em;
+    color: var(--error-heading);
+}
+
+.ui-error-boundary button {
+    margin-top: 0.8em;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--link);
+    color: white;
+    cursor: pointer;
+}

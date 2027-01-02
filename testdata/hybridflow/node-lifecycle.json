@@ -1,0 +1,32 @@
+[
+  {
+    "types": ["ai"],
+    "configurable": true,
+    "byDefault": false,
+    "statuses": ["draft", "ready", "running", "blocked", "waiting-refresh", "interrupted", "done", "error"]
+  },
+  {
+    "types": ["human", "hybrid"],
+    "configurable": true,
+    "byDefault": false,
+    "statuses": ["draft", "ready", "todo", "blocked", "running", "done", "error"]
+  },
+  {
+    "types": ["system-script"],
+    "configurable": true,
+    "byDefault": false,
+    "statuses": ["draft", "ready", "running", "interrupted", "done", "error"]
+  },
+  {
+    "types": ["start", "kiao-ready", "end", "shutdown", "scheduler", "harness-usage", "gateway", "exclusive-gateway", "limiter", "call"],
+    "configurable": false,
+    "byDefault": true,
+    "statuses": ["ready", "running", "error"]
+  },
+  {
+    "types": ["note", "value", "role"],
+    "configurable": false,
+    "byDefault": false,
+    "statuses": ["ready"]
+  }
+]

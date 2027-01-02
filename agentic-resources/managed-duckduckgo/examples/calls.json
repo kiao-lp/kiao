@@ -1,0 +1,27 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "duckduckgo",
+      "operation": "duckduckgo.search",
+      "resource": {
+        "type": "search",
+        "id": "documentation"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "duckduckgo",
+      "operation": "duckduckgo.result.read",
+      "resource": {
+        "type": "document",
+        "id": "documentation-a"
+      },
+      "parameters": {}
+    }
+  ]
+}

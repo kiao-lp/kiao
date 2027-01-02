@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "integration": "jira",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "jira.issue.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/IssueResource",
+      "bindings": {
+        "path.issueKey": {
+          "fromResource": "/key"
+        },
+        "query.fields": {
+          "const": "summary,status"
+        }
+      },
+      "authentication": {
+        "scheme": "jiraBasic",
+        "connectionType": "atlassian-jira"
+      },
+      "response": {
+        "200": {
+          "requireEqual": [
+            {
+              "body": "/key",
+              "resource": "/key"
+            }
+          ],
+          "select": {
+            "key": "/key",
+            "summary": "/fields/summary",
+            "status": "/fields/status/name"
+          },
+          "publicSchema": "openapi.json#/components/schemas/PublicIssue"
+        }
+      }
+    }
+  }
+}

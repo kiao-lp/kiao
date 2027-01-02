@@ -1,0 +1,4 @@
+name: managed-bitbucket
+version: 1.0.0
+description: Bitbucket · accès contrôlé. Exécuter les opérations Bitbucket approuvées sur le socket privé du courtier HTTP KIAO.
+targets: [codex, claude]

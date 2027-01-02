@@ -1,0 +1,36 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "vps-deploy",
+      "operation": "vps_deploy.database.backup",
+      "resource": {
+        "type": "deployment",
+        "id": "recette-v1.2.3"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "vps-deploy",
+      "operation": "vps_deploy.release.stage",
+      "resource": {
+        "type": "deployment",
+        "id": "recette-v1.2.3"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "vps-deploy",
+      "operation": "vps_deploy.release.install",
+      "resource": {
+        "type": "deployment",
+        "id": "recette-v1.2.3"
+      },
+      "parameters": {}
+    }
+  ]
+}

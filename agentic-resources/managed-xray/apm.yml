@@ -1,0 +1,4 @@
+name: managed-xray
+version: 1.0.0
+description: Xray · accès contrôlé. Opérations xray approuvées sur le canal HTTP privé de KIAO.
+targets: [codex, claude]

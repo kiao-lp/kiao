@@ -1,0 +1,12 @@
+{
+  "routes": {
+    "POST /v1/speech/synthesize/export-fr": {
+      "id": "export-fr",
+      "action": "synthesize",
+      "language": "fr-FR",
+      "text": "Export prêt.",
+      "region": "francecentral",
+      "voice": "fr-FR-DeniseNeural"
+    }
+  }
+}

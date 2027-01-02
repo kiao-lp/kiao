@@ -1,0 +1,9 @@
+.panel { min-width: 0; }
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    /* The stack close stays in the corner beside this tab strip. */
+    padding-inline-end: 32px;
+}

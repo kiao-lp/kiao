@@ -1,0 +1,1 @@
+{"name": "mcp-files", "version": "1.0.0", "description": "KIAO files MCP server", "targets": ["codex", "claude"], "dependencies": {"apm": [], "mcp": [{"name": "kiao-files", "registry": false, "transport": "stdio", "command": "kiao-mcp-files"}]}}

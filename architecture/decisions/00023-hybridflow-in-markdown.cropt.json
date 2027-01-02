@@ -1,0 +1,138 @@
+{
+  "criteria": [
+    {
+      "id": "visual_fidelity",
+      "label": "Visual fidelity to Hybridflow",
+      "description": "Match card positions, groups, symbols and labelled arrows."
+    },
+    {
+      "id": "svg_export",
+      "label": "Ease of SVG export",
+      "description": "Publish a standalone SVG that matches the preview."
+    },
+    {
+      "id": "shared_drawing_rules",
+      "label": "Shared drawing rules",
+      "description": "Fix a drawing defect once for all three views."
+    },
+    {
+      "id": "maintenance_cost",
+      "label": "Low ongoing maintenance cost",
+      "description": "Limit the work needed when a board feature changes."
+    },
+    {
+      "id": "json_authoring",
+      "label": "Ease of writing JSON",
+      "description": "Describe an illustration by hand or with an agent."
+    },
+    {
+      "id": "graphical_editing",
+      "label": "Graphical editing",
+      "description": "Move cards visually without creating a live board."
+    }
+  ],
+  "requirements": {
+    "label": "Hybridflow illustrations in Markdown",
+    "description": "Compare the capabilities of each design once in place. Visual fidelity comes first. Ongoing maintenance matters more than writing JSON by hand.",
+    "levels": {
+      "visual_fidelity": "must",
+      "svg_export": "must",
+      "shared_drawing_rules": "should",
+      "maintenance_cost": "should",
+      "json_authoring": "could",
+      "graphical_editing": "could"
+    }
+  },
+  "options": [
+    {
+      "id": "B",
+      "label": "A1. Shared format (B)",
+      "assessments": {
+        "visual_fidelity": {
+          "level": "ootb",
+          "comment": "The same renderer reads the same visual fields for the board and the illustration, including group membership and branch labels."
+        },
+        "svg_export": {
+          "level": "ootb",
+          "comment": "The shared renderer produces the SVG from the same drawing it uses for the preview."
+        },
+        "shared_drawing_rules": {
+          "level": "ootb",
+          "comment": "A fix to arrow routing applies to the interactive board, Markdown preview and SVG export."
+        },
+        "maintenance_cost": {
+          "level": "ootb",
+          "comment": "One definition covers the visual fields. A change must preserve existing illustrations, but there is no second format or converter to update."
+        },
+        "json_authoring": {
+          "level": "configuration",
+          "comment": "A reusable board JSON example guides an agent. Authors writing by hand still need to know how successor IDs and branch labels correspond."
+        },
+        "graphical_editing": {
+          "level": "customization",
+          "comment": "Adapt the board editor to read and write the illustration in the document without saving a live board."
+        }
+      }
+    },
+    {
+      "id": "C",
+      "label": "A2. Dedicated format (C)",
+      "assessments": {
+        "visual_fidelity": {
+          "level": "ootb",
+          "comment": "The board and the illustration share the renderer. The conversion must preserve all visual details."
+        },
+        "svg_export": {
+          "level": "ootb",
+          "comment": "The shared renderer uses the same illustration data for the preview and the standalone SVG."
+        },
+        "shared_drawing_rules": {
+          "level": "ootb",
+          "comment": "The shared renderer places cards, groups and arrows for all three views."
+        },
+        "maintenance_cost": {
+          "level": "customization",
+          "comment": "A new visual feature may require changes to both the illustration format and the conversion from board data."
+        },
+        "json_authoring": {
+          "level": "ootb",
+          "comment": "The dedicated notation can put a branch label directly on its arrow and omit execution rules."
+        },
+        "graphical_editing": {
+          "level": "customization",
+          "comment": "An editor must be able to change the dedicated illustration format and save it back to Markdown."
+        }
+      }
+    },
+    {
+      "id": "D",
+      "label": "A3. Generic graph (D)",
+      "assessments": {
+        "visual_fidelity": {
+          "level": "customization",
+          "comment": "Graph preserves node positions. Reproducing Hybridflow groups, gateway shapes and named branches would require extending Graph."
+        },
+        "svg_export": {
+          "level": "ootb",
+          "comment": "The existing Markdown preview and static export already support Graph and its standalone SVG output."
+        },
+        "shared_drawing_rules": {
+          "level": "not-supported",
+          "comment": "Graph draws the illustration while Hybridflow draws the board. An arrow routing fix in one renderer does not reach the other."
+        },
+        "maintenance_cost": {
+          "level": "customization",
+          "comment": "Maintainers must update the conversion and check the two renderers for visual differences as Hybridflow evolves."
+        },
+        "json_authoring": {
+          "level": "ootb",
+          "comment": "An author or agent can describe a basic workflow directly as nodes and edges."
+        },
+        "graphical_editing": {
+          "level": "ootb",
+          "comment": "The Graph editor can move nodes in a separate Graph file. The author then copies the updated JSON into Markdown."
+        }
+      }
+    }
+  ]
+}

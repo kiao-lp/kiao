@@ -1,0 +1,19 @@
+{
+    "ai":                 { "w": 160, "h":  64 },
+    "human":              { "w": 160, "h":  64 },
+    "hybrid":             { "w": 160, "h":  64 },
+    "call":               { "w": 160, "h":  64 },
+    "system-script":      { "w": 160, "h":  64 },
+    "note":               { "w": 120, "h":  48 },
+    "value":              { "w": 140, "h":  38 },
+    "role":               { "w":  96, "h":  92 },
+    "start":              { "w":  96, "h":  96 },
+    "kiao-ready":         { "w":  96, "h":  96 },
+    "end":                { "w":  96, "h":  96 },
+    "shutdown":           { "w":  96, "h":  96 },
+    "scheduler":          { "w": 110, "h": 110 },
+    "harness-usage":      { "w": 110, "h": 110 },
+    "gateway":            { "w": 104, "h": 112 },
+    "exclusive-gateway":  { "w": 104, "h": 112 },
+    "limiter":            { "w": 104, "h": 112 }
+}

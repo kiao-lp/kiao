@@ -1,0 +1,4 @@
+name: sharepoint
+version: 1.0.0
+description: SharePoint Online operations for KIAO agents
+targets: [codex, claude]

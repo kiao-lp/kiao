@@ -1,0 +1,11 @@
+{
+  "name": "kiao-launcher",
+  "projectType": "application",
+  "targets": {
+    "native": {
+      "command": "./bin/build-native.sh kiao",
+      "cache": false,
+      "outputs": ["{workspaceRoot}/dist/kiao-executable/bin/kiao"]
+    }
+  }
+}

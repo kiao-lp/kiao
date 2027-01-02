@@ -1,0 +1,82 @@
+[
+  {
+    "integration": "fetch",
+    "operation": "fetch.document.read",
+    "resource": {
+      "type": "document-segment",
+      "id": "export-0"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "document-segment",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/document/read/export-0",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-fetch",
+    "token": true,
+    "gateway": true,
+    "description": "Lire un segment de document accordé.",
+    "expected": {
+      "id": "export-0",
+      "markdown": "# Export",
+      "nextOffset": 8
+    },
+    "provider": {
+      "id": "export-0",
+      "markdown": "# Export",
+      "nextOffset": 8,
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "markdown": "# Export",
+      "nextOffset": 8,
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "fetch",
+    "operation": "fetch.document.read",
+    "resource": {
+      "type": "document-segment",
+      "id": "export-8"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "document-segment",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/document/read/export-8",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-fetch",
+    "token": true,
+    "gateway": true,
+    "description": "Lire un segment de document accordé.",
+    "expected": {
+      "id": "export-8",
+      "markdown": "Suite",
+      "nextOffset": -1
+    },
+    "provider": {
+      "id": "export-8",
+      "markdown": "Suite",
+      "nextOffset": -1,
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "markdown": "Suite",
+      "nextOffset": -1,
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

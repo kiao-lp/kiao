@@ -1,0 +1,112 @@
+[
+  {
+    "integration": "duckduckgo",
+    "operation": "duckduckgo.search",
+    "resource": {
+      "type": "search",
+      "id": "documentation"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "search",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/search/documentation",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-duckduckgo",
+    "token": true,
+    "gateway": true,
+    "description": "Rechercher sur DuckDuckGo.",
+    "expected": {
+      "id": "documentation",
+      "results": [
+        {
+          "title": "Documentation",
+          "url": "https://example.org/docs",
+          "excerpt": "Résumé"
+        },
+        {
+          "title": "Autre",
+          "url": "https://example.org/next",
+          "excerpt": "Autre résultat"
+        }
+      ]
+    },
+    "provider": {
+      "id": "documentation",
+      "results": [
+        {
+          "title": "Documentation",
+          "url": "https://example.org/docs",
+          "excerpt": "Résumé"
+        },
+        {
+          "title": "Autre",
+          "url": "https://example.org/next",
+          "excerpt": "Autre résultat"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "results": [
+        {
+          "title": "Documentation",
+          "url": "https://example.org/docs",
+          "excerpt": "Résumé"
+        },
+        {
+          "title": "Autre",
+          "url": "https://example.org/next",
+          "excerpt": "Autre résultat"
+        }
+      ],
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  },
+  {
+    "integration": "duckduckgo",
+    "operation": "duckduckgo.result.read",
+    "resource": {
+      "type": "document",
+      "id": "documentation-a"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "document",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/result/read/documentation-a",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-duckduckgo",
+    "token": true,
+    "gateway": true,
+    "description": "Lire le document d’un résultat accordé séparément.",
+    "expected": {
+      "id": "documentation-a",
+      "markdown": "# Documentation",
+      "nextOffset": -1
+    },
+    "provider": {
+      "id": "documentation-a",
+      "markdown": "# Documentation",
+      "nextOffset": -1,
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "markdown": "# Documentation",
+      "nextOffset": -1,
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

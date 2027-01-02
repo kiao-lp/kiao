@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "integration": "git-ssh",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "git_ssh.read": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/readResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "git-ssh",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "head": "/head"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/readPublic"
+        }
+      }
+    },
+    "git_ssh.write": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/writeResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "git-ssh",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "commit": "/commit"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/writePublic"
+        }
+      }
+    }
+  }
+}

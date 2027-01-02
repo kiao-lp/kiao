@@ -1,0 +1,13 @@
+{
+  "routes": {
+    "GET /v1/document/read_for_conversion/export-docx": {
+      "id": "export-docx",
+      "action": "convert",
+      "url": "https://example.org/export.docx",
+      "mediaTypes": [
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      ],
+      "extension": ".docx"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "routes": {
+    "GET /v1/page/render/lecture-apres-consentement": {
+      "id": "lecture-apres-consentement",
+      "action": "render",
+      "page": "https://example.org/export",
+      "origins": [
+        "https://example.org"
+      ],
+      "consent": "#consent",
+      "content": "main"
+    }
+  }
+}

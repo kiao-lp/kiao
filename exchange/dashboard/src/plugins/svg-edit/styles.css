@@ -1,0 +1,83 @@
+.svg-loading,
+.svg-invalid {
+    display: flex;
+    height: 100%;
+}
+
+.svg-loading {
+    align-items: center;
+    justify-content: center;
+}
+
+.svg-invalid {
+    flex-direction: column;
+}
+
+.svg-invalid-message {
+    padding: 8px 16px;
+    background: var(--accent-bg);
+}
+
+.svg-invalid-source {
+    flex: 1;
+    min-height: 0;
+}
+
+/* The drawing uses a white page on the app's background. */
+.svg-edit {
+    position: relative;
+    padding: 24px;
+    min-width: max-content;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.svg-canvas {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    display: block;
+}
+
+/* What is selected is ringed, never repainted: the drawing stays exactly the file. */
+.svg-selection {
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 3;
+}
+
+.svg-handle {
+    fill: #ffffff;
+    stroke: var(--link);
+    stroke-width: 1.5;
+}
+
+.svg-box-select {
+    fill: var(--accent-bg);
+    fill-opacity: 0.35;
+    stroke: var(--link);
+    stroke-width: 1;
+    stroke-dasharray: 4 2;
+}
+
+/* The inline text editor sits over the text being typed. */
+.svg-text-editor {
+    position: absolute;
+    z-index: 10;
+    padding: 2px 4px;
+    border: 1px solid var(--link);
+    background: var(--panel-surface);
+    color: inherit;
+    resize: none;
+    overflow: hidden;
+}
+
+/* The banner controls hug what they show, like their mindmap neighbours. */
+.svg-new-shape-style .ant-input-number {
+    width: 64px;
+}
+
+.svg-view-control .ant-input-number {
+    width: 72px;
+}

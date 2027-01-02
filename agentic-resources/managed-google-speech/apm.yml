@@ -1,0 +1,9 @@
+{
+  "name": "managed-google-speech",
+  "version": "1.0.0",
+  "description": "Google Speech · accès contrôlé. Client du courtier HTTP pour google_speech.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

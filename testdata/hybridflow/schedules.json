@@ -1,0 +1,19 @@
+[
+  { "at": "daily 00:00", "valid": true },
+  { "at": "daily 23:59", "valid": true },
+  { "at": "weekly Mon 09:05", "valid": true },
+  { "at": "weekly Sun 14:30", "valid": true },
+  { "at": "monthly 1 12:00", "valid": true },
+  { "at": "monthly 29 09:00", "valid": true },
+  { "at": "monthly 31 18:45", "valid": true },
+  { "at": "daily 24:00", "valid": false },
+  { "at": "daily 9:00", "valid": false },
+  { "at": "daily 12:60", "valid": false },
+  { "at": "daily 12:00:00", "valid": false },
+  { "at": "weekly 09:00", "valid": false },
+  { "at": "weekly Foo 09:00", "valid": false },
+  { "at": "monthly 0 12:00", "valid": false },
+  { "at": "monthly 32 12:00", "valid": false },
+  { "at": "monthly 01 12:00", "valid": false },
+  { "at": "yearly 12:00", "valid": false }
+]

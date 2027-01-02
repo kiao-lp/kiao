@@ -1,0 +1,25 @@
+/* Native tables use kiao-style's stripes. Keep specificity below row states so states win
+   regardless of source order; odd rows retain the container surface. */
+.kiao-zebra-rows > *:nth-child(even) {
+    background-color: var(--table-even);
+}
+
+/* Override --row-list-max-width per list when more width is needed. */
+.kiao-row-list {
+    width: 100%;
+    max-width: var(--row-list-max-width, 920px);
+}
+
+.kiao-list-item-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    min-inline-size: 0;
+}
+
+.kiao-list-item-groups > * + * {
+    background-image: repeating-linear-gradient(90deg, var(--border) 0 20px, transparent 20px 28px);
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    padding-block-start: 10px;
+}

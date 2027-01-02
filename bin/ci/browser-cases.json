@@ -1,0 +1,14 @@
+{
+  "production-browser": [
+    "dashboard/markdown-rendering.spec.ts › Mermaid labels fit at fractional display scales in dev and built previews",
+    "dashboard/markdown-rendering.spec.ts › the built preview loads Mermaid on demand and renders math with local fonts across themes",
+    "dashboard/startup.spec.ts › a built mindmap does not load unrelated shared editors or diagram engines",
+    "dashboard/startup.spec.ts › the built Markdown renderer and export action load their diagram code on demand"
+  ],
+  "plantuml": [
+    "dashboard/plantuml-server.spec.ts › renders PlantUML images and exports real SVGs from Dashboard"
+  ],
+  "empty-profiles": [
+    "dashboard/credential-store.spec.ts › prepares a Container Codex credential and follows its profile across refreshes"
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "dist/architecture/report.json",
+    "name": "KIAO",
+    "definition": "architecture.json"
+  },
+  {
+    "path": "dist/architecture-with-tests/report.json",
+    "name": "KIAO with tests",
+    "definition": "architecture.json"
+  }
+]

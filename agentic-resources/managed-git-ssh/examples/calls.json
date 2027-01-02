@@ -1,0 +1,27 @@
+{
+  "transport": {
+    "method": "POST",
+    "target": "http://localhost/delegate/http",
+    "socketEnv": "KIAO_CHANNEL_SOCKET"
+  },
+  "calls": [
+    {
+      "integration": "git-ssh",
+      "operation": "git_ssh.read",
+      "resource": {
+        "type": "repository",
+        "id": "team-app"
+      },
+      "parameters": {}
+    },
+    {
+      "integration": "git-ssh",
+      "operation": "git_ssh.write",
+      "resource": {
+        "type": "publication",
+        "id": "team-app-release"
+      },
+      "parameters": {}
+    }
+  ]
+}

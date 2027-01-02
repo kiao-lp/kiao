@@ -1,0 +1,10 @@
+{
+  "routes": {
+    "POST /v1/image/push/team-app-v1.2.3": {
+      "id": "team-app-v1.2.3",
+      "action": "push",
+      "image": "ghcr.io/team/app:1.2.3",
+      "imageId": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}

@@ -1,0 +1,3075 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier jira",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "jiraBasic": []
+    }
+  ],
+  "paths": {
+    "/rest/api/3/issue/{key}": {
+      "get": {
+        "operationId": "jira.issue.get",
+        "summary": "issue get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "status": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fields"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "summary,status"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "jira.issue.edit",
+        "summary": "issue edit",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240
+                      }
+                    },
+                    "required": [
+                      "summary"
+                    ]
+                  }
+                },
+                "required": [
+                  "fields"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/search/jql": {
+      "post": {
+        "operationId": "jira.issue.search",
+        "summary": "issue search",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "fields": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "summary": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "status": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "maxItems": 20
+                              },
+                              "priority": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "project": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "issuetype": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "summary",
+                              "status",
+                              "labels",
+                              "priority",
+                              "project",
+                              "issuetype"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "fields"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "issues",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "jql": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+                  },
+                  "fields": {
+                    "const": [
+                      "summary",
+                      "status",
+                      "labels",
+                      "priority",
+                      "project",
+                      "issuetype"
+                    ]
+                  },
+                  "maxResults": {
+                    "const": 20
+                  }
+                },
+                "required": [
+                  "jql",
+                  "fields",
+                  "maxResults"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue": {
+      "post": {
+        "operationId": "jira.issue.create",
+        "summary": "issue create",
+        "responses": {
+          "201": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "id"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "project": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 240,
+                            "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ]
+                      },
+                      "issuetype": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 240
+                      },
+                      "parent": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 240,
+                            "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "project",
+                      "issuetype",
+                      "summary"
+                    ]
+                  }
+                },
+                "required": [
+                  "fields"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/transitions": {
+      "get": {
+        "operationId": "jira.issue.transitions",
+        "summary": "issue transitions",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "transitions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "to": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "to"
+                        ]
+                      },
+                      "maxItems": 20
+                    }
+                  },
+                  "required": [
+                    "transitions"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/{key}/editmeta": {
+      "get": {
+        "operationId": "jira.issue.edit_field",
+        "summary": "issue edit-field",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "summary": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "required": {
+                              "type": "boolean"
+                            },
+                            "name": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "schema": {
+                              "type": "object",
+                              "additionalProperties": true,
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "operations": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "maxItems": 20
+                            }
+                          },
+                          "required": [
+                            "required",
+                            "name",
+                            "schema",
+                            "operations"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "summary"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issueLinkType": {
+      "get": {
+        "operationId": "jira.issue.link_types",
+        "summary": "issue link-types",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "issueLinkTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "inward": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "outward": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "inward",
+                          "outward"
+                        ]
+                      },
+                      "maxItems": 20
+                    }
+                  },
+                  "required": [
+                    "issueLinkTypes"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/comment/{comment}": {
+      "get": {
+        "operationId": "jira.comment.get",
+        "summary": "comment get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "content": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": true,
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "text"
+                                  ]
+                                },
+                                "maxItems": 20
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "content"
+                            ]
+                          },
+                          "maxItems": 20
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "version",
+                        "content"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "jira.comment.edit",
+        "summary": "comment edit",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "content": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": true,
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "text"
+                                  ]
+                                },
+                                "maxItems": 20
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "content"
+                            ]
+                          },
+                          "maxItems": 20
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "version",
+                        "content"
+                      ]
+                    },
+                    "visibility": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "value": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body",
+                    "visibility"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "doc"
+                      },
+                      "version": {
+                        "const": 1
+                      },
+                      "content": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "type": {
+                              "const": "paragraph"
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "type": {
+                                    "const": "text"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4096
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "text"
+                                ]
+                              },
+                              "maxItems": 16
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "content"
+                          ]
+                        },
+                        "maxItems": 16
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "version",
+                      "content"
+                    ]
+                  },
+                  "visibility": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "role",
+                          "group"
+                        ]
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 96
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "body",
+                  "visibility"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/comment": {
+      "post": {
+        "operationId": "jira.comment.create",
+        "summary": "comment create",
+        "responses": {
+          "201": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "content": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": true,
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "text"
+                                  ]
+                                },
+                                "maxItems": 20
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "content"
+                            ]
+                          },
+                          "maxItems": 20
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "version",
+                        "content"
+                      ]
+                    },
+                    "visibility": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "value": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body",
+                    "visibility"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "doc"
+                      },
+                      "version": {
+                        "const": 1
+                      },
+                      "content": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "type": {
+                              "const": "paragraph"
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "type": {
+                                    "const": "text"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4096
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "text"
+                                ]
+                              },
+                              "maxItems": 16
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "content"
+                          ]
+                        },
+                        "maxItems": 16
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "version",
+                      "content"
+                    ]
+                  },
+                  "visibility": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "role",
+                          "group"
+                        ]
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 96
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "body",
+                  "visibility"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/project/{project}": {
+      "get": {
+        "operationId": "jira.project.get",
+        "summary": "project get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "projectTypeKey": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "key",
+                    "name",
+                    "projectTypeKey"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/project/search": {
+      "get": {
+        "operationId": "jira.project.list",
+        "summary": "project list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "projectTypeKey": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "key",
+                          "name",
+                          "projectTypeKey"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "values",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "keys",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/createmeta/{project}/issuetypes": {
+      "get": {
+        "operationId": "jira.project.types",
+        "summary": "project types",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "issueTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "subtask": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "subtask"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20
+                    },
+                    "nextPage": {
+                      "type": "null"
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "issueTypes",
+                    "total"
+                  ],
+                  "anyOf": [
+                    {
+                      "required": [
+                        "isLast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "total"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/createmeta/{project}/issuetypes/{issueType}": {
+      "get": {
+        "operationId": "jira.project.create_fields",
+        "summary": "project create-fields",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "fieldId": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "required": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "fieldId",
+                          "name",
+                          "required"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20
+                    },
+                    "nextPage": {
+                      "type": "null"
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "fields",
+                    "total"
+                  ],
+                  "anyOf": [
+                    {
+                      "required": [
+                        "isLast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "total"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          {
+            "name": "issueType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/project/{project}/component": {
+      "get": {
+        "operationId": "jira.project.components",
+        "summary": "project components",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20
+                    },
+                    "nextPage": {
+                      "type": "null"
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "values",
+                    "total"
+                  ],
+                  "anyOf": [
+                    {
+                      "required": [
+                        "isLast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "total"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/project/{project}/version": {
+      "get": {
+        "operationId": "jira.project.versions",
+        "summary": "project versions",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "released": {
+                            "type": "boolean"
+                          },
+                          "archived": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "released",
+                          "archived"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20
+                    },
+                    "nextPage": {
+                      "type": "null"
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "values",
+                    "total"
+                  ],
+                  "anyOf": [
+                    {
+                      "required": [
+                        "isLast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "total"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/field/search": {
+      "get": {
+        "operationId": "jira.field.search",
+        "summary": "field search",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "schema": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "maxLength": 16384
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "schema"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "values",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/myself": {
+      "get": {
+        "operationId": "jira.user.me",
+        "summary": "user me",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "accountId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "active": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "accountId",
+                    "displayName",
+                    "active"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/user/search": {
+      "get": {
+        "operationId": "jira.user.search",
+        "summary": "user search",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                      "accountId": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "displayName": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "active": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "accountId",
+                      "displayName",
+                      "active"
+                    ]
+                  },
+                  "maxItems": 20
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/filter/{filter}": {
+      "get": {
+        "operationId": "jira.filter.get",
+        "summary": "filter get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "jql": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "jql"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "filter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/agile/1.0/board/{board}": {
+      "get": {
+        "operationId": "jira.board.get",
+        "summary": "board get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "type": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "type"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      }
+    },
+    "/rest/software/1.0/board/{board}/issue": {
+      "get": {
+        "operationId": "jira.board.issues",
+        "summary": "board issues",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "fields": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "summary": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "status": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "maxItems": 20
+                              },
+                              "priority": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "project": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "issuetype": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "summary",
+                              "status",
+                              "labels",
+                              "priority",
+                              "project",
+                              "issuetype"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "fields"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "issues",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "summary,status,labels,priority,project,issuetype"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "jql",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/software/1.0/board/{board}/backlog": {
+      "get": {
+        "operationId": "jira.board.backlog",
+        "summary": "board backlog",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "fields": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "summary": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "status": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "maxItems": 20
+                              },
+                              "priority": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "project": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "issuetype": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "summary",
+                              "status",
+                              "labels",
+                              "priority",
+                              "project",
+                              "issuetype"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "fields"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "issues",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "summary,status,labels,priority,project,issuetype"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "jql",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/software/1.0/sprint/{sprint}/issue": {
+      "get": {
+        "operationId": "jira.sprint.issues",
+        "summary": "sprint issues",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "fields": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "summary": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "status": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "maxItems": 20
+                              },
+                              "priority": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              },
+                              "project": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "issuetype": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "summary",
+                              "status",
+                              "labels",
+                              "priority",
+                              "project",
+                              "issuetype"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "fields"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "issues",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sprint",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "summary,status,labels,priority,project,issuetype"
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "jql",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^project = [A-Z][A-Z0-9_]{0,19} ORDER BY updated DESC$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/agile/1.0/board/{board}/sprint": {
+      "get": {
+        "operationId": "jira.sprint.list",
+        "summary": "sprint list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "originBoardId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "state",
+                          "originBoardId"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "isLast": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "values",
+                    "isLast"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          {
+            "name": "startAt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 0
+            }
+          },
+          {
+            "name": "maxResults",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/rest/agile/1.0/sprint/{sprint}": {
+      "get": {
+        "operationId": "jira.sprint.get",
+        "summary": "sprint get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "originBoardId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "state",
+                    "originBoardId"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sprint",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "jira.sprint.edit",
+        "summary": "sprint edit",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "originBoardId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "state",
+                    "originBoardId"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sprint",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/agile/1.0/sprint": {
+      "post": {
+        "operationId": "jira.sprint.create",
+        "summary": "sprint create",
+        "responses": {
+          "201": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "originBoardId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "state",
+                    "originBoardId"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "originBoardId": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "name",
+                  "originBoardId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/api/3/issue/{key}/worklog/{worklog}": {
+      "get": {
+        "operationId": "jira.worklog.get",
+        "summary": "worklog get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "issueId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "started": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "timeSpentSeconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "issueId",
+                    "started",
+                    "timeSpentSeconds"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          },
+          {
+            "name": "worklog",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      }
+    },
+    "/rest/api/3/issue/{key}/worklog": {
+      "post": {
+        "operationId": "jira.worklog.add",
+        "summary": "worklog add",
+        "responses": {
+          "201": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "issueId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "started": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "timeSpentSeconds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "issueId",
+                    "started",
+                    "timeSpentSeconds"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "started": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 29,
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}[+-]\\d{4}$"
+                  },
+                  "timeSpentSeconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 86400
+                  }
+                },
+                "required": [
+                  "started",
+                  "timeSpentSeconds"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rest/servicedeskapi/request/{key}/comment": {
+      "post": {
+        "operationId": "jira.request.comment.create",
+        "summary": "commentaire de demande Service Management, public ou interne",
+        "responses": {
+          "201": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "public": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body",
+                    "public"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,11}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "public": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "body",
+                  "public"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "jiraBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}

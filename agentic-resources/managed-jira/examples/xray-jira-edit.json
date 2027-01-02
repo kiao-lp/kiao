@@ -1,0 +1,15 @@
+{
+  "integration": "jira",
+  "operation": "jira.issue.edit",
+  "resource": {
+    "type": "issue",
+    "ticket": {
+      "type": "issue-project",
+      "key": "QA-42",
+      "project": "QA"
+    }
+  },
+  "parameters": {
+    "summary": "Défaut détecté par Xray"
+  }
+}

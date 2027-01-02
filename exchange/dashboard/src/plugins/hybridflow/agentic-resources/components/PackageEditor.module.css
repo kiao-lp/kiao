@@ -1,0 +1,192 @@
+.editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 2px;
+}
+
+.overview,
+.publication,
+.instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.overview {
+    gap: 20px;
+}
+
+.overviewFields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.overviewFields > * {
+    flex: 1 1 16rem;
+}
+
+.packageIdentity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.statuses {
+    column-gap: 14px;
+}
+
+.statuses:empty {
+    display: none;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+.statusMessage {
+    flex-basis: 100%;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.treePane {
+    overflow: auto;
+    max-height: 70vh;
+}
+
+.sourcePane {
+    padding-left: 6px;
+    overflow: auto;
+}
+
+.sourceLink {
+    color: var(--link);
+    font: inherit;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.markdownToolbar {
+    display: flex;
+    overflow-x: auto;
+}
+
+.markdownToolbar > * {
+    margin-left: auto;
+}
+
+.path,
+.prose {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.prose {
+    margin: 0;
+}
+
+.label {
+    font-weight: 600;
+}
+
+.source {
+    font-family: var(--font-mono);
+}
+
+.dependencies {
+    display: grid;
+    gap: 14px;
+}
+
+.instructionHeader {
+    justify-content: space-between;
+}
+
+.instructionHeader > code {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructionName {
+    flex: 1 1 11rem;
+    min-width: 0;
+}
+
+.dependencyTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dependencyTable th,
+.dependencyTable td {
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.dependencyTable th:first-child,
+.dependencyTable td:first-child {
+    width: 100%;
+    padding-left: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.dependencyWarning {
+    color: var(--warning-foreground);
+}
+
+.dependencyActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.diagnosticDetail {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.id {
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+    user-select: all;
+}

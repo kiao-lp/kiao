@@ -1,0 +1,254 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "courtier-github",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/repos/{owner}/{repo}/issues/{number}": {
+      "get": {
+        "operationId": "github.issue.get",
+        "description": "Lire les champs publics d’une issue (le détail des pull requests est exclu).",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "number": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 32768
+                    },
+                    "state": {
+                      "type": "string",
+                      "maxLength": 32768
+                    },
+                    "repository_url": {
+                      "type": "string",
+                      "maxLength": 32768
+                    }
+                  },
+                  "required": [
+                    "number",
+                    "title",
+                    "state",
+                    "repository_url"
+                  ],
+                  "additionalProperties": true,
+                  "not": {
+                    "required": [
+                      "pull_request"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://api.github.com"
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "repo",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/assets/{owner}/{repo}/{tag}/{name}/{sha256}": {
+      "get": {
+        "operationId": "github.release_asset.download",
+        "description": "Télécharger le JAR PlantUML épinglé à un tag et un SHA-256.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Résultat",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "owner",
+            "required": true,
+            "schema": {
+              "const": "plantuml"
+            }
+          },
+          {
+            "in": "path",
+            "name": "repo",
+            "required": true,
+            "schema": {
+              "const": "plantuml"
+            }
+          },
+          {
+            "in": "path",
+            "name": "tag",
+            "required": true,
+            "schema": {
+              "const": "v1.2026.10"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "const": "plantuml-1.2026.10.jar"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sha256",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "issue_getResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "issue"
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+          },
+          "repo": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "type",
+          "owner",
+          "repo",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "issue_getPublic": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 32768
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 32768
+          }
+        },
+        "required": [
+          "number",
+          "title",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "release_asset_downloadResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "release-asset"
+          },
+          "owner": {
+            "const": "plantuml"
+          },
+          "repo": {
+            "const": "plantuml"
+          },
+          "tag": {
+            "const": "v1.2026.10"
+          },
+          "name": {
+            "const": "plantuml-1.2026.10.jar"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "type",
+          "owner",
+          "repo",
+          "tag",
+          "name",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "integration": "playwright",
+    "operation": "playwright.page.render",
+    "resource": {
+      "type": "journey",
+      "id": "lecture-apres-consentement"
+    },
+    "parameters": {},
+    "refused": {
+      "type": "journey",
+      "id": "hors-droit"
+    },
+    "method": "GET",
+    "path": "/v1/page/render/lecture-apres-consentement",
+    "query": {},
+    "requestBody": null,
+    "connection": "recette-playwright",
+    "token": true,
+    "gateway": true,
+    "description": "Rendre un parcours prédéfini.",
+    "expected": {
+      "id": "lecture-apres-consentement",
+      "title": "Export",
+      "text": "Contenu après JavaScript"
+    },
+    "provider": {
+      "id": "lecture-apres-consentement",
+      "title": "Export",
+      "text": "Contenu après JavaScript",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    },
+    "wrongProvider": {
+      "id": "hors-droit",
+      "title": "Export",
+      "text": "Contenu après JavaScript",
+      "unsafe": "not public",
+      "private": "diagnostic-prive-de-recette"
+    }
+  }
+]

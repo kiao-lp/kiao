@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "integration": "openai-responses",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "openai_responses.turn.stream": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/turn_streamResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "openai-responses",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "text": "/text"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/turn_streamPublic"
+        }
+      }
+    }
+  }
+}

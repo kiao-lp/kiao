@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "integration": "azure-key-vault",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "azure_key_vault.release.prepare": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/release_prepareResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "azure-key-vault",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "version": "/version",
+            "state": "/state"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/release_preparePublic"
+        }
+      }
+    },
+    "azure_key_vault.services.prepare": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/services_prepareResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "azure-key-vault",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "version": "/version",
+            "state": "/state"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/services_preparePublic"
+        }
+      }
+    }
+  }
+}

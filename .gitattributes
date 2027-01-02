@@ -1,0 +1,2 @@
+# These reports are compared byte for byte with the recorded uploads.
+agentic-resources/managed-xray/examples/*.xml -text whitespace=cr-at-eol

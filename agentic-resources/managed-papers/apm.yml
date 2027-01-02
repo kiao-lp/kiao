@@ -1,0 +1,9 @@
+{
+  "name": "managed-papers",
+  "version": "1.0.0",
+  "description": "Papers · accès contrôlé. Client du courtier HTTP pour papers.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "integration": "ghcr",
+  "contracts": [
+    "openapi.json"
+  ],
+  "operations": {
+    "ghcr.image.push": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/image_pushResource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "ghcr",
+        "scheme": "bearer"
+      },
+      "response": {
+        "200": {
+          "select": {
+            "id": "/id",
+            "digest": "/digest"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            }
+          ],
+          "publicSchema": "openapi.json#/components/schemas/image_pushPublic"
+        }
+      }
+    }
+  }
+}

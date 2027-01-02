@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KIAO dependency definition v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "elements", "rules", "runtime"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "id": { "$ref": "#/definitions/id" },
+    "elements": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "description"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "kind": { "enum": ["container", "component", "library", "tool", "external"] },
+          "parent": { "$ref": "#/definitions/id" },
+          "description": { "$ref": "#/definitions/text" },
+          "root": { "$ref": "#/definitions/path" }
+        },
+        "if": { "properties": { "kind": { "const": "external" } } },
+        "then": { "not": { "required": ["root"] } },
+        "else": { "required": ["root"] }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "from"],
+        "oneOf": [{ "required": ["only"] }, { "required": ["allow"] }, { "required": ["deny"] }],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" },
+          "from": { "$ref": "#/definitions/selectors" },
+          "within": { "$ref": "#/definitions/id" },
+          "only": { "$ref": "#/definitions/selectors" },
+          "allow": { "$ref": "#/definitions/selectors" },
+          "deny": { "$ref": "#/definitions/selectors" }
+        }
+      }
+    },
+    "runtime": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "from", "to", "when"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" }, "from": { "$ref": "#/definitions/id" },
+          "to": { "$ref": "#/definitions/id" }, "when": { "$ref": "#/definitions/text" },
+          "probe": { "$ref": "#/definitions/id" }, "route": { "$ref": "#/definitions/text" },
+          "manifest": { "$ref": "#/definitions/path" }, "origin": { "$ref": "#/definitions/text" }
+        },
+        "dependencies": { "probe": ["route"], "route": ["probe"], "manifest": ["origin"], "origin": ["manifest"] },
+        "not": { "required": ["probe", "manifest"] }
+      }
+    }
+  },
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[^\\\\]+$" },
+    "selectors": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kiao-worker",
+  "projectType": "library",
+  "targets": {
+    "install": {
+      "dependsOn": ["kiao-style:build"],
+      "command": "npm install --no-audit --no-fund",
+      "options": { "cwd": "reference/kiao-worker" }
+    },
+    "build": {
+      "dependsOn": ["install"],
+      "command": "npm run build",
+      "options": { "cwd": "reference/kiao-worker" },
+      "cache": true,
+      "inputs": ["referenceBuild"],
+      "outputs": ["{projectRoot}/dist"]
+    }
+  }
+}

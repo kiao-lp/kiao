@@ -1,0 +1,11 @@
+{
+  "name": "agentic-resource-manager",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "command": "./operation/agentic-resource-manager/build.sh",
+      "cache": false,
+      "outputs": ["{projectRoot}/agentic-resource-manager"]
+    }
+  }
+}

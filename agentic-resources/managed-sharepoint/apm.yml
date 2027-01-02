@@ -1,0 +1,4 @@
+name: managed-sharepoint
+version: 1.0.0
+description: SharePoint · accès contrôlé. Opérations sharepoint approuvées sur le canal HTTP privé de KIAO.
+targets: [codex, claude]

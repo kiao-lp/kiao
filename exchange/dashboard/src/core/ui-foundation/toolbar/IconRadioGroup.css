@@ -1,0 +1,13 @@
+/* Match the spacing of a small Segmented control in the tab strip. */
+.kiao-icon-radio-group.ant-radio-group {
+    display: inline-flex;
+    padding: var(--ant-line-width-bold);
+}
+
+.kiao-icon-radio-group.ant-radio-group-small > .ant-radio-button-wrapper {
+    --option-height: calc(var(--ant-control-height-sm) - 2 * var(--ant-line-width-bold));
+    height: var(--option-height);
+    line-height: calc(var(--option-height) - 2 * var(--ant-line-width));
+    padding-inline: calc(var(--ant-control-padding-horizontal-sm) - 2 * var(--ant-line-width));
+    margin-inline: 0;
+}

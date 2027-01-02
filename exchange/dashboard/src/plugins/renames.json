@@ -1,0 +1,10 @@
+{
+  "agent": "hybridflow",
+  "chat": "hybridflow",
+  "claude": "hybridflow",
+  "decisions": "code-adjacent-architecture",
+  "featmat-view": "cropt-view",
+  "hybridflow-ui": "hybridflow",
+  "tasks-board": "hybridflow",
+  "movie-view": "movie-edit"
+}

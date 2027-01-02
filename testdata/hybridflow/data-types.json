@@ -1,0 +1,19 @@
+[
+    { "type": "ai",                "input": true,  "output": true,  "shared": false },
+    { "type": "human",             "input": true,  "output": true,  "shared": false },
+    { "type": "hybrid",            "input": true,  "output": true,  "shared": false },
+    { "type": "call",              "input": true,  "output": true,  "shared": true },
+    { "type": "system-script",     "input": true,  "output": true,  "shared": false },
+    { "type": "start",             "input": false, "output": true,  "shared": false },
+    { "type": "kiao-ready",        "input": false, "output": true,  "shared": false },
+    { "type": "end",               "input": true,  "output": false, "shared": false },
+    { "type": "shutdown",          "input": true,  "output": false, "shared": false },
+    { "type": "scheduler",         "input": true,  "output": true,  "shared": true },
+    { "type": "harness-usage",     "input": true,  "output": true,  "shared": true },
+    { "type": "gateway",           "input": true,  "output": true,  "shared": true },
+    { "type": "exclusive-gateway", "input": true,  "output": true,  "shared": true },
+    { "type": "limiter",           "input": true,  "output": true,  "shared": true },
+    { "type": "note",              "input": false, "output": false, "shared": false },
+    { "type": "value",             "input": false, "output": false, "shared": false },
+    { "type": "role",              "input": false, "output": false, "shared": false }
+]

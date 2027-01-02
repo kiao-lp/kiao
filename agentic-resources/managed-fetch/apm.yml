@@ -1,0 +1,9 @@
+{
+  "name": "managed-fetch",
+  "version": "1.0.0",
+  "description": "HTTP Fetch · accès contrôlé. Client du courtier HTTP pour fetch.",
+  "targets": [
+    "codex",
+    "claude"
+  ]
+}

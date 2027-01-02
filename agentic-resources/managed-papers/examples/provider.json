@@ -1,0 +1,37 @@
+{
+  "routes": {
+    "GET /v1/search_papers/documentation": {
+      "id": "documentation",
+      "action": "search",
+      "query": "documentation",
+      "sources": [
+        "arxiv",
+        "crossref"
+      ],
+      "limit": 5
+    },
+    "GET /v1/search_arxiv/documentation": {
+      "id": "documentation",
+      "action": "search",
+      "query": "documentation",
+      "sources": [
+        "arxiv"
+      ],
+      "limit": 5
+    },
+    "GET /v1/get_crossref_paper_by_doi/article": {
+      "id": "article",
+      "action": "crossref",
+      "doi": "10.5555/12345678"
+    },
+    "GET /v1/read_arxiv_paper/article": {
+      "id": "article",
+      "action": "read",
+      "file": "/srv/courtier/article.pdf"
+    },
+    "GET /v1/download_arxiv/article/0000000000000000000000000000000000000000000000000000000000000000": {
+      "artifact": "/srv/courtier/article.pdf",
+      "mediaType": "application/pdf"
+    }
+  }
+}

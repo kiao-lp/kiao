@@ -1,0 +1,1 @@
+Une fois le travail terminé, commite les changements mais ne les envoie pas sur le remote. Si le pre-commit émet des avertissements, corrige-les avant de terminer, puis refais le commit.

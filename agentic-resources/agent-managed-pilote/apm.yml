@@ -1,0 +1,49 @@
+name: agent-managed-pilote
+version: 1.0.0
+description: Recette des appels HTTP délégués de KIAO.
+targets:
+- codex
+dependencies:
+  apm:
+  - alias: managed-asana
+    path: ../managed-asana
+  - alias: managed-azure-key-vault
+    path: ../managed-azure-key-vault
+  - alias: managed-azure-speech
+    path: ../managed-azure-speech
+  - alias: managed-bitbucket
+    path: ../managed-bitbucket
+  - alias: managed-confluence
+    path: ../managed-confluence
+  - alias: managed-duckduckgo
+    path: ../managed-duckduckgo
+  - alias: managed-fetch
+    path: ../managed-fetch
+  - alias: managed-ghcr
+    path: ../managed-ghcr
+  - alias: managed-git-ssh
+    path: ../managed-git-ssh
+  - alias: managed-github
+    path: ../managed-github
+  - alias: managed-google-downloads
+    path: ../managed-google-downloads
+  - alias: managed-google-speech
+    path: ../managed-google-speech
+  - alias: managed-jira
+    path: ../managed-jira
+  - alias: managed-markitdown
+    path: ../managed-markitdown
+  - alias: managed-openai-responses
+    path: ../managed-openai-responses
+  - alias: managed-papers
+    path: ../managed-papers
+  - alias: managed-playwright
+    path: ../managed-playwright
+  - alias: managed-searxng
+    path: ../managed-searxng
+  - alias: managed-sharepoint
+    path: ../managed-sharepoint
+  - alias: managed-vps-deploy
+    path: ../managed-vps-deploy
+  - alias: managed-xray
+    path: ../managed-xray

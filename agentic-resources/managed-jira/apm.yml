@@ -1,0 +1,4 @@
+name: managed-jira
+version: 1.0.0
+description: Jira · accès contrôlé. Exécuter les opérations Jira approuvées sur le socket privé du courtier HTTP KIAO.
+targets: [codex, claude]

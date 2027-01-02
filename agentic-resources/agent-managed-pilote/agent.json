@@ -1,0 +1,11 @@
+{
+  "id": "25c581c2-7870-5631-94d8-c2545ffb0062",
+  "name": "Accès contrôlés · Pilote de recette",
+  "harnesses": [
+    "codex",
+    "vibe"
+  ],
+  "createdAt": "2026-12-08T19:32:46.470923Z",
+  "updatedAt": "2026-12-23T09:56:39.650295568Z",
+  "revision": 7
+}
